@@ -59,6 +59,7 @@ def sidebar_menu(request):
 		'children': [
 			{ 'url': '/darpe/', 'title': 'Visão geral', 'name': 'darpeDashboard' },
 			{ 'url': '/darpe/cadastros/', 'title': 'Cadastros', 'name': 'darpeSection' },
+			{ 'url': '/darpe/inscricoes/', 'title': 'Fichas de inscrição', 'name': 'darpeInscricoes' },
 			{ 'url': '/darpe/conferencia-sam/', 'title': 'Conferência SAM', 'name': 'darpeSam' },
 			{ 'url': '/darpe/documentos/', 'title': 'Documentos', 'name': 'darpeDocumentos' },
 			{ 'url': '/darpe/instrumentos/', 'title': 'Instrumentos', 'name': 'darpeInstrumentos' },
@@ -84,7 +85,7 @@ def sidebar_menu(request):
 			{ 'url': '/musica/cartas-exames/', 'title': 'Cartas de Exames', 'name': 'musicLetters' },
 			{ 'url': '/musica/ensaios-regionais/', 'title': 'Ensaios Regionais', 'name': 'musicEvents', 'active_prefixes': ['/musica/eventos/'] },
 			{ 'url': '/musica/reunioes-tecnicas/', 'title': 'Reuniões Técnicas', 'name': 'musicTechnicalMeetings' },
-			{ 'url': '/musica/ministerio/', 'title': 'Acompanhamento', 'name': 'musicMinistry' },
+			{ 'url': '/musica/acompanhamento/', 'title': 'Acompanhamento', 'name': 'musicMinistry' },
 			{ 'url': '/musica/justificativas/', 'title': 'Justificativas', 'name': 'musicJustifications' }
 		]
 	},

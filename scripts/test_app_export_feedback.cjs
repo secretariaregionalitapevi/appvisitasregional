@@ -30,6 +30,37 @@ async function main() {
   assert.equal(button.disabled,false);
   assert.equal(button.innerHTML,'PDF');
 
+  context.AbortController = AbortController;
+  let deadline;
+  context.setTimeout = callback => {deadline=callback;return 1;};
+  context.clearTimeout = () => {};
+  context.fetch = async () => {throw Error('ERR_CONNECTION_REFUSED');};
+  assert.equal(await context.window.AppExport.download(button,'/exportar-pdf/'),false);
+  assert.equal(button.disabled,false);
+  assert.equal(button.innerHTML,'PDF');
+  assert.match(notices.at(-1).message,/conectar ao servidor/);
+
+  context.fetch = (url,options) => new Promise((resolve,reject)=>{
+    options.signal.addEventListener('abort',()=>reject(Error('aborted')));
+  });
+  const timed = context.window.AppExport.download(button,'/exportar-pdf/',{timeoutMs:90000});
+  deadline();
+  assert.equal(await timed,false);
+  assert.match(notices.at(-1).message,/demorou/);
+  assert.equal(button.disabled,false);
+  assert.equal(attrs.has('aria-busy'),false);
+
+  let clicked=0;
+  context.fetch=async()=>({ok:true,redirected:false,headers:{get:key=>key==='Content-Type'?'application/pdf':"attachment; filename*=UTF-8''Justificativas.pdf"},blob:async()=>({size:100})});
+  context.URL={createObjectURL:()=> 'blob:pdf',revokeObjectURL(){}};
+  context.document.createElement=()=>({click(){clicked++;},remove(){}});
+  context.document.body={appendChild(){}};
+  context.window.setTimeout=()=>{};
+  assert.equal(await context.window.AppExport.download(button,'/exportar-pdf/'),true);
+  assert.equal(clicked,1);
+  assert.equal(button.innerHTML,'PDF');
+  assert.equal(button.disabled,false);
+
   let queries = 0;
   const layers = [];
   const feedbackContext = {window:{setTimeout(){}},document:{querySelector(){queries++;return null;},

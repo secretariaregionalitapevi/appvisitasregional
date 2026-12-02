@@ -28,6 +28,61 @@ KINDS = {'REUNIAO_MINISTERIO': 'Reunião do Ministério da Música', 'ENSAIO_REG
 STATES = {'PRESENTE': 'Presente', 'JUSTIFICOU': 'Justificou', 'SEM_REGISTRO': 'Não participou',
           'CONFERIR': 'Conferência pendente', 'SEM_DADOS': 'Sem dados', 'NAO_APLICA': 'Não se aplica'}
 VERIFIED = {'PRESENTE', 'JUSTIFICOU', 'SEM_REGISTRO'}
+REMOVAL_NOTE = '[EXCLUIDO_DO_ACOMPANHAMENTO]'
+CONSOLIDATED_MEETING_DATE = '2026-11-28'
+
+
+def consolidated_meeting(legacy_events, own_events):
+    """Identifica somente o encontro de Itapevi confirmado entre as duas fontes."""
+    legacy = [event for event in legacy_events
+              if str(event.get('data_evento', ''))[:10] == CONSOLIDATED_MEETING_DATE
+              and norm(event.get('titulo')) == 'REUNIAO TECNICA'
+              and event.get('tipo') == 'REUNIAO_TECNICA'
+              and event.get('status') != 'RASCUNHO']
+    own = [event for event in own_events
+           if str(event.get('data_evento', ''))[:10] == CONSOLIDATED_MEETING_DATE
+           and norm(event.get('titulo')) == 'REUNIAO GERAL DA MUSICA (ITAPEVI)'
+           and event.get('tipo') == 'REUNIAO_MINISTERIO']
+    if len(legacy) != 1 or len(own) != 1:
+        return None
+    return legacy[0], own[0]
+
+
+def ministry_event_options(legacy_events, own_events):
+    """Lista apresentada no acompanhamento, mantendo os IDs de origem intactos."""
+    pair = consolidated_meeting(legacy_events, own_events)
+    legacy_ids = {str(pair[0]['id'])} if pair else set()
+    own_ids = {str(pair[1]['id'])} if pair else set()
+    events = [{'id': 'legado:' + str(event['id']), 'date': str(event['data_evento']),
+               'titulo': event.get('titulo') or '', 'local': event.get('local') or '',
+               'source_event_ids': ['legado:' + str(event['id'])]} for event in legacy_events
+              if str(event['id']) not in legacy_ids and event.get('status') != 'RASCUNHO']
+    events += [{'id': str(event['id']), 'date': str(event['data_evento']),
+                'titulo': event.get('titulo') or '', 'local': event.get('local') or '',
+                'source_event_ids': [str(event['id'])]} for event in own_events
+               if str(event['id']) not in own_ids]
+    if pair:
+        legacy, own = pair
+        events.append({'id': str(own['id']), 'date': str(own['data_evento']),
+                       'titulo': 'Reunião Geral da Música', 'local': 'Itapevi',
+                       'source_event_ids': ['legado:' + str(legacy['id']), str(own['id'])]})
+    return sorted(events, key=lambda event: (event['date'], event['titulo'], event['id']), reverse=True)
+
+
+def select_ministry_events(legacy_events, own_events, event_id):
+    """Carrega ambas as fontes quando o seletor escolhe o encontro consolidado."""
+    pair = consolidated_meeting(legacy_events, own_events)
+    if pair and event_id in {'legado:' + str(pair[0]['id']), str(pair[1]['id'])}:
+        return [pair[0]], [pair[1]]
+    if event_id.startswith('legado:'):
+        return ([event for event in legacy_events if 'legado:' + str(event['id']) == event_id], [])
+    if event_id:
+        return [], [event for event in own_events if str(event['id']) == event_id]
+    return legacy_events, own_events
+
+
+def removed_from_tracking(item):
+    return item.get('situacao') == 'NAO_APLICA' and str(item.get('observacoes') or '').startswith(REMOVAL_NOTE)
 
 
 def roles_of(value):
@@ -54,9 +109,18 @@ def roles_of(value):
     return result
 
 
+def specific_secretary_roles(roles):
+    result = set(roles)
+    if result.intersection({'SECRETARIO_MUSICA', 'SECRETARIA_MUSICA'}):
+        result.discard('SECRETARIO_A_MUSICA')
+    return sorted(result)
+
+
 def roster(registry, members, catalog):
     """IDs de origem preservados; conciliação entre cadastros exige chave composta única."""
     from .music_registry_current import current_members
+    from .music_conductor_identity import conductor_name
+    from .music_conductor_identity import conductor_name
     original_members = {str(m['id']): m for m in members if m.get('id')}
     mapped_members = []
     for member in current_members(registry, members):
@@ -73,7 +137,10 @@ def roster(registry, members, catalog):
             roles = roles_of(row.get('cargo_ministerio') if source == 'sam' else row.get('cargo_outros'))
             common = resolver.resolve(row.get('codigo_comum') or row.get('comum_congregacao') or row.get('comum'),
                                       row.get('municipio') or row.get('cidade'))
-            name = str(row.get('nome_aluno') or row.get('nome') or '').strip()
+            name = conductor_name(
+                str(row.get('nome_aluno') or row.get('nome') or '').strip(),
+                code(common['comum']) if common else '',
+            )
             if not roles or not common or not name or regional_city(common['cidade']) not in REGIONAL:
                 continue
             from .music_events_registry import instrument_family
@@ -96,7 +163,24 @@ def roster(registry, members, catalog):
             result.append(preferred)
         else:
             result.extend(group)
-    return sorted(result, key=lambda p: (norm(p['municipio']), norm(p['nome']), p['key']))
+    merged = []
+    for person in result:
+        signature = (norm(person['nome']), code(person['comum']), tuple(sorted(set(person['roles']) - AUXILIARY_ROLES)))
+        matches = [other for other in merged
+                   if (norm(other['nome']), code(other['comum']), tuple(sorted(set(other['roles']) - AUXILIARY_ROLES))) == signature]
+        if not matches:
+            merged.append(person)
+            continue
+        existing = matches[0]
+        existing['aliases'] = list(dict.fromkeys([*existing['aliases'], *person['aliases']]))
+        existing['families'] = sorted(set(existing.get('families', [])) | set(person.get('families', [])))
+        existing['roles'] = sorted(set(existing['roles']) | set(person['roles']))
+        # For confirmed aliases, keep the canonical registry record whenever present.
+        if person['key'] == 'sam:4a3a23b8-a665-4ac9-99db-f9af2667b3f8':
+            existing['key'] = person['key']
+            existing['nome'] = person['nome']
+            existing['source'] = person['source']
+    return sorted(merged, key=lambda p: (norm(p['municipio']), norm(p['nome']), p['key']))
 
 
 def match_person(row, people):
@@ -134,13 +218,25 @@ def person_matcher(people):
 def include_directory(people, directory, confirmed_entries=()):
     people = [dict(p, aliases=list(p['aliases']), confirmed_names=list(p.get('confirmed_names', []))) for p in people]
     known = {alias for person in people for alias in person['aliases']}
+    by_identity = defaultdict(list)
+    for person in people:
+        by_identity[(norm(person['nome']), code(person['comum']))].append(person)
     for entry in directory:
         if not entry['roles']:
             continue
         if entry['person_key'] not in known:
-            people.append({'key': entry['person_key'], 'aliases': [entry['person_key']], 'nome': entry['nome'],
-                           'comum': entry['comum'], 'municipio': regional_city(entry['municipio']),
-                           'roles': entry['roles'], 'source': 'arquivo', 'families': [], 'confirmed_names': []})
+            identity = (norm(entry['nome']), code(entry['comum']))
+            candidates = by_identity[identity]
+            if len(candidates) == 1:
+                candidates[0]['aliases'].append(entry['person_key'])
+                candidates[0]['roles'] = specific_secretary_roles(set(candidates[0]['roles']) | set(entry['roles']))
+            else:
+                person = {'key': entry['person_key'], 'aliases': [entry['person_key']], 'nome': entry['nome'],
+                          'comum': entry['comum'], 'municipio': regional_city(entry['municipio']),
+                          'roles': entry['roles'], 'source': 'arquivo', 'families': [], 'confirmed_names': []}
+                people.append(person)
+                by_identity[identity].append(person)
+            known.add(entry['person_key'])
     indexed = {alias: person for person in people for alias in person['aliases']}
     linked = set()
     for entry in confirmed_entries:
@@ -171,6 +267,7 @@ def parse_meeting(content, catalog):
         raise ValueError('Não foi possível ler o arquivo Excel.') from exc
     digest, resolver = sha256(content).hexdigest(), CommonResolver(catalog)
     result, selected_sheet, suggested_date = [], None, None
+    import_kind = 'presencas'
     try:
         for sheet in workbook:
             columns = None
@@ -187,6 +284,9 @@ def parse_meeting(content, catalog):
                                 pass
                     if {'NOME', 'MINISTERIO/CARGO', 'LOCALIDADE', 'CIDADE', 'PRESENCA'} <= labels.keys():
                         columns, selected_sheet = labels, sheet.title
+                    elif {'NOME', 'COMUM', 'CIDADE', 'CARGO', 'JUSTIFICATIVA'} <= labels.keys():
+                        columns = {**labels, 'LOCALIDADE': labels['COMUM'], 'MINISTERIO/CARGO': labels['CARGO']}
+                        selected_sheet, import_kind = sheet.title, 'justificativas'
                     continue
                 if index > 20000:
                     raise ValueError('A lista excede 20 mil linhas.')
@@ -197,16 +297,22 @@ def parse_meeting(content, catalog):
                 name, common, city = [str(values[columns[key]] or '').strip() for key in ['NOME', 'LOCALIDADE', 'CIDADE']]
                 canonical = resolver.resolve(common, city)
                 roles = roles_of(values[columns['MINISTERIO/CARGO']])
-                presence = norm(values[columns['PRESENCA']])
-                if presence not in {'SIM', 'NAO', 'PRESENTE', 'AUSENTE'}:
+                note = str(values[columns['JUSTIFICATIVA']] or '').strip() if import_kind == 'justificativas' else ''
+                if import_kind == 'justificativas' and (not note or len(note) > 1000):
+                    raise ValueError(f'Linha {index}: informe uma justificativa de até 1.000 caracteres.')
+                presence = 'JUSTIFICOU' if import_kind == 'justificativas' else norm(values[columns['PRESENCA']])
+                if presence not in {'SIM', 'NAO', 'PRESENTE', 'AUSENTE', 'JUSTIFICOU'}:
                     raise ValueError(f'Linha {index}: presença inválida.')
                 if not roles:
                     raise ValueError(f'Linha {index}: cargo não reconhecido.')
+                from .music_conductor_identity import conductor_name
+                name = conductor_name(name, code(canonical['comum']) if canonical else code(common))
                 result.append({'row': index, 'source_key': f'importado:{uuid5(NAMESPACE_URL, digest + ":" + str(index))}',
                                'nome': name, 'comum': canonical['comum'] if canonical else common,
                                'municipio': regional_city(canonical['cidade']) if canonical else regional_city(city),
                                'roles': roles, 'common_resolved': bool(canonical),
-                               'situacao': 'PRESENTE' if presence in {'SIM', 'PRESENTE'} else 'SEM_REGISTRO',
+                               'situacao': 'JUSTIFICOU' if import_kind == 'justificativas' else 'PRESENTE' if presence in {'SIM', 'PRESENTE'} else 'SEM_REGISTRO',
+                               'observacoes': note,
                                'original': {'comum': common, 'cidade': city,
                                             'administracao': str(values[columns.get('ADMINISTRACAO', columns['CIDADE'])] or ''),
                                             'entrada': str(values[columns['ENTRADA']] or '') if 'ENTRADA' in columns else '',
@@ -216,9 +322,9 @@ def parse_meeting(content, catalog):
     finally:
         workbook.close()
     if not result:
-        raise ValueError('Não foi encontrada uma lista nominal com Nome, Ministério/Cargo, Localidade, Cidade e Presença.')
+        raise ValueError('Use a lista de presenças (Nome, Ministério/Cargo, Localidade, Cidade, Presença) ou de justificativas (Nome, Comum, Cidade, Cargo, Justificativa).')
     names = Counter((norm(r['nome']), code(r['comum'])) for r in result)
-    return {'sha256': digest, 'sheet': selected_sheet, 'records': result, 'count': len(result), 'suggested_date': suggested_date,
+    return {'sha256': digest, 'sheet': selected_sheet, 'kind': import_kind, 'records': result, 'count': len(result), 'suggested_date': suggested_date,
             'duplicate_rows': [r['row'] for r in result if names[(norm(r['nome']), code(r['comum']))] > 1]}
 
 
@@ -231,7 +337,7 @@ def attendance_summary(rows):
                 groups[(norm(cell['municipio']), code(cell['comum']) or norm(cell['comum']))].append({
                     'present': int(cell['situacao'] == 'PRESENTE'),
                     'verified': int(cell['situacao'] in VERIFIED),
-                    'pending': int(cell['situacao'] in {'CONFERIR', 'SEM_DADOS'})})
+                    'pending': int(cell['situacao'] == 'CONFERIR')})
         else:
             groups[(norm(person['municipio']), code(person['comum']) or norm(person['comum']))].append(person)
     represented = sum(any(p['present'] for p in group) for group in groups.values())
@@ -245,7 +351,7 @@ def attendance_summary(rows):
             'without_presence': sum(p['verified'] > 0 and p['present'] == 0 for p in rows)}
 
 
-def history(people, events, entries, legacy_events, legacy_records, catalog, scope, filters, legacy_reviews=(), legacy_sites=()):
+def history(people, events, entries, legacy_events, legacy_records, catalog, scope, filters, legacy_reviews=(), legacy_sites=(), exclusions=()):
     """Histórico nominal; listas carregadas determinam ausências dos encarregados locais."""
     from .sam_temporal import event_state
     temporal = any(p.get('temporal') for p in people)
@@ -282,9 +388,24 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
                and (p.get('temporal') or not filters.get('cargo') or filters['cargo'] in p['roles'])
                and (not filters.get('busca') or norm(filters['busca']) in norm(p['nome'] + ' ' + p['comum']))]
     own_events = {e['id']: e for e in events}
+    meeting_pair = consolidated_meeting(legacy_events, events)
+    if meeting_pair and filters.get('evento') == 'legado:' + str(meeting_pair[0]['id']):
+        filters = {**filters, 'evento': str(meeting_pair[1]['id'])}
+    excluded_people = {('legado:' if item.get('origin') == 'LEGADO' else '') + str(item['event_id']): set()
+                       for item in exclusions}
+    excluded_record_ids = set()
+    for item in exclusions:
+        event_key = ('legado:' if item.get('origin') == 'LEGADO' else '') + str(item['event_id'])
+        excluded_people[event_key].add(item['person_key'])
+        excluded_record_ids.update(str(value) for value in item.get('source_record_ids', []))
     cells = defaultdict(dict)
     for item in entries:
+        if removed_from_tracking(item):
+            continue
         if item.get('source', {}).get('canonical_person_key'):
+            continue
+        if (item['person_key'] in excluded_people.get(str(item['event_id']), set()) or
+                known.get(item['person_key'], {}).get('key') in excluded_people.get(str(item['event_id']), set())):
             continue
         if item['event_id'] not in own_events:
             continue
@@ -292,23 +413,34 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
         event = own_events[item['event_id']]
         cells[person['key']][event['id']] = {**item, 'date': str(event['data_evento']), 'titulo': event['titulo'],
                                          'tipo': event['tipo'], 'local': event['local'], 'modalidade': event['modalidade'],
-                                         'editable': not item.get('source', {}).get('justificativa_publica')}
+                                         'source_event': dict(event),
+                                         'editable': True, 'can_exclude': True}
     resolver = CommonResolver(catalog)
     legacy_map = {e['id']: e for e in legacy_events if e.get('status') != 'RASCUNHO'}
-    loaded = {r['evento_id'] for r in legacy_records if r.get('situacao', 'PRESENTE') == 'PRESENTE'}
+    loaded = {r['evento_id'] for r in legacy_records
+              if r.get('situacao', 'PRESENTE') == 'PRESENTE' and str(r.get('id')) not in excluded_record_ids}
     matched = defaultdict(set)
     matched_locations = defaultdict(set)
+    matched_record_ids = defaultdict(set)
+    matched_source_records = defaultdict(list)
     nominal = {}
     sites = {site['id']: site for site in legacy_sites}
+    event_sites = defaultdict(set)
+    for site in legacy_sites:
+        if site.get('nome'):
+            event_sites[site['evento_id']].add(site['nome'])
     unmatched = 0
     match = person_matcher(people)
     for row in resolver.records(legacy_records):
         event = legacy_map.get(row['evento_id'])
-        if not event or row.get('situacao', 'PRESENTE') != 'PRESENTE':
+        if not event or row.get('situacao', 'PRESENTE') != 'PRESENTE' or str(row.get('id')) in excluded_record_ids:
             continue
         matches = match(row)
         if len(matches) == 1:
             matched[matches[0]['key']].add(event['id'])
+            if row.get('id'):
+                matched_record_ids[(matches[0]['key'], event['id'])].add(str(row['id']))
+            matched_source_records[(matches[0]['key'], event['id'])].append(dict(row))
             nominal[(matches[0]['key'], event['id'])] = {
                 **({'roles': roles_of(row['cargo'])} if row.get('cargo') else {}),
                 'comum': row.get('comum_informada'), 'municipio': row.get('municipio_informado')}
@@ -328,27 +460,86 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
     review_map = {(r['event_id'], r['person_key']): r for r in legacy_reviews}
     for person in visible:
         for event in legacy_map.values():
+            if any(alias in excluded_people.get('legado:' + str(event['id']), set()) for alias in person['aliases']):
+                continue
             # Presença positiva vale em qualquer local; ausência é exibida por encontro.
             present = event['id'] in matched[person['key']]
             review = next((review_map[(event['id'], alias)] for alias in person['aliases'] if (event['id'], alias) in review_map), None)
+            if review and removed_from_tracking(review):
+                continue
             at_event = event_state(person, event['data_evento'], review or nominal.get((person['key'], event['id'])))
+            current_roster = bool(filters.get('cadastro_completo') and person.get('source') in {'sam', 'irmandade'} and
+                                  (not at_event['known'] or not at_event.get('location_known', True)))
+            if current_roster:
+                current = person.get('current_state', {})
+                current_roles = roles_of(current['cargo_ministerio']) if 'cargo_ministerio' in current else person['roles']
+                at_event = {**at_event, 'roles': at_event['roles'] if at_event['known'] else current_roles,
+                            'comum': at_event['comum'] or person['comum'],
+                            'municipio': at_event['municipio'] or person['municipio']}
             if person.get('temporal') and at_event['known'] and not at_event['roles']:
                 continue
             destinations = regular_destinations(event['data_evento']) if event['tipo'] == 'ENSAIO_REGIONAL' else None
             if (not present and not review and destinations and norm(at_event['municipio']) not in destinations
                     and 'ENCARREGADO_LOCAL' not in at_event['roles']):
                 continue
-            local_absent = (event['id'] in loaded and at_event['known'] and at_event.get('location_known', True) and 'ENCARREGADO_LOCAL' in at_event['roles']
+            local_absent = (event['id'] in loaded and (at_event['known'] or current_roster) and (at_event.get('location_known', True) or current_roster) and 'ENCARREGADO_LOCAL' in at_event['roles']
                             and person.get('source') in {'sam', 'irmandade'})
             cells[person['key']]['legado:' + event['id']] = {
                 'event_id': 'legado:' + event['id'], 'date': str(event['data_evento']), 'titulo': event['titulo'],
-                'tipo': event['tipo'], 'local': ' / '.join(sorted(matched_locations[(person['key'], event['id'])])) or 'Local não informado', 'modalidade': 'PRESENCIAL',
-                'situacao': 'PRESENTE' if present else review['situacao'] if review else 'SEM_REGISTRO' if local_absent else 'CONFERIR' if event['id'] in loaded else 'SEM_DADOS',
+                'tipo': event['tipo'], 'local': (' / '.join(sorted(matched_locations[(person['key'], event['id'])]))
+                    or (next(iter(event_sites[event['id']])) if len(event_sites[event['id']]) == 1 else 'Vários locais' if event_sites[event['id']] else 'Local do encontro não cadastrado')), 'modalidade': 'PRESENCIAL',
+                'situacao': 'PRESENTE' if present else review['situacao'] if review else 'SEM_REGISTRO' if local_absent else 'SEM_DADOS',
                 'observacoes': review['observacoes'] if review else '' if present else 'Não consta na lista de presentes deste encontro.' if local_absent else 'Vínculo e público histórico ainda não conferidos individualmente.',
-                'editable': not (review and review.get('source', {}).get('justificativa_publica')), 'legacy': True, 'version': review['version'] if review else 0,
+                'editable': True, 'legacy': True, 'version': review['version'] if review else 0,
+                'can_exclude': True,
                 'nominal_present': present, 'person_key': review['person_key'] if review else person['key'],
+                'source_record_ids': sorted(matched_record_ids[(person['key'], event['id'])]),
+                'source_records': matched_source_records[(person['key'], event['id'])],
+                'source_review': dict(review) if review else None,
+                'source_event': dict(event),
                 'roles': at_event['roles'], 'historical_role_known': at_event['known'],
+                'current_roster_reference': current_roster,
                 'comum': at_event['comum'] or person['comum'], 'municipio': at_event['municipio'] or person['municipio']}
+    pair = meeting_pair
+    if pair:
+        legacy_event, own_event = pair
+        legacy_key, own_key = 'legado:' + str(legacy_event['id']), str(own_event['id'])
+        for person_cells in cells.values():
+            source_cells = [dict(person_cells[key]) for key in (legacy_key, own_key) if key in person_cells]
+            if not source_cells:
+                continue
+            states = [cell.get('situacao', 'SEM_DADOS') for cell in source_cells
+                      if cell.get('situacao', 'SEM_DADOS') != 'SEM_DADOS']
+            distinct_states = set(states)
+            conflict = len(distinct_states) > 1
+            primary = next((cell for cell in source_cells if cell.get('event_id') == own_key), source_cells[0])
+            person_cells.pop(legacy_key, None)
+            person_cells.pop(own_key, None)
+            person_cells[own_key] = {
+                **primary,
+                'event_id': own_key,
+                'date': str(own_event['data_evento']),
+                'titulo': 'Reunião Geral da Música',
+                'tipo': own_event['tipo'],
+                'local': 'Itapevi',
+                'situacao': 'CONFERIR' if conflict else states[0] if states else 'SEM_DADOS',
+                'source_event_ids': [cell['event_id'] for cell in source_cells],
+                'source_states': [{'event_id': cell['event_id'], 'titulo': cell.get('titulo', ''),
+                                   'situacao': cell.get('situacao', 'SEM_DADOS')} for cell in source_cells],
+                'source_cells': source_cells,
+                'attendance_conflict': conflict,
+                'editable': False,
+                'can_review': False,
+                'can_exclude': False,
+                'legacy': all(cell.get('legacy') for cell in source_cells),
+                'observacoes': (
+                    'Há situações divergentes entre as fontes: ' +
+                    '; '.join(f"{cell.get('titulo') or 'Encontro'} — "
+                              f"{STATES.get(cell.get('situacao', 'SEM_DADOS'), cell.get('situacao', 'SEM_DADOS'))}"
+                              for cell in source_cells) +
+                    '. Os registros originais foram preservados.'
+                    if conflict else primary.get('observacoes', '')),
+            }
     output = []
     summary_people = []
     event_options = {}
@@ -361,17 +552,22 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
         items.sort(key=lambda c: (c['date'], c['titulo']))
         for cell in items:
             event_options[cell['event_id']] = {'id': cell['event_id'], 'date': cell['date'], 'titulo': cell['titulo'],
-                                             'tipo': cell['tipo'], 'local': own_events.get(cell['event_id'], {}).get('local', '')}
+                                             'tipo': cell['tipo'],
+                                             'local': cell.get('local') or own_events.get(cell['event_id'], {}).get('local', ''),
+                                             'source_event_ids': cell.get('source_event_ids', [cell['event_id']])}
         items = [c for c in items if not filters.get('evento') or c['event_id'] == filters['evento']]
         if (filters.get('evento') or person.get('temporal')) and not items:
             continue
         states = Counter(c['situacao'] for c in items)
         count = sum(states[state] for state in VERIFIED)
         result = {**person, 'cells': items, 'present': states['PRESENTE'], 'verified': count,
-                  'pending': states['CONFERIR'] + states['SEM_DADOS'], 'states': dict(states)}
+                  'pending': states['CONFERIR'], 'states': dict(states)}
         if person.get('temporal') and items:
             result.update(comum=items[-1]['comum'], municipio=items[-1]['municipio'],
-                          roles=sorted({role for cell in items for role in cell['roles']}))
+                          roles=specific_secretary_roles(
+                              {role for cell in items for role in cell['roles']} |
+                              ({role for role in person['roles'] if role in {'SECRETARIO_MUSICA', 'SECRETARIA_MUSICA'}}
+                               if any('SECRETARIO_A_MUSICA' in cell['roles'] for cell in items) else set())))
         for internal in ('current_state', 'transitions'):
             result.pop(internal, None)
         summary_people.append(result)
@@ -383,8 +579,12 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
             continue
         output.append(result)
     output.sort(key=lambda p: (norm(p['municipio']), norm(p['comum'].split(' - ', 1)[-1]), norm(p['nome']), p['key']))
+    grouped_options = {}
+    for option in sorted(event_options.values(), key=lambda e: (e['date'], e['titulo'], e['id'])):
+        key = (option['date'], norm(option['titulo']), option['tipo'], norm(option.get('local') or ''))
+        grouped_options.setdefault(key, option)
     return {'rows': output, 'options': options, 'year': filters['ano'], 'unmatched': unmatched,
-            'event_options': sorted(event_options.values(), key=lambda e: (e['date'], e['titulo'])),
+            'event_options': list(grouped_options.values()),
             'selected_cities': sorted({p['municipio'] for p in output}), 'roles': ROLES, 'kinds': KINDS, 'states': STATES,
             'summary': attendance_summary(summary_people)}
 

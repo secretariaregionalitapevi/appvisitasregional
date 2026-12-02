@@ -203,6 +203,12 @@ def read_sam_sources(refresh=False):
     return sources
 
 
+CONFIRMED_MUSICAL_ROLES = {
+    ('JOEL FERREIRA DA SILVA', 'BR-22-0748'): 'REGIONAL',
+    ('WEDSON PEREIRA DOS SANTOS', 'BR-22-3051'): 'LOCAL',
+}
+
+
 def enrich_roles(rows):
     """Diferencia o cargo SAM sem transformar cargo musical em tipo ministerial."""
     wanted = set()
@@ -210,7 +216,9 @@ def enrich_roles(rows):
     for row in rows:
         code = re.match(r'^(BR-\d+-\d+)', row.get('comum_exibicao') or row.get('comum_congregacao') or '')
         key = (_norm(row.get('nome_completo')), code.group(1) if code else None)
-        if row.get('darpe_encarregado') or key in CONFIRMED_NAMES:
+        if key in CONFIRMED_MUSICAL_ROLES:
+            row['encarregado_tipo'] = CONFIRMED_MUSICAL_ROLES[key]
+        elif row.get('darpe_encarregado') or key in CONFIRMED_NAMES:
             wanted.add(CONFIRMED_NAMES.get(key, key[0]))
             if key[1]:
                 common_codes.add(key[1])
@@ -231,6 +239,8 @@ def enrich_roles(rows):
     for row in rows:
         code = re.match(r'^(BR-\d+-\d+)', row.get('comum_exibicao') or row.get('comum_congregacao') or '')
         if not code:
+            continue
+        if (_norm(row.get('nome_completo')), code.group(1)) in CONFIRMED_MUSICAL_ROLES:
             continue
         name = CONFIRMED_NAMES.get((_norm(row.get('nome_completo')), code.group(1)), _norm(row.get('nome_completo')))
         matches = [source for source in sources if _norm(source.get('nome_aluno')) == name and

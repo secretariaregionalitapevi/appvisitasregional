@@ -1,0 +1,40 @@
+.darpe-document-dialog{width:min(650px,calc(100vw - 32px));max-height:90vh;overflow:auto;padding:28px;border:1px solid #cbd9e6;border-radius:13px}.darpe-document-dialog::backdrop{background:#132c4899;backdrop-filter:blur(5px)}.darpe-document-dialog h2{font-size:22px;color:#1e4b7a}.darpe-signature-check{display:flex;align-items:flex-start;gap:12px;margin-top:20px;line-height:1.6}.darpe-signature-check input{flex:0 0 20px;width:20px;height:20px;margin-top:4px}.darpe-registration-actions{display:flex;gap:7px;flex-wrap:wrap}.darpe-registration-actions .btn{font-size:12px}.darpe-process-state{display:inline-block;padding:5px 8px;border-radius:6px;font-size:11px;background:#fff2d9;color:#805e1e}.darpe-process-state.CONCLUIDO{background:#e4f5ed;color:#19734d}.darpe-process-state.DOCUMENTO_RECEBIDO{background:#eaf2fa;color:#1e4b7a}.darpe-process-state.DEVOLVIDA{background:#fbe9ec;color:#a4263e}#application-rows td small{display:block;margin-top:5px;color:#8092a4;font-size:11px}#application-rows td:first-child{min-width:220px}@media(max-width:800px){.darpe-document-dialog{padding:22px 18px}}@media(max-width:480px){}
+
+.letters-group-table thead .darpe-encarregados-head{background:#1e4b7a;color:#fff;font-weight:700}#darpe-applications .management-controls form{margin:0}#darpe-applications .management-reading{min-height:16px}
+
+.darpe-directory{padding:0 20px 20px}.darpe-directory-city{border-bottom:1px solid #d8e2ec;padding:12px 0}.darpe-directory summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;color:#1e4b7a;font-size:13px;padding:14px 0}.darpe-directory summary::before{content:'›';font-size:19px;flex:0 0 12px}.darpe-directory details[open]>summary::before{transform:rotate(90deg)}.darpe-directory summary>span,.darpe-directory summary>strong{flex:1}.darpe-directory summary small{color:#73889e;font-size:12px}.darpe-directory-roles{padding:0 4px 8px 24px}.darpe-directory-role{margin:0 0 12px}.darpe-directory-role>summary{background:#f5f9fc;border:1px solid #d8e2ec;border-radius:7px;padding:12px 14px}.darpe-directory-pagination{display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:12px;font-size:12px}.darpe-directory summary:focus-visible{outline:3px solid #78add8;outline-offset:2px}@media(max-width:600px){.darpe-directory{padding:0 12px 12px}.darpe-directory-roles{padding-left:10px}.darpe-directory summary{flex-wrap:wrap}.darpe-directory summary small{font-size:11px}}
+.darpe-registration-actions{justify-content:flex-end;align-items:center}
+#darpe-applications .letters-table thead th{text-align:center!important;vertical-align:middle}
+#application-rows td:not(:first-child){text-align:center}
+#application-rows .darpe-role-badges{justify-content:center}
+#application-rows .letters-actions-cell{width:410px;min-width:410px;text-align:center}
+#application-rows .letters-row-actions .darpe-document-action{width:auto;padding:0 9px;gap:6px;white-space:nowrap}
+#application-rows .darpe-registration-actions{justify-content:center;flex-wrap:nowrap;gap:5px}
+.darpe-directory-role>div{margin-top:18px;border:1px solid #d8e2ec;border-radius:9px;overflow:hidden}
+.darpe-directory-role{margin-bottom:22px}
+.darpe-directory-role>div:empty{display:none}
+.darpe-directory-role .table{margin-bottom:0}
+.darpe-directory-pagination{border-top:1px solid #e2e9f0;padding:16px}
+.darpe-directory-role .letters-table td{padding-top:17px;padding-bottom:17px}
+.darpe-manager-dialog{padding:0;width:min(900px,calc(100vw - 28px));max-height:90dvh;overflow:hidden}
+.darpe-manager-dialog[open]{display:flex;flex-direction:column}
+.darpe-manager-dialog>header{padding:22px 26px;background:#1e4b7a;flex-shrink:0}
+.darpe-manager-dialog>header h2{color:#fff;font-size:21px;margin:0}
+.darpe-manager-dialog [data-manager-body]{padding:24px 26px;overflow-y:auto;min-height:0}
+.darpe-manager-dialog>footer{padding:16px 26px;border-top:1px solid #d8e2ec;background:#f5f8fb;display:flex;justify-content:flex-end;gap:10px;flex-shrink:0}
+.darpe-manager-context{padding:16px;border-radius:10px;background:#edf4fa;margin-bottom:22px}
+.darpe-manager-context strong,.darpe-manager-context span{display:block;overflow-wrap:anywhere}
+.darpe-manager-context strong{color:#1e4b7a;font-size:15px}.darpe-manager-context span{font-size:12px;color:#6b8095;margin-top:6px}
+.darpe-manager-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.darpe-manager-options .btn{padding:20px 10px;white-space:normal}.darpe-manager-options i{display:block;font-size:23px;margin-bottom:12px}
+.darpe-manager-documents{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid #e1e8ef;padding-top:22px}
+.darpe-manager-documents h3{flex:0 0 100%;font-size:15px;color:#1e4b7a;margin-bottom:6px}
+.darpe-manager-section{margin-bottom:24px}.darpe-manager-section h3{font-size:15px;color:#1e4b7a;margin-bottom:15px}
+.darpe-manager-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:0}
+.darpe-manager-fields label{font-size:12px;color:#1e4b7a}.darpe-manager-fields label>.form-control,.darpe-manager-fields label>.form-select{margin-top:7px;min-height:40px}
+.darpe-manager-fields dt{font-size:11px;color:#71869b;font-weight:400;margin-bottom:5px}.darpe-manager-fields dd{font-size:13px;line-height:1.6;margin:0;padding:0 0 12px;border-bottom:1px solid #e6edf4;overflow-wrap:anywhere}
+.darpe-manager-roles{display:flex;flex-wrap:wrap;gap:14px 20px}.darpe-manager-roles label{display:flex;gap:9px;align-items:center;font-size:13px}.darpe-manager-roles input[type=checkbox]{appearance:auto;width:19px;height:19px;min-height:19px;flex:0 0 19px;margin:0;padding:0;accent-color:#1e4b7a}
+.darpe-manager-role{background:#edf4fa;color:#1e4b7a;padding:5px 10px;border-radius:20px;font-size:12px}
+.darpe-manager-note{font-size:12px;line-height:1.7;color:#6b8095;padding-top:16px;border-top:1px solid #d8e2ec}
+@media(max-width:600px){.darpe-manager-options,.darpe-manager-fields{grid-template-columns:1fr}.darpe-manager-options .btn{padding:14px}.darpe-manager-options i{display:inline-block;margin:0 8px 0 0;font-size:17px}.darpe-manager-dialog [data-manager-body]{padding:20px 16px}.darpe-manager-dialog>footer{padding:14px 16px}}
+

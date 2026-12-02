@@ -12,10 +12,11 @@ from openpyxl.utils import get_column_letter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, PageBreak, Flowable
 
 from .music_events_filenames import report_scope
 from .music_ministry_domain import TITLE, ROLES, KINDS, STATES, code, regional_city
+from .music_events_import import norm
 
 NAVY, PALE = '1E4B7A', 'EAF2F8'
 WIDTH, HEIGHT = landscape(A4)
@@ -23,9 +24,28 @@ USEFUL = WIDTH - 56
 STYLE = ParagraphStyle('ministry-body', fontName='Helvetica', fontSize=8, leading=11, textColor=colors.HexColor('#263238'))
 
 
+class MunicipalityLabel(Flowable):
+    def __init__(self, text, height):
+        super().__init__()
+        self.text, self.width, self.height = text, 12, height
+
+    def draw(self):
+        from reportlab.pdfbase.pdfmetrics import stringWidth
+        font_size = min(8, (self.height - 8) / max(stringWidth(self.text, 'Helvetica-Bold', 1), 1))
+        self.canv.saveState()
+        self.canv.translate(self.width / 2, self.height / 2)
+        self.canv.rotate(90)
+        self.canv.setFont('Helvetica-Bold', font_size)
+        self.canv.setFillColor(colors.HexColor('#173F67'))
+        self.canv.drawCentredString(0, -font_size / 3, self.text)
+        self.canv.restoreState()
+
+
 def status_colors(value):
-    if value in ('Presente', 'Justificou'):
+    if value == 'Presente':
         return '167853', 'E5F4EC'
+    if value == 'Justificou':
+        return '226DA9', 'EDF5FB'
     if value in (STATES['SEM_REGISTRO'], 'Não justificou', 'NJ'):
         return 'B4233D', 'FCE8EC'
     if value in (STATES['CONFERIR'], 'Sem encarregado'):
@@ -71,6 +91,17 @@ def selected_event(data):
 def event_rows(data):
     filters = data.get('filters', {})
     selected_event = filters.get('evento') or ''
+    role_filter = filters.get('cargo')
+    # Enforce the selected role in this export boundary too, including multi-role people.
+    if role_filter:
+        filtered_rows = []
+        for row in data['rows']:
+            cells = [{**cell, 'roles': [role_filter]} for cell in row['cells']
+                     if role_filter in cell.get('roles', row.get('roles', []))
+                     and (not selected_event or cell['event_id'] == selected_event)]
+            if cells:
+                filtered_rows.append({**row, 'cells': cells})
+        data = {**data, 'rows': filtered_rows}
     if not selected_event.startswith('legado:') or filters.get('cargo') not in ('', 'ENCARREGADO_LOCAL'):
         return [[row['municipio'], row['nome'].upper(), ' / '.join(ROLES.get(role, role) for role in cell['roles']),
                  cell['comum'], STATES[cell['situacao']]] for row in data['rows'] for cell in row['cells']]
@@ -104,14 +135,14 @@ def event_rows(data):
                 or filters.get('situacao') and filters['situacao'] != status.get('situacao')):
             continue
         candidates = candidates_by_common.get(common_code, [])
-        if any(cell.get('situacao') == 'PRESENTE' for _, cell in candidates):
+        if any(cell.get('situacao') in ('PRESENTE', 'JUSTIFICOU') or cell.get('version', 0) for _, cell in candidates):
             continue
         names = [] if status.get('situacao') == 'SEM_ENCARREGADO' else sorted(
             {row['nome'] for row, _ in candidates}, key=str.casefold)
         name = ' / '.join(names) or '—'
         if search and search not in ' '.join((name, municipality, status.get('comum', ''))).casefold():
             continue
-        conductor_rows.append([municipality, name.upper(), 'Conferência por comum',
+        conductor_rows.append([municipality, name.upper(), 'Encarregado Local',
                                status.get('comum') or common_code, label])
         replaced_commons.add(common_code)
 
@@ -163,7 +194,82 @@ def event_heading(event):
 
 SUMMARY = ['Município', 'Nome', 'Cargo', 'Comum', 'Presenças / conferidos', 'Justificou', 'Sem presença', 'Pendentes', 'Sem dados']
 DETAIL = ['Município', 'Nome', 'Data', 'Evento', 'Tipo', 'Local', 'Modalidade', 'Situação', 'Observações']
-EVENT = ['Município', 'Nome', 'Cargo', 'Comum de origem', 'Situação']
+EVENT = ['Município', 'Comum Congregação', 'Nome', 'Ministério / Cargo', 'Situação']
+
+
+def ordered_event_rows(data):
+    rows = [[city, common, name, role, 'Não justificou' if state == STATES['SEM_REGISTRO'] else state]
+            for city, name, role, common, state in event_rows(data)]
+    return sorted(rows, key=lambda row: (norm(row[0]), norm(row[1].split(' - ', 1)[-1]), norm(row[2])))
+
+
+def grouped_event_tables(rows, heading, first_page_height=None):
+    """Repeat the side municipality identifier and table header on every page."""
+    from .music_events_annual_reports import CITY_COLORS
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+    widths = [18, 230, USEFUL - 18 - 230 - 115 - 100, 115, 100]
+    cell_style = ParagraphStyle('compact-event', parent=STYLE, fontSize=7.5, leading=9.5)
+    page_height = HEIGHT - 100 - 34 - 12
+    blocks = []
+    def row_heights(chunk):
+        heights = [max(16, max(p(value, cell_style).wrap(widths[col] - 8, 1000)[1] + 5.5
+                   for col, value in enumerate(row) if col)) for row in chunk]
+        start = 0
+        while start < len(chunk):
+            end = start + 1
+            while end < len(chunk) and chunk[end][0] == chunk[start][0]:
+                end += 1
+            minimum = stringWidth(chunk[start][0], 'Helvetica-Bold', 8) + 20
+            heights[start] += max(0, minimum - sum(heights[start:end]))
+            start = end
+        return heights
+
+    # Keep each page's vertical city labels legible, including short end blocks.
+    chunks, chunk = [], []
+    for row in rows:
+        limit = first_page_height if not chunks and first_page_height is not None else page_height
+        if chunk and 18 + sum(row_heights(chunk + [row])) > limit:
+            chunks.append(chunk)
+            chunk = []
+        chunk.append(row)
+    if chunk:
+        chunks.append(chunk)
+    for chunk in chunks:
+        body = [[p(label, heading) for label in ['', *EVENT[1:]]]]
+        heights = [18, *row_heights(chunk)]
+        for row in chunk:
+            line = ['']
+            for col, value in enumerate(row[1:], 1):
+                palette = status_colors(value) if col == 4 else None
+                style = ParagraphStyle('event-cell', parent=cell_style,
+                    alignment=1 if col in (3, 4) else 0,
+                    fontName='Helvetica-Bold' if col == 4 else 'Helvetica',
+                    textColor=colors.HexColor('#' + palette[0]) if palette else STYLE.textColor)
+                line.append(p(value, style))
+            body.append(line)
+        commands = [('BACKGROUND', (0, 0), (-1, 0), colors.HexColor('#1E4B7A')),
+            ('ROWBACKGROUNDS', (1, 1), (-1, -1), [colors.white, colors.HexColor('#F4F6F8')]),
+            ('GRID', (0, 0), (-1, -1), .35, colors.HexColor('#C8D1DA')),
+            ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'),
+            ('TOPPADDING', (0, 0), (-1, -1), 2.75), ('BOTTOMPADDING', (0, 0), (-1, -1), 2.75),
+            ('LEFTPADDING', (1, 0), (-1, -1), 4), ('RIGHTPADDING', (1, 0), (-1, -1), 4),
+            ('LEFTPADDING', (0, 0), (0, -1), 3), ('RIGHTPADDING', (0, 0), (0, -1), 3)]
+        start = 0
+        while start < len(chunk):
+            city, end = chunk[start][0], start
+            while end + 1 < len(chunk) and chunk[end + 1][0] == city:
+                end += 1
+            height = sum(heights[start + 1:end + 2])
+            label = MunicipalityLabel(city, height - 12)
+            body[start + 1][0] = label
+            commands.extend([('SPAN', (0, start + 1), (0, end + 1)),
+                ('BACKGROUND', (0, start + 1), (0, end + 1), colors.HexColor(CITY_COLORS.get(city, '#EAF2F8'))),
+                ('ALIGN', (0, start + 1), (0, end + 1), 'CENTER')])
+            start = end + 1
+        table = Table(body, colWidths=widths, rowHeights=heights, repeatRows=1)
+        table.setStyle(TableStyle(commands))
+        blocks.append(table)
+    return blocks
 
 
 def build_pdf(data, actor, now):
@@ -175,11 +281,12 @@ def build_pdf(data, actor, now):
     bold = ParagraphStyle('bold', parent=STYLE, fontName='Helvetica-Bold', textColor=colors.HexColor('#1E4B7A'))
     def header(canvas, document):
         canvas.saveState()
-        entity = ParagraphStyle('entity', parent=bold, fontSize=15, leading=18, alignment=1, textColor=colors.black)
-        centered = ParagraphStyle('centered', parent=STYLE, fontSize=9, leading=12, alignment=1)
-        module = ParagraphStyle('module', parent=bold, fontSize=11, leading=13, alignment=1)
+        entity = ParagraphStyle('entity', parent=bold, fontSize=15, leading=20, spaceAfter=4, alignment=1, textColor=colors.black)
+        centered = ParagraphStyle('centered', parent=STYLE, fontSize=9, leading=13, alignment=1)
+        region = ParagraphStyle('header-region', parent=centered, spaceAfter=5)
+        module = ParagraphStyle('module', parent=bold, fontSize=11, leading=15, spaceAfter=5, alignment=1)
         meta = ParagraphStyle('meta', parent=STYLE, alignment=2, fontSize=7, leading=10)
-        title = [p('CONGREGAÇÃO CRISTÃ NO BRASIL', entity), p('Regional Itapevi - São Paulo', centered),
+        title = [p('CONGREGAÇÃO CRISTÃ NO BRASIL', entity), p('Regional Itapevi - São Paulo', region),
                  p('Relatório de Presença', module), p(report_title if by_event else 'Acompanhamento anual por pessoa', centered)]
         metadata = Paragraph(f'<b>Página:</b> {document.page}<br/><b>Emissão:</b> {now:%d/%m/%Y %H:%M}<br/><b>Recorte:</b> {escape(scope_text(data)[0])}<br/><b>Responsável:</b> Secretaria Regional da Música', meta)
 
@@ -218,18 +325,38 @@ def build_pdf(data, actor, now):
     event = selected_event(data)
     event_title = event['titulo'] if event else 'Todos os eventos do ano'
     event_date = '/'.join(str(event['date'])[:10].split('-')[::-1]) if event else str(data['year'])
-    selected_common_count = len({(r['municipio'], r['comum'].split(' - ')[0]) for r in data['rows']})
+    report_rows = ordered_event_rows(data) if by_event else None
+    selected_common_count = (len({(row[0], code(row[1])) for row in report_rows}) if by_event else
+                             len({(r['municipio'], code(r['comum'])) for r in data['rows']}))
+    report_count = len(report_rows) if by_event else len(data['rows'])
     band_text = (f'<b>Evento:</b> {escape(event_title)}<br/>'
                  f'<b>Data / período:</b> {event_date} &nbsp; | &nbsp; <b>Municípios:</b> {escape(scope_text(data)[1])}<br/>'
                  f'<b>Cargo:</b> {escape(ROLES.get(data.get("filters", {}).get("cargo"), "Todos os cargos").replace("Encarregado local", "Encarregado Local"))} &nbsp; | &nbsp; '
                  f'<b>Situação:</b> {escape(STATES.get(data.get("filters", {}).get("situacao"), "Todas as situações"))}<br/>'
-                 f'<b>Pessoas na lista:</b> {len(data["rows"])} &nbsp; | &nbsp; <b>Comuns na lista:</b> {selected_common_count}')
+                 f'<b>Pessoas na lista:</b> {report_count} &nbsp; | &nbsp; <b>Comuns na lista:</b> {selected_common_count}')
     band = Table([[Paragraph(band_text, STYLE)]], colWidths=[USEFUL])
     band.setStyle(TableStyle([('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#EAF2F8')),
                              ('TOPPADDING', (0, 0), (-1, -1), 8), ('BOTTOMPADDING', (0, 0), (-1, -1), 8)]))
     if by_event:
-        story = [band, Spacer(1, 12), p(f'{report_title} · {len(data["rows"])} pessoas', bold), Spacer(1, 8),
-                 table(EVENT, event_rows(data), [100, 195, 115, USEFUL - 505, 95])]
+        rows = ordered_event_rows(data)
+        story = [band, Spacer(1, 10)]
+        if data.get('filters', {}).get('cadastro_completo'):
+            story.extend([p('Público esperado: cadastro de encarregados por comum, com os vínculos históricos disponíveis. '
+                'Na falta de histórico, usa-se o cadastro atual. Presenças nominais têm prioridade.'), Spacer(1, 8)])
+        counts = {state: sum(row[-1] == state for row in rows) for state in ('Presente', 'Justificou', 'Não justificou')}
+        unresolved_count = len(rows) - sum(counts.values())
+        story.extend([p(f'{len(rows)} registros · {counts["Presente"]} presentes · {counts["Justificou"]} justificaram · '
+                       f'{counts["Não justificou"]} não justificaram' +
+                       (f' · {unresolved_count} a conferir' if unresolved_count else ''), bold), Spacer(1, 8)])
+        available_height = HEIGHT - doc.topMargin - doc.bottomMargin - 12
+        consumed = sum(flowable.wrap(USEFUL - 12, available_height)[1] for flowable in story)
+        blocks = grouped_event_tables(rows, heading, first_page_height=available_height - consumed)
+        for index, block in enumerate(blocks):
+            if index:
+                story.append(PageBreak())
+            story.append(block)
+        if not blocks:
+            story.append(p('Nenhum registro para o recorte.'))
         doc.build(story, onFirstPage=header, onLaterPages=header)
         return stream.getvalue()
     events = matrix_events(data)
@@ -255,7 +382,7 @@ def build_excel(data, actor, now):
     sheets = [('Acompanhamento', headers, rows, [22, 38, 48, 28] + [25] * len(events))]
     if data.get('filters', {}).get('evento'):
         title = 'Presenças' if data.get('filters', {}).get('situacao') == 'PRESENTE' else 'Participação'
-        sheets = [(title, EVENT, event_rows(data), [28, 42, 30, 55, 28])]
+        sheets = [(title, EVENT, ordered_event_rows(data), [28, 55, 42, 30, 28])]
     for index, (name, headers, rows, widths) in enumerate(sheets):
         sheet = workbook.active if index == 0 else workbook.create_sheet(name)
         sheet.title = name

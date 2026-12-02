@@ -22,6 +22,7 @@ class SupabaseAuthMiddleware:
             '/user/cadastro',
             '/api/auth/',
             '/darpe/mobile/api/',  # Bearer validado pela própria API; cookies não autenticam.
+            '/darpe/inscricao/',  # Ficha pública; CSRF e acesso ao PDF pela sessão de envio.
             '/visitas/navegar/',
             '/justificativas/',  # Formulário e API públicos; CSRF preservado.
             '/justificativas-musicais/',  # Compatibilidade dos links antigos.

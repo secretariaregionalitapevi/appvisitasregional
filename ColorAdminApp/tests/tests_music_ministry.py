@@ -117,6 +117,86 @@ class MinistryDomainTests(SimpleTestCase):
         self.assertEqual(jose['cells'][0]['situacao'], 'SEM_REGISTRO')
         self.assertEqual((jose['present'], jose['verified']), (0, 1))
 
+    def test_single_registered_event_site_is_shown_without_personal_attendance(self):
+        event = {'id': 'rt', 'titulo': 'Reunião Técnica', 'tipo': 'REUNIAO_TECNICA', 'data_evento': '2026-11-28'}
+        result = history(self.people, [], [], [event], [], self.catalog, {'level': 'regional'},
+                         {'ano': 2026, 'evento': 'legado:rt'}, legacy_sites=[
+                             {'id': 'site', 'evento_id': 'rt', 'nome': 'ITAPEVI', 'municipio': 'ITAPEVI'}])
+        self.assertTrue(result['rows'])
+        self.assertTrue(all(row['cells'][0]['local'] == 'ITAPEVI' for row in result['rows']))
+        self.assertTrue(all(row['cells'][0]['situacao'] == 'SEM_DADOS' for row in result['rows']))
+
+    def test_confirmed_itapevi_meeting_combines_sources_and_preserves_conflict(self):
+        jose = next(person for person in self.people if person['nome'] == 'José Silva')
+        legacy_event = dict(id='legacy-tech', titulo='Reunião Técnica', tipo='REUNIAO_TECNICA',
+                            data_evento='2026-11-28', status='ABERTO')
+        own_event = dict(id='own-general', titulo='Reunião Geral da Música (Itapevi)',
+                         tipo='REUNIAO_MINISTERIO', data_evento='2026-11-28', local='Itapevi',
+                         modalidade='PRESENCIAL')
+        entry = dict(id='participation-original', event_id='own-general', person_key=jose['key'],
+                     nome=jose['nome'], comum=jose['comum'], municipio=jose['municipio'],
+                     roles=jose['roles'], situacao='PRESENTE', observacoes='Presença da fonte própria',
+                     source={'source_marker': 'kept'}, version=4)
+        review = dict(id='review-original', event_id='legacy-tech', person_key=jose['key'],
+                      nome=jose['nome'], comum=jose['comum'], municipio=jose['municipio'],
+                      roles=jose['roles'], situacao='SEM_REGISTRO', observacoes='Conferência legada',
+                      version=7)
+        result = history(self.people, [own_event], [entry], [legacy_event], [], self.catalog,
+                         {'level': 'regional'}, {'ano': 2026, 'evento': 'own-general'},
+                         [review])
+        row = next(person for person in result['rows'] if person['key'] == jose['key'])
+        self.assertEqual(len(row['cells']), 1)
+        cell = row['cells'][0]
+        self.assertEqual((cell['event_id'], cell['titulo'], cell['situacao']),
+                         ('own-general', 'Reunião Geral da Música', 'CONFERIR'))
+        self.assertFalse(cell['can_review'])
+        self.assertFalse(cell['can_exclude'])
+        self.assertEqual(set(cell['source_event_ids']), {'legado:legacy-tech', 'own-general'})
+        self.assertEqual({source['situacao'] for source in cell['source_states']},
+                         {'PRESENTE', 'SEM_REGISTRO'})
+        original_entry = next(source for source in cell['source_cells']
+                              if source['event_id'] == 'own-general')
+        original_review = next(source for source in cell['source_cells']
+                               if source['event_id'] == 'legado:legacy-tech')['source_review']
+        self.assertEqual((original_entry['id'], original_entry['source'], original_entry['observacoes']),
+                         ('participation-original', {'source_marker': 'kept'}, 'Presença da fonte própria'))
+        self.assertEqual(original_entry['source_event']['titulo'], 'Reunião Geral da Música (Itapevi)')
+        self.assertEqual((original_review['id'], original_review['situacao'], original_review['version']),
+                         ('review-original', 'SEM_REGISTRO', 7))
+        self.assertIn('Presente', cell['observacoes'])
+        self.assertIn('Não participou', cell['observacoes'])
+
+    def test_other_technical_meetings_and_dates_remain_separate(self):
+        events = [
+            dict(id='legacy-tech', titulo='Reunião Técnica', tipo='REUNIAO_TECNICA',
+                 data_evento='2026-11-28', status='ABERTO'),
+            dict(id='other-tech', titulo='Reunião Técnica', tipo='REUNIAO_TECNICA',
+                 data_evento='2026-11-27', status='ABERTO'),
+            dict(id='regional-tech', titulo='Reunião Técnica Regional', tipo='REUNIAO_TECNICA',
+                 data_evento='2026-11-28', status='ABERTO'),
+        ]
+        own = [dict(id='own-general', titulo='Reunião Geral da Música (Itapevi)',
+                    tipo='REUNIAO_MINISTERIO', data_evento='2026-11-28', local='Itapevi',
+                    modalidade='PRESENCIAL')]
+        result = history(self.people, own, [], events, [], self.catalog, {'level': 'regional'}, {'ano': 2026})
+        ids = {option['id'] for option in result['event_options']}
+        self.assertEqual(ids, {'own-general', 'legado:other-tech', 'legado:regional-tech'})
+
+    def test_audited_exclusion_removes_only_selected_person_and_event(self):
+        events = [dict(id='jan', titulo='Ensaio', tipo='ENSAIO_REGIONAL', data_evento='2026-01-18'),
+                  dict(id='may', titulo='Ensaio', tipo='ENSAIO_REGIONAL', data_evento='2026-05-17')]
+        records = [dict(id='record-jan', evento_id='jan', sam_pessoa_id='1', nome='José Silva',
+                        comum_codigo='BR-22-1', cargo='Encarregado Local', situacao='PRESENTE'),
+                   dict(id='record-may', evento_id='may', sam_pessoa_id='1', nome='José Silva',
+                        comum_codigo='BR-22-1', cargo='Encarregado Local', situacao='PRESENTE')]
+        excluded = [dict(event_id='jan', person_key='irmandade:member', origin='LEGADO',
+                         source_record_ids=['record-jan'])]
+        result = history(self.people, [], [], events, records, self.catalog, {'level': 'regional'},
+                         {'ano': 2026}, exclusions=excluded)
+        jose = next(row for row in result['rows'] if row['nome'] == 'José Silva')
+        self.assertEqual([cell['event_id'] for cell in jose['cells']], ['legado:may'])
+        self.assertEqual(jose['present'], 1)
+
     def test_local_leader_absence_is_shown_outside_municipal_rotation(self):
         event = dict(id='july', titulo='Ensaio', tipo='ENSAIO_REGIONAL', data_evento='2026-07-19')
         records = [dict(evento_id='july', nome='Outro participante', comum_codigo='BR-22-2', situacao='PRESENTE')]
@@ -158,14 +238,14 @@ class MinistryDomainTests(SimpleTestCase):
         self.assertEqual(own['rows'][0]['cells'][0]['situacao'], 'NAO_APLICA')
         self.assertEqual(own['rows'][0]['verified'], 0)
 
-    def test_legacy_attendance_is_individual_and_missing_stays_pending(self):
+    def test_legacy_attendance_is_individual_and_missing_is_not_invented_as_pending(self):
         events = [{'id': 'jan', 'titulo': 'Ensaio', 'tipo': 'ENSAIO_REGIONAL', 'data_evento': '2026-01-18'},
                   {'id': 'may', 'titulo': 'Ensaio', 'tipo': 'ENSAIO_REGIONAL', 'data_evento': '2026-05-17'}]
         records = [{'evento_id': 'jan', 'sam_pessoa_id': '1', 'nome': 'José Silva',
                     'comum_codigo': 'BR-22-1', 'cargo': 'Encarregado Local', 'situacao': 'PRESENTE'}]
         result = history(self.people, [], [], events, records, self.catalog, {'level': 'regional'}, {'ano': 2026})
         jose = next(r for r in result['rows'] if r['nome'] == 'José Silva')
-        self.assertEqual((jose['present'], jose['verified'], jose['pending']), (1, 1, 1))
+        self.assertEqual((jose['present'], jose['verified'], jose['pending']), (1, 1, 0))
         maria = next(r for r in result['rows'] if r['nome'] == 'Maria Souza')
         self.assertEqual(maria['cells'], [])
 
@@ -213,6 +293,21 @@ class MinistryDomainTests(SimpleTestCase):
         matches = match_person({'nome': 'Outra pessoa', 'comum': self.catalog[0]['comum']}, people)
         self.assertEqual(matches[0]['key'], 'importado:stable')
 
+    def test_imported_directory_does_not_duplicate_sam_identity_or_merge_two_leaders(self):
+        first = next(p for p in self.people if p['nome'] == 'José Silva')
+        second = {**first, 'key': 'sam:second', 'aliases': ['sam:second'], 'nome': 'Outro encarregado'}
+        directory = [{'person_key': 'importado:first', 'nome': first['nome'], 'comum': first['comum'],
+                      'municipio': first['municipio'], 'roles': first['roles']}]
+        people = include_directory([first, second], directory)
+        self.assertEqual(len(people), 2)
+        self.assertEqual([p['key'] for p in match_person({'nome': first['nome'], 'comum': first['comum']}, people)], [first['key']])
+        self.assertEqual([p['key'] for p in match_person({'nome': second['nome'], 'comum': second['comum']}, people)], [second['key']])
+
+    def test_specific_secretary_title_replaces_generic_title(self):
+        from ColorAdminApp.modules.music_ministry_domain import specific_secretary_roles
+        self.assertEqual(specific_secretary_roles(['SECRETARIO_A_MUSICA', 'SECRETARIO_MUSICA']), ['SECRETARIO_MUSICA'])
+        self.assertEqual(specific_secretary_roles(['SECRETARIO_A_MUSICA', 'SECRETARIA_MUSICA']), ['SECRETARIA_MUSICA'])
+
     def test_confirmed_alias_uses_registry_name_and_counts_presence_once(self):
         canonical = next(p for p in self.people if p['nome'] == 'José Silva')
         old = {'event_id': 'bras', 'person_key': 'importado:old', 'nome': 'José da Silva',
@@ -254,6 +349,74 @@ class MinistryDomainTests(SimpleTestCase):
 
 
 class MinistryApiTests(SimpleTestCase):
+    @patch.object(api.music_events, '_allowed', return_value=True)
+    @patch.object(api, '_event_catalog')
+    def test_event_picker_returns_latest_event_first(self, catalog, _):
+        catalog.return_value = ([
+            {'id': 'earlier', 'data_evento': '2026-11-20', 'titulo': 'Ensaio'},
+            {'id': 'latest', 'data_evento': '2026-11-28', 'titulo': 'Reunião Técnica'},
+        ], [])
+        response = api.api_events(self.request(data={'ano': '2026'}))
+        payload = json.loads(response.content)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(payload['events'][0]['id'], 'legado:latest')
+        self.assertEqual(payload['events'][0]['date'], '2026-11-28')
+
+    @patch.object(api.music_events, '_allowed', return_value=True)
+    @patch.object(api, '_event_catalog')
+    def test_event_picker_shows_confirmed_duplicate_as_one_meeting(self, catalog, _):
+        catalog.return_value = ([
+            {'id': 'legacy-tech', 'titulo': 'Reunião Técnica', 'tipo': 'REUNIAO_TECNICA',
+             'data_evento': '2026-11-28', 'status': 'ABERTO'},
+            {'id': 'other-tech', 'titulo': 'Reunião Técnica', 'tipo': 'REUNIAO_TECNICA',
+             'data_evento': '2026-11-27', 'status': 'ABERTO'},
+            {'id': 'regional-tech', 'titulo': 'Reunião Técnica Regional', 'tipo': 'REUNIAO_TECNICA',
+             'data_evento': '2026-11-28', 'status': 'ABERTO'},
+        ], [
+            {'id': 'own-general', 'titulo': 'Reunião Geral da Música (Itapevi)',
+             'tipo': 'REUNIAO_MINISTERIO', 'data_evento': '2026-11-28', 'local': 'Itapevi'},
+        ])
+        payload = json.loads(api.api_events(self.request(data={'ano': '2026'})).content)
+        meeting = next(event for event in payload['events'] if event['id'] == 'own-general')
+        self.assertEqual((meeting['titulo'], meeting['date'], meeting['local']),
+                         ('Reunião Geral da Música', '2026-11-28', 'Itapevi'))
+        self.assertEqual(meeting['source_event_ids'], ['legado:legacy-tech', 'own-general'])
+        event_ids = {event['id'] for event in payload['events']}
+        self.assertEqual(sum(event['titulo'] == 'Reunião Geral da Música'
+                             for event in payload['events']), 1)
+        self.assertIn('legado:other-tech', event_ids)
+        self.assertIn('legado:regional-tech', event_ids)
+        selected_legacy, selected_own = api.select_ministry_events(
+            catalog.return_value[0], catalog.return_value[1], 'own-general')
+        self.assertEqual([event['id'] for event in selected_legacy], ['legacy-tech'])
+        self.assertEqual([event['id'] for event in selected_own], ['own-general'])
+
+    @patch.object(api, '_reference_rows', return_value=[])
+    def test_identity_links_are_limited_to_loaded_events(self, read_rows):
+        api._read_event_identity_links(['event-a', 'event-b'])
+        filters = read_rows.call_args.kwargs
+        self.assertEqual(filters['event_id'], 'in.(event-a,event-b)')
+        self.assertIn('source->>canonical_person_key', filters)
+
+    @patch.object(api, '_reference_rows', return_value=[])
+    def test_transitions_are_batched_for_registered_students(self, read_rows):
+        ids = [f'student-{index}' for index in range(101)]
+        api._read_student_transitions(ids)
+        self.assertEqual(read_rows.call_count, 2)
+        self.assertEqual(read_rows.call_args_list[0].kwargs['aluno_id'], 'in.(' + ','.join(ids[:100]) + ')')
+        self.assertEqual(read_rows.call_args_list[1].kwargs['aluno_id'], 'in.(' + ids[-1] + ')')
+
+    @patch.object(api, '_event_catalog')
+    @patch.object(api, '_sources', return_value=source_data())
+    def test_initial_view_reads_only_latest_event(self, sources, catalog):
+        catalog.return_value = ([
+            {'id': 'old', 'data_evento': '2026-01-18', 'titulo': 'Ensaio', 'status': 'ABERTO'},
+            {'id': 'latest', 'data_evento': '2026-11-28', 'titulo': 'Reunião', 'status': 'ABERTO'},
+        ], [])
+        result = api.dashboard_data(self.request(data={'ano': '2026', 'inicial': '1'}))
+        self.assertEqual(result['filters']['evento'], 'legado:latest')
+        self.assertEqual(sources.call_args.args[2], 'legado:latest')
+
     @patch.object(api.music_events, '_allowed', return_value=True)
     @patch.object(api, '_sources')
     @patch.object(api, '_rpc', return_value={'id': 'bras'})
@@ -322,6 +485,65 @@ class MinistryApiTests(SimpleTestCase):
         request = self.factory.post('/', '{}', content_type='application/json')
         request.session = self.request().session
         self.assertEqual(api.api_manage(request, 'salvar').status_code, 403)
+
+    @patch.object(api.music_events, '_allowed', return_value=True)
+    @patch.object(api.music_events, '_read')
+    @patch.object(api, '_sources')
+    @patch.object(api, '_rpc', return_value={'excluded': 1})
+    def test_exclusion_uses_scoped_person_and_audited_rpc(self, rpc, sources, read, _):
+        data = source_data()
+        data['exclusion_available'] = True
+        data['events'] = [dict(id='meeting', titulo='Reunião', tipo='REUNIAO_MINISTERIO',
+                               data_evento='2026-10-06', local='Brás', modalidade='PRESENCIAL')]
+        person = roster(data['registry'], data['members'], data['catalog'])[0]
+        data['entries'] = [dict(event_id='meeting', person_key=person['key'], nome=person['nome'],
+                                comum=person['comum'], municipio=person['municipio'], roles=person['roles'],
+                                situacao='PRESENTE', observacoes='', source={}, version=1)]
+        sources.return_value = data
+        read.return_value = [data['events'][0]]
+        request = self.factory.post('/', json.dumps({'event_id': 'meeting', 'person_keys': [person['key']]}),
+                                    content_type='application/json')
+        request.session = self.request().session
+        response = api.api_manage(request, 'excluir')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(rpc.call_args.args[0], 'musica_ministerio_conferir')
+        self.assertEqual(rpc.call_args.args[1]['p_pessoa'], person['key'])
+        self.assertEqual(rpc.call_args.args[1]['p_situacao'], 'NAO_APLICA')
+
+    @patch.object(api.music_events, '_allowed', return_value=True)
+    @patch.object(api.music_events, '_read')
+    @patch.object(api, '_sources')
+    @patch.object(api, '_rpc', return_value={'excluded': 1})
+    def test_manual_legacy_presence_can_be_excluded_without_imported_record(self, rpc, sources, read, _):
+        for state in api.STATES:
+            with self.subTest(state=state):
+                data = source_data()
+                data['exclusion_available'] = True
+                event = dict(id='manual', titulo='Meeting', tipo='REUNIAO_MINISTERIO',
+                             data_evento='2026-10-06', local='Itapevi')
+                data['legacy_events'] = [event]
+                person = roster(data['registry'], data['members'], data['catalog'])[0]
+                data['legacy_reviews'] = [dict(event_id='manual', person_key=person['key'],
+                    nome=person['nome'], comum=person['comum'], municipio=person['municipio'],
+                    roles=person['roles'], situacao=state, observacoes='Manual review', version=1)]
+                sources.return_value = data
+                read.return_value = [event]
+                request = self.factory.post('/', json.dumps({'event_id': 'legado:manual',
+                    'person_keys': [person['key']]}), content_type='application/json')
+                request.session = self.request().session
+                response = api.api_manage(request, 'excluir')
+                self.assertEqual(response.status_code, 200)
+                payload = rpc.call_args.args[1]
+                self.assertEqual(rpc.call_args.args[0], 'musica_ministerio_conferir_legado')
+                self.assertEqual(payload['p_pessoa']['person_key'], person['key'])
+                self.assertEqual(payload['p_pessoa']['situacao'], 'NAO_APLICA')
+                removed = history(roster(data['registry'], data['members'], data['catalog']),
+                    [], [], [event], [], data['catalog'], {'level': 'regional'},
+                    {'ano': 2026}, data['legacy_reviews'], exclusions=[
+                        dict(event_id='manual', person_key=person['key'], origin='LEGADO',
+                             source_record_ids=[])])
+                self.assertFalse(any(c['event_id'] == 'legado:manual'
+                    for row in removed['rows'] if person['key'] in row['aliases'] for c in row['cells']))
 
     @patch.object(api, '_sources', return_value=source_data())
     def test_filters_are_shared_with_exports(self, sources):
@@ -453,7 +675,7 @@ class MinistryApiTests(SimpleTestCase):
         self.assertNotIn('MARIA SOUZA', text)
         workbook = load_workbook(BytesIO(excel.content))
         self.assertEqual(workbook.sheetnames, ['Presenças'])
-        self.assertEqual(workbook.active['B8'].value, 'JOSÉ SILVA')
+        self.assertEqual(workbook.active['C8'].value, 'JOSÉ SILVA')
         self.assertEqual(workbook.active.max_row, 8)
 
     def test_regional_event_report_includes_common_statuses_and_centers_situation(self):
@@ -500,6 +722,7 @@ class MinistryApiTests(SimpleTestCase):
         }
         rows = event_rows(data)
         labels = {row[4] for row in rows}
+        self.assertNotIn('Conferência por comum', {row[2] for row in rows})
         self.assertTrue({'Presente', 'Justificou', 'Não participou', 'Não justificou',
                          'Sem encarregado', 'Enfermo', 'Não informado'} <= labels)
         self.assertIn('JOSÉ SILVA', {row[1] for row in rows})
@@ -507,12 +730,12 @@ class MinistryApiTests(SimpleTestCase):
 
         workbook = load_workbook(BytesIO(build_excel(data, 'Teste', datetime(2026, 11, 12, 13, 0))))
         self.assertEqual(workbook.sheetnames, ['Participação'])
-        self.assertIn('JOSÉ SILVA', [workbook.active.cell(row, 2).value
+        self.assertIn('JOSÉ SILVA', [workbook.active.cell(row, 3).value
                                     for row in range(8, workbook.active.max_row + 1)])
         self.assertEqual(workbook.active['E8'].alignment.horizontal, 'center')
         pdf = PdfReader(BytesIO(build_pdf(data, 'Teste', datetime(2026, 11, 12, 13, 0))))
         text = '\n'.join(page.extract_text() for page in pdf.pages)
-        for label in ('Presente', 'Justificou', 'Não participou', 'Não justificou',
+        for label in ('Presente', 'Justificou', 'Não justificou',
                       'Sem encarregado', 'Enfermo', 'Não informado'):
             self.assertIn(label, text)
         self.assertIn('JOSÉ SILVA', text)

@@ -532,7 +532,7 @@ class JustificationReportTests(SimpleTestCase):
         text = reader.pages[0].extract_text()
         for expected in ['CONGREGAÇÃO CRISTÃ NO BRASIL','Regional Itapevi - São Paulo','Responsável:',
                          'Secretaria Regional da Música','Impresso por:','Operador de teste','20/11/2026 10:30',
-                         '15/11/2026','14/11/2026 12:20','Compromisso de trabalho','Contabilização']:
+                         '15/11/2026','14/11/2026 12:20','Compromisso de trabalho','Situação']:
             self.assertIn(expected,text)
         self.assertNotIn('2026-11-15',text)
         self.assertGreater(float(reader.pages[0].mediabox.width),float(reader.pages[0].mediabox.height))
@@ -554,6 +554,24 @@ class JustificationReportTests(SimpleTestCase):
         self.assertEqual(sheet.print_title_rows,'$1:$7')
         self.assertIn('Secretaria Regional da Música',str(sheet['A5'].value))
         self.assertIn('Operador de teste',sheet.oddFooter.right.text)
+
+    def test_event_date_appears_once_and_status_has_no_linking_jargon(self):
+        for title in ['Reunião Técnica · 15/11/2026', 'Reunião Técnica - 2026-11-15',
+                      'Reunião Técnica - 15/11/26']:
+            with self.subTest(title=title):
+                row = reports.report_rows([{**self.row, 'evento_titulo': title}])[0]
+                self.assertEqual(row[0].count('15/11/2026'), 1)
+                self.assertTrue(row[0].startswith('Reunião Técnica\n'))
+                self.assertNotIn('GERAL', row[0])
+                self.assertEqual(row[-1], 'Justificou')
+
+    def test_excel_justified_status_uses_the_blue_palette(self):
+        from openpyxl import load_workbook
+        book = load_workbook(io.BytesIO(reports.build_excel(self.data, {}, 'Operador', self.now)))
+        status = book.active['F8']
+        self.assertEqual(status.value, 'Justificou')
+        self.assertEqual(status.font.color.rgb, '00226DA9')
+        self.assertEqual(status.fill.fgColor.rgb, '00EDF5FB')
 
     def test_export_requires_permission_and_reuses_dashboard_filters(self):
         request = RequestFactory().get('/musica/justificativas/exportar-pdf/',{'municipio':'COTIA','tipo':'ENSAIO_REGIONAL'})

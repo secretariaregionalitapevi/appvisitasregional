@@ -1,0 +1,335 @@
+[
+  {
+    "key": "nome_completo",
+    "x": 28.0,
+    "baseline": 131.0845,
+    "width": 397,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "nivel_sam",
+    "x": 439.75,
+    "baseline": 131.0845,
+    "width": 128,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "comum_congregacao",
+    "x": 28.0,
+    "baseline": 159.35,
+    "width": 397,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "instrumento_oficializado",
+    "x": 439.75,
+    "baseline": 159.35,
+    "width": 128,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "cpf",
+    "x": 28.0,
+    "baseline": 187.6155,
+    "width": 124,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "rg",
+    "x": 165.25,
+    "baseline": 187.6155,
+    "width": 124,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "data_nascimento",
+    "x": 302.5,
+    "baseline": 187.6155,
+    "width": 126,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "sexo",
+    "x": 439.75,
+    "baseline": 187.6155,
+    "width": 128,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "estado_civil",
+    "x": 28.0,
+    "baseline": 215.881,
+    "width": 260,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "data_batismo",
+    "x": 302.5,
+    "baseline": 215.881,
+    "width": 260,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "logradouro",
+    "x": 28.0,
+    "baseline": 244.1465,
+    "width": 260,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "numero",
+    "x": 302.5,
+    "baseline": 244.1465,
+    "width": 126,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "complemento",
+    "x": 439.75,
+    "baseline": 244.1465,
+    "width": 128,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "bairro",
+    "x": 28.0,
+    "baseline": 272.412,
+    "width": 124,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "cidade_endereco",
+    "x": 165.25,
+    "baseline": 272.412,
+    "width": 124,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "uf",
+    "x": 302.5,
+    "baseline": 272.412,
+    "width": 126,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "cep",
+    "x": 439.75,
+    "baseline": 272.412,
+    "width": 128,
+    "size": 12,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "ddd_formatted",
+    "x": 28.0,
+    "baseline": 299.7395,
+    "width": 124,
+    "size": 11,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "telefone",
+    "x": 165.25,
+    "baseline": 299.7395,
+    "width": 399,
+    "size": 11,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "anciao",
+    "x": 38.5,
+    "baseline": 628.0576,
+    "width": 246,
+    "size": 11,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "cooperador",
+    "x": 38.5,
+    "baseline": 673.2238,
+    "width": 246,
+    "size": 11,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "encarregado_regional",
+    "x": 38.5,
+    "baseline": 718.3901,
+    "width": 246,
+    "size": 11,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "encarregado_local",
+    "x": 38.5,
+    "baseline": 763.5563,
+    "width": 246,
+    "size": 11,
+    "font": "bold",
+    "uppercase": true
+  },
+  {
+    "key": "darpe_ministerio",
+    "x": 56.7,
+    "baseline": 392.0,
+    "width": 7,
+    "size": 7,
+    "font": "regular",
+    "checkbox": true,
+    "clear": [
+      54.7,
+      384.25,
+      10.5,
+      10.5
+    ],
+    "box": [
+      56.2,
+      385.9,
+      6.9,
+      6.9
+    ]
+  },
+  {
+    "key": "darpe_atendente",
+    "x": 125.9,
+    "baseline": 392.0,
+    "width": 7,
+    "size": 7,
+    "font": "regular",
+    "checkbox": true,
+    "clear": [
+      123.9,
+      384.25,
+      10.5,
+      10.5
+    ],
+    "box": [
+      125.4,
+      385.9,
+      6.9,
+      6.9
+    ]
+  },
+  {
+    "key": "darpe_colaborador",
+    "x": 197.9,
+    "baseline": 392.0,
+    "width": 7,
+    "size": 7,
+    "font": "regular",
+    "checkbox": true,
+    "clear": [
+      195.9,
+      384.25,
+      10.5,
+      10.5
+    ],
+    "box": [
+      197.4,
+      385.9,
+      6.9,
+      6.9
+    ]
+  },
+  {
+    "key": "darpe_encarregado",
+    "x": 322.9,
+    "baseline": 392.0,
+    "width": 7,
+    "size": 7,
+    "font": "regular",
+    "checkbox": true,
+    "clear": [
+      320.9,
+      384.25,
+      10.5,
+      10.5
+    ],
+    "box": [
+      322.4,
+      385.9,
+      6.9,
+      6.9
+    ]
+  },
+  {
+    "key": "darpe_musico",
+    "x": 406.5,
+    "baseline": 392.0,
+    "width": 7,
+    "size": 7,
+    "font": "regular",
+    "checkbox": true,
+    "clear": [
+      404.5,
+      384.25,
+      10.5,
+      10.5
+    ],
+    "box": [
+      406,
+      385.9,
+      6.9,
+      6.9
+    ]
+  },
+  {
+    "key": "darpe_organista",
+    "x": 461.8,
+    "baseline": 392.0,
+    "width": 7,
+    "size": 7,
+    "font": "regular",
+    "checkbox": true,
+    "clear": [
+      459.8,
+      384.25,
+      10.5,
+      10.5
+    ],
+    "box": [
+      461.3,
+      385.9,
+      6.9,
+      6.9
+    ]
+  }
+]

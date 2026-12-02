@@ -20,5 +20,170 @@
 
 
 #ministry-app .events-hero{display:flex;justify-content:space-between;align-items:center;gap:28px}.ministry-event-picker{width:min(540px,45%)}.ministry-event-picker select{appearance:auto;padding-right:32px;cursor:pointer}.ministry-event-navigation{padding:20px}.ministry-event-navigation h2{font-size:17px;color:#1e4b7a;margin:0 0 6px}.ministry-event-navigation p{font-size:12px;color:#6b8090}.ministry-event-shortcuts{display:flex;flex-wrap:wrap;gap:10px}.ministry-event-shortcuts button{display:flex;flex-direction:column;gap:5px;align-items:flex-start;border:1px solid #cdddea;border-radius:8px;background:#f7fafc;color:#1e4b7a;padding:12px 16px;text-align:left;max-width:320px}.ministry-event-shortcuts button.active{background:#1e4b7a;color:white;border-color:#1e4b7a}.ministry-event-shortcuts button:focus-visible{outline:3px solid #40b7bd;outline-offset:3px}.ministry-view-context{margin-top:16px;padding:12px;background:#eaf2f8;color:#1e4b7a;font-size:12px;border-radius:6px}@media(max-width:700px){#ministry-app .events-hero{flex-direction:column;align-items:stretch}.ministry-event-picker{width:100%}.ministry-event-shortcuts button{width:100%;max-width:none}}
+.ministry-navigation-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.ministry-event-navigation .ministry-view-context{margin:4px 0 0;padding:0;background:none;color:#607991;line-height:1.4}
+.ministry-event-picker{position:relative}.ministry-event-results{position:absolute;z-index:30;top:100%;left:0;right:0;max-height:300px;overflow:auto;background:#fff;color:#173c62;border:1px solid #cbd9e7;border-radius:10px;box-shadow:0 14px 28px #0c315a33;padding:6px}.ministry-event-results[hidden]{display:none}.ministry-event-results button{display:block;width:100%;border:0;border-radius:6px;background:transparent;color:#173c62;text-align:left;padding:9px 10px;font-size:12px}.ministry-event-results button:hover,.ministry-event-results button:focus-visible{background:#eaf2f8;outline:none}.ministry-event-results small{display:block;color:#607991;margin-top:2px}
+.ministry-context-line{display:flex;justify-content:space-between;gap:16px;padding:0 4px;color:#617b95;font-size:12px}.ministry-context-line #ministry-event-total{white-space:nowrap;font-weight:700;color:#1e4b7a}
+.ministry-toolbar{grid-template-areas:"year city common role actions" "extra extra extra extra manage"}.ministry-extra-filters{grid-area:extra;align-self:center}.ministry-extra-filters summary{cursor:pointer;color:#1e4b7a;font-size:12px;font-weight:700;list-style:none}.ministry-extra-filters summary::-webkit-details-marker{display:none}.ministry-extra-filters summary i{margin-right:6px}.ministry-extra-grid{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid #e4edf4}.ministry-manage-actions{justify-self:end}@media(max-width:1250px){.ministry-toolbar{grid-template-areas:"year city common" "role actions actions" "extra extra manage"}}@media(max-width:700px){.ministry-toolbar{grid-template-areas:"year" "city" "common" "role" "actions" "extra" "manage"}.ministry-extra-grid{grid-template-columns:1fr}.ministry-manage-actions{justify-self:stretch}}
 
 #ministry-app .events-hero{display:grid;grid-template-columns:minmax(220px,1fr) minmax(250px,400px) minmax(210px,280px);gap:24px}#ministry-app .ministry-event-picker{width:100%}.ministry-login-scope{border:1px solid #ffffff42;border-radius:14px;background:#ffffff17;padding:12px 14px;overflow-wrap:anywhere;font-size:12px}.ministry-login-scope .small{letter-spacing:normal!important}@media(max-width:1050px){#ministry-app .events-hero{grid-template-columns:1fr 1fr}#ministry-app .events-hero>div:first-child{grid-column:1/-1}}@media(max-width:700px){#ministry-app .events-hero{grid-template-columns:1fr}.ministry-login-scope{text-align:left}}
+
+.ministry-toolbar{grid-template-columns:90px minmax(150px,1fr) minmax(180px,1.2fr) minmax(150px,.9fr) auto;grid-template-areas:"year city common role actions";align-items:end}.ministry-main-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;white-space:nowrap}.ministry-main-actions .btn{white-space:nowrap}.ministry-extra-filters{position:relative;grid-area:auto;align-self:auto}.ministry-extra-filters summary{display:flex;align-items:center;min-height:36px;border:1px solid #d0dce7;border-radius:6px;padding:0 9px;background:#fff;white-space:nowrap}.ministry-extra-grid{position:absolute;z-index:25;right:0;top:calc(100% + 8px);width:min(680px,calc(100vw - 60px));padding:18px;margin:0;border:1px solid #d8e3ec;border-radius:10px;background:#fff;box-shadow:0 16px 36px #173c6230}@media(max-width:1350px){.ministry-toolbar{grid-template-columns:90px 1fr 1fr;grid-template-areas:"year city common" "role actions actions"}}@media(max-width:700px){.ministry-toolbar{grid-template-columns:1fr;grid-template-areas:"year" "city" "common" "role" "actions"}.ministry-main-actions{flex-wrap:wrap;justify-content:flex-start}}
+
+#ministry-metrics:empty,#ministry-scope:empty,#ministry-totals:empty{display:none!important}.ministry-toolbar .ministry-main-actions{grid-area:actions}
+
+@media(min-width:900px){.ministry-toolbar{grid-template-columns:76px minmax(135px,1fr) minmax(155px,1.15fr) minmax(150px,.85fr) auto;grid-template-areas:"year city common role actions";gap:10px;padding:16px}.ministry-main-actions{gap:5px}.ministry-main-actions .btn{padding-left:9px;padding-right:9px;font-size:11px}}
+.ministry-extra-grid{grid-template-columns:minmax(220px,1.4fr) minmax(170px,1fr) minmax(170px,1fr);width:min(760px,calc(100vw - 60px));align-items:end}
+.ministry-extra-grid>.ministry-search,.ministry-extra-grid>.ministry-field-kind,.ministry-extra-grid>.ministry-field-state{grid-area:auto;grid-column:auto;min-width:0}
+.ministry-extra-grid input,.ministry-extra-grid select{width:100%;min-width:0}
+@media(max-width:700px){.ministry-extra-grid{grid-template-columns:1fr;width:min(420px,calc(100vw - 36px))}}
+.ministry-groups{padding:10px 20px 20px}.ministry-groups>details{border-bottom:1px solid #d9e4ee}.ministry-groups summary{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;list-style:none;color:#174d7d;font-weight:700}.ministry-groups summary::-webkit-details-marker{display:none}.ministry-groups summary::before{content:'›';font-size:20px;line-height:1;transition:transform .15s}.ministry-groups details[open]>summary::before{transform:rotate(90deg)}.ministry-groups summary span{flex:1}.ministry-groups summary small{font-size:11px;color:#6c8298;font-weight:400}.ministry-groups summary:focus-visible{outline:3px solid #40b7bd;outline-offset:2px}.ministry-groups>.ministry-city-group>summary{padding:17px 4px}.ministry-role-groups{padding:0 0 16px 24px}.ministry-role-group{margin:0 0 10px;border:1px solid #d9e5ee;border-radius:8px;overflow:hidden}.ministry-role-group>summary{padding:13px 16px;background:#f3f8fc}.ministry-role-group[open]>summary{border-bottom:1px solid #d9e5ee}.ministry-role-group .ministry-table-scroll{max-height:500px}.ministry-role-group .ministry-table td{padding:12px 13px!important}@media(max-width:700px){.ministry-groups{padding:8px}.ministry-role-groups{padding-left:8px}}
+.ministry-groups>.ministry-city-group>summary{padding:20px 4px;font-size:12px}.ministry-city-pin{color:#ff4e57;margin-right:5px}.ministry-group-count{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:12px;background:#eaf2f8;color:#1e4b7a;font-size:10px;font-weight:700}.ministry-role-groups{padding-left:24px}.ministry-role-section{margin:4px 0 22px}.ministry-role-section h3{font-size:12px;color:#486b8c;font-weight:700;margin:0 0 10px}.ministry-role-section h3 i{margin-right:5px}.ministry-role-group{border:0;border-radius:0;margin:0;overflow:visible}.ministry-role-group>summary{border:1px solid #d9e5ee;border-radius:7px;background:#f5f9fc;color:#174d7d;font-size:12px;padding:12px 15px}.ministry-role-group[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}.ministry-role-group>summary span{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ministry-role-group>summary span i{color:#1e4b7a}.ministry-role-group>summary span small{font-weight:400}.ministry-role-group>summary em{font-size:11px;color:#15846f;font-style:normal;font-weight:600}.ministry-role-group>summary::before{display:none}.ministry-role-group>summary>small{white-space:nowrap;color:#1e6ca8}.ministry-role-group .ministry-table-scroll{border:1px solid #d9e5ee;border-top:0;border-radius:0 0 7px 7px}@media(max-width:700px){.ministry-role-groups{padding-left:12px}.ministry-role-group>summary span{gap:5px}}
+.ministry-bulk-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d9e5ee;border-top:0;background:#fff}.ministry-bulk-bar span{font-size:11px;color:#47677e;margin-right:4px}.ministry-bulk-bar .btn{font-size:11px}.ministry-select-col{width:42px!important;min-width:42px!important;text-align:center}.ministry-select-col input{width:16px;height:16px;accent-color:#1e6ca8}.ministry-row-actions{min-width:122px;white-space:nowrap}.ministry-icon-action{width:30px;height:30px;border:1px solid;border-radius:7px;background:#fff;margin-right:4px}.ministry-icon-action.view{color:#258ae2;border-color:#258ae2}.ministry-icon-action.edit{color:#e99c18;border-color:#e99c18}.ministry-icon-action.delete{color:#ef515b;border-color:#ef515b}.ministry-icon-action:hover{color:#fff}.ministry-icon-action.view:hover{background:#258ae2}.ministry-icon-action.edit:hover{background:#e99c18}.ministry-icon-action.delete:hover{background:#ef515b}.ministry-icon-action:focus-visible{outline:3px solid #40b7bd;outline-offset:2px}.ministry-role-badge i{margin-right:3px}@media(max-width:700px){.ministry-bulk-bar{flex-wrap:wrap}.ministry-bulk-bar .ms-auto{margin-left:0!important}}
+.ministry-person-cell{display:flex;align-items:center;gap:10px;min-width:220px}.ministry-person-icon{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid #dce8f1;border-radius:8px;background:#edf4fa;color:#397aa7;font-size:13px}
+.ministry-person-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}.ministry-person-summary>div{border:1px solid #d9e5ee;border-radius:8px;background:#f7fafc;padding:12px 14px}.ministry-person-summary small{display:block;color:#6c8298;font-size:11px;margin-bottom:5px}.ministry-person-summary strong{display:block;color:#174d7d;font-size:13px}.ministry-observation{border-left:3px solid #d9e5ee;padding-left:8px}@media(max-width:700px){.ministry-person-summary{grid-template-columns:1fr}}
+
+.ministry-role-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 20px 14px;border-bottom:1px solid #e1e8ef}
+.ministry-role-tab{display:inline-flex;align-items:center;gap:7px;min-height:36px;border:1px solid #dfe6ec;border-radius:9px;background:#fff;color:#48677f;padding:7px 12px;font-size:12px;font-weight:700}
+.ministry-role-tab i{color:#397aa7}.ministry-role-tab span{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:#edf3f7;color:#48677f;font-size:10px}
+.ministry-role-tab.active{border-color:#2f8de4;background:#f4f9ff;color:#123f67;box-shadow:0 0 0 1px #2f8de422}
+.ministry-role-tab:focus-visible{outline:3px solid #40b7bd;outline-offset:2px}
+.ministry-exam-administration{border:0!important;border-bottom:1px solid #e1e8ef!important;padding:0}
+.ministry-exam-administration>summary{padding:17px 2px!important;color:#123f67!important;font-size:12px}
+.ministry-exam-administration>summary:before{content:'';display:block!important;flex:0 0 7px!important;width:7px;height:7px;border-right:1.7px solid currentColor;border-bottom:1.7px solid currentColor;transform:rotate(-45deg);font-size:0!important;transition:transform .15s}
+.ministry-exam-administration[open]>summary:before{transform:rotate(45deg)}
+.ministry-exam-administration>summary small{margin-left:auto!important;color:#748697!important;font-weight:400}
+.ministry-role-section{padding:5px 0 15px 24px}
+.ministry-exam-session{border:1px solid #dce5ed!important;border-radius:8px;margin:0 0 8px;overflow:hidden}
+.ministry-exam-session>summary{display:flex!important;align-items:center;gap:14px;list-style:none;padding:13px 15px!important;cursor:pointer;background:#f7fafc!important;border:0!important;border-radius:0!important}
+.ministry-exam-session>summary:after{content:'Ver presenças';font-size:11px;color:#237dbb;margin-left:auto;white-space:nowrap}
+.ministry-exam-session[open]>summary:after{content:'Recolher'}
+.ministry-exam-session>summary:before{display:none!important}
+.ministry-exam-session-date{font-weight:750;color:#123f67;font-size:13px;white-space:nowrap}
+.ministry-exam-session-count{color:#158773;font-size:11px;white-space:nowrap;margin-left:0}
+.ministry-exam-session-count+p{display:none}
+.ministry-exam-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 14px;border-bottom:1px solid #e1e8ef;color:#1e4b7a;font-size:12px;font-weight:700}
+.ministry-exam-toolbar [data-selection-count]{font-weight:700}
+.ministry-exam-toolbar .btn{font-size:11px;padding:5px 9px}
+.ministry-exam-table-scroll{max-height:560px;overflow:auto}
+.ministry-exam-table{min-width:850px!important;width:100%;border-collapse:separate;border-spacing:0}
+.ministry-exam-table thead th{position:sticky;top:0;z-index:2;background:#1e4b7a!important;color:#fff!important;border-color:#355e86!important;padding:14px 12px!important;font-size:10px;text-transform:uppercase;letter-spacing:.4px}
+.ministry-exam-table tbody td{padding:12px!important;vertical-align:middle!important;border-bottom:1px solid #dce5ec!important;background:#fff}
+.ministry-exam-table tbody tr:nth-child(even) td{background:#f9fbfd}
+.ministry-exam-status{display:inline-flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid;border-radius:8px;font-size:11px;font-weight:700;white-space:nowrap}
+.ministry-exam-status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+.ministry-exam-status.PRESENTE{color:#16764f;background:#edf9f2;border-color:#ccebdc}
+.ministry-exam-status.JUSTIFICOU{color:#226da9;background:#edf5fb;border-color:#cadff1}
+.ministry-exam-status.SEM_REGISTRO{color:#b4233d;background:#fce8ec;border-color:#f1ccd3}
+.ministry-exam-status.CONFERIR{color:#98620f;background:#fff7e8;border-color:#f1dfb5}
+.ministry-exam-status.SEM_DADOS,.ministry-exam-status.NAO_APLICA{color:#65788a;background:#eef2f5;border-color:#dce4ea}
+.ministry-exam-cargo{--tone:#6555ac;display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid #e0dff1;border-radius:7px;background:#f6f5fb;color:var(--tone);font-size:11px;font-weight:700;white-space:nowrap}
+.ministry-exam-cargo i{font-size:10px}
+@media(max-width:700px){.ministry-role-tabs{padding:8px}.ministry-role-section{padding-left:8px}.ministry-exam-session>summary{flex-wrap:wrap}.ministry-exam-session-count{margin-left:0}.ministry-exam-toolbar{align-items:flex-start}.ministry-person-cell{min-width:190px}}
+.ministry-groups>.ministry-city-group{border:0;border-bottom:1px solid #dfe7ee;margin:0}.ministry-groups>.ministry-city-group>summary{padding:18px 4px!important}.ministry-groups>.ministry-city-group>summary span{flex:0 1 auto}.ministry-city-pin{color:#ff4e57!important}.ministry-role-section h3 span{margin-left:8px;color:#6c8298;font-size:11px;font-weight:400}.ministry-exam-session>summary>span{flex:0 1 auto;font-size:11px;color:#6c8298}.ministry-exam-session>summary .ministry-exam-session-count{flex:0 1 auto}.ministry-exam-session>summary:after{flex:none}.ministry-list-footer{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-top:1px solid #dfe7ee;font-size:11px;color:#607991}.ministry-exam-table tbody tr[hidden]{display:none!important}.ministry-exam-table .ministry-row-actions{text-align:right}.ministry-exam-table thead th:last-child{text-align:right}.ministry-role-tab[aria-pressed="true"]{border-color:#2f8de4;background:#f4f9ff;color:#123f67}@media(max-width:700px){.ministry-groups>.ministry-city-group>summary{flex-wrap:wrap}.ministry-exam-session>summary .ministry-exam-session-count{margin-left:0}}
+
+/* Match the left-aligned municipality and person layout of Exames e Testes. */
+.ministry-groups>.ministry-city-group>summary{
+  display:grid!important;
+  grid-template-columns:12px minmax(0,1fr) auto;
+  justify-content:stretch!important;
+  align-items:center;
+  column-gap:8px;
+  text-align:left;
+}
+.ministry-groups>.ministry-city-group>summary::before{grid-column:1;justify-self:start}
+.ministry-groups>.ministry-city-group>summary>span{grid-column:2;min-width:0;text-align:left}
+.ministry-groups>.ministry-city-group>summary>small{grid-column:3;justify-self:end;text-align:right}
+.ministry-exam-table thead th{
+  background:#f0f4f7!important;
+  color:#55718a!important;
+  border-color:#d7e1e9!important;
+  text-align:left!important;
+}
+.ministry-exam-table tbody td{text-align:left!important}
+.ministry-exam-table .ministry-select-col{text-align:center!important}
+.ministry-exam-table .ministry-row-actions,.ministry-exam-table thead th:last-child{text-align:right!important}
+.ministry-exam-table .ministry-person{
+  display:inline;
+  appearance:none;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+  color:#124e82!important;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.45;
+  text-align:left!important;
+  padding:0!important;
+  text-transform:uppercase;
+  cursor:pointer;
+}
+.ministry-exam-table .ministry-person:hover{text-decoration:underline}
+#ministry-events-panel[hidden]{display:none!important}
+
+/* Conferência individual: contexto e a??es destacados. */
+.ministry-review{background:#fff;width:min(600px,calc(100vw - 24px));padding:26px}
+.ministry-review .ministry-dialog-head{align-items:flex-start;padding-bottom:18px;border-bottom:1px solid #dce5ed}
+.ministry-review-context{border-left:3px solid #1e4b7a;padding:12px 15px;background:#f2f6fa;margin-bottom:22px}
+.ministry-review-context strong{display:block;color:#173e63;font-size:14px;overflow-wrap:anywhere}
+.ministry-review-context p{margin:6px 0 0;font-size:13px;color:#5b7186}
+.ministry-review label{font-size:13px;color:#29475f;margin-bottom:8px}
+.ministry-review .form-select{min-height:44px}
+.ministry-review textarea{font-size:14px;min-height:110px}
+.ministry-review-hint{font-size:12px;color:#62788a;margin:8px 0 16px}
+.ministry-review-footer{display:flex;justify-content:flex-end;gap:10px;padding-top:18px;margin-top:20px;border-top:1px solid #dce5ed}
+.ministry-review-footer .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;font-weight:600}
+.ministry-review-footer .btn-primary{background:#1e4b7a;border-color:#1e4b7a;color:#fff;min-width:175px}
+.ministry-review-footer .btn-primary:disabled{background:#1e4b7a;color:#fff;opacity:.8}
+.ministry-review :focus-visible{outline:3px solid #579bd4;outline-offset:3px}
+@media(max-width:480px){.ministry-review{padding:18px}.ministry-review-footer{flex-wrap:wrap}.ministry-review-footer .btn{flex:1}.ministry-review h2{font-size:18px}}
+
+/* Individual history follows the participant list's visual language. */
+.ministry-profile{--profile-ink:#173f67;--profile-muted:#526b80;--profile-line:#dce6ef;padding:0;width:min(1050px,calc(100vw - 28px));background:#fff}
+.ministry-profile .ministry-profile-head{margin:0;padding:24px 28px;border-bottom:1px solid var(--profile-line);align-items:flex-start;gap:20px}
+.ministry-profile-identity{display:flex;align-items:center;gap:15px;min-width:0}
+.ministry-profile-identity>div{min-width:0}
+.ministry-profile-avatar{width:52px;height:52px;display:grid;place-items:center;flex-shrink:0;border:1px solid #d5e6f5;border-radius:14px;background:#edf5fc;color:#337ead;font-size:23px}
+.ministry-profile-identity p{margin:0 0 6px;color:var(--profile-muted);font-size:12px}
+.ministry-profile .ministry-profile-identity h2{font-size:20px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.ministry-profile-head>.btn{display:inline-flex;gap:8px;align-items:center;flex-shrink:0;min-height:40px;font-weight:600}
+.ministry-profile-body{padding:24px 28px 28px}
+.ministry-profile-overview{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:26px;margin-bottom:28px}
+.ministry-profile-registration dl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(140px,1fr);gap:24px;margin:0}
+.ministry-profile-registration dt,.ministry-profile-roles>span{font-size:12px;font-weight:500;color:var(--profile-muted);margin-bottom:9px}
+.ministry-profile-registration dt i{margin-right:5px;color:#4d799c}
+.ministry-profile-registration dd{font-size:14px;line-height:1.6;font-weight:700;color:var(--profile-ink);margin:0;overflow-wrap:anywhere}
+.ministry-profile-city{display:inline-block;border:1px solid #d6e5f2;border-radius:6px;padding:3px 10px;background:#f2f7fc;color:#245b86;font-size:12px}
+.ministry-profile-roles{margin-top:20px}
+.ministry-profile-roles>span{display:block}
+.ministry-profile-roles>div{display:flex;gap:7px;flex-wrap:wrap}
+.ministry-profile-attendance{border-left:1px solid var(--profile-line);padding-left:26px;align-content:center}
+.ministry-profile-attendance>span:first-child{font-size:12px;color:var(--profile-muted)}
+.ministry-profile-attendance>span:first-child i{margin-right:5px;color:#237454}
+.ministry-profile-attendance>strong{display:block;font-size:36px;font-weight:750;line-height:1.2;color:#173f67;margin-top:10px;font-variant-numeric:tabular-nums}
+.ministry-profile-attendance>strong small{font-size:18px;color:var(--profile-muted);font-weight:500}
+.ministry-profile-attendance>p{font-size:12px;color:var(--profile-muted);margin:4px 0 0}
+.ministry-profile-pending{display:inline-flex;gap:5px;align-items:center;font-size:11px;color:#885b0b;background:#fff5df;border:1px solid #edd9a8;padding:5px 8px;border-radius:6px;margin-top:10px}
+.ministry-profile-section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--profile-line);padding-bottom:13px}
+.ministry-profile-section-head h3{font-size:15px;font-weight:700;color:var(--profile-ink);margin:0}
+.ministry-profile-section-head>span{font-size:11px;color:var(--profile-muted);white-space:nowrap}
+.ministry-profile-event{display:grid;grid-template-columns:108px minmax(0,1fr) 165px;gap:20px;padding:22px 0;border-bottom:1px solid var(--profile-line)}
+.ministry-profile-event:last-child{border-bottom:0;padding-bottom:0}
+.ministry-profile-date{display:flex;align-items:center;gap:7px;align-self:start;font-size:12px;font-weight:700;color:#285982;padding-top:3px;font-variant-numeric:tabular-nums}
+.ministry-profile-event h4{font-size:15px;font-weight:700;line-height:1.5;color:var(--profile-ink);margin:0 0 9px;overflow-wrap:anywhere}
+.ministry-profile-event-meta{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;color:var(--profile-muted);font-size:12px}
+.ministry-profile-event-meta>span{display:inline-flex;gap:6px;align-items:center;overflow-wrap:anywhere}
+.ministry-profile-mode{font-size:10px;background:#f2f5f8;border:1px solid #dce5ec;border-radius:5px;padding:4px 7px}
+.ministry-profile-source{display:flex;gap:6px;align-items:center;font-size:11px;color:var(--profile-muted);margin:12px 0 0}
+.ministry-profile-event-actions{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.ministry-profile-event-actions .ministry-exam-status{white-space:normal;text-align:left}
+.ministry-profile-event-actions .ministry-exam-status:before{display:none}
+.ministry-profile-event-actions .btn{display:inline-flex;align-items:center;gap:7px;min-height:38px;font-size:12px;font-weight:600;white-space:nowrap}
+.ministry-profile-note{display:flex;gap:9px;padding:12px 14px;margin-top:14px;background:#f5f8fb;border-left:2px solid #a9bfd2;color:var(--profile-muted);border-radius:0 6px 6px 0}
+.ministry-profile-note>i{margin-top:3px}
+.ministry-profile-note strong{font-size:11px;color:#365973;font-weight:600}
+.ministry-profile-note p{font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}
+.ministry-profile-empty{padding:20px 0;color:var(--profile-muted)}
+.ministry-profile :focus-visible{outline:3px solid #579bd4;outline-offset:3px}
+@media(max-width:760px){.ministry-profile .ministry-profile-head{padding:20px}.ministry-profile-body{padding:20px}.ministry-profile-overview{grid-template-columns:1fr;gap:20px}.ministry-profile-attendance{border-left:0;border-top:1px solid var(--profile-line);padding:16px 0 0}.ministry-profile-attendance>strong{font-size:28px}.ministry-profile-event{grid-template-columns:1fr auto;gap:12px}.ministry-profile-date{grid-column:1/-1}.ministry-profile-event-content{grid-column:1}.ministry-profile-event-actions{grid-column:2}.ministry-profile .ministry-profile-identity h2{font-size:17px}}
+@media(max-width:480px){.ministry-profile .ministry-profile-head{padding:18px 16px;gap:10px}.ministry-profile-body{padding:18px 16px}.ministry-profile-avatar{width:40px;height:40px;border-radius:10px;font-size:18px}.ministry-profile-identity{gap:10px}.ministry-profile .ministry-profile-identity h2{font-size:15px}.ministry-profile-identity p{font-size:11px}.ministry-profile-head>.btn{font-size:12px;padding:8px 10px}.ministry-profile-registration dl{grid-template-columns:1fr;gap:16px}.ministry-profile-event{grid-template-columns:1fr}.ministry-profile-event-content,.ministry-profile-event-actions{grid-column:1}.ministry-profile-event-actions{flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap}.ministry-profile-section-head h3{font-size:14px}}

@@ -49,6 +49,9 @@ class MusicEventsPerformanceTests(SimpleTestCase):
                 patch.object(module, 'user_scope', return_value={'level': 'regional'}), \
                 patch.object(module, 'common_catalog', return_value=self.catalog), \
                 patch.object(module, '_read', side_effect=self.read), \
+                patch.object(module, '_sam_registry', return_value=[]), \
+                patch.object(module, '_transitions', return_value=[]), \
+                patch.object(module, '_reviews', return_value=([], True)), \
                 patch.object(module, '_registry', return_value=[]) as registry, \
                 patch.object(module, '_leaders', return_value=[]) as leaders:
             result = module.dashboard_data(self.request, **kwargs)
@@ -155,3 +158,15 @@ class MusicEventsPerformanceTests(SimpleTestCase):
 
         self.assertEqual(module._read('example'), [{'id': 'event-1'}])
         self.assertEqual(client.get.call_count, 2)
+
+    @patch.object(module, 'cache')
+    @patch.object(module, '_read', return_value=[])
+    def test_transitions_load_only_fields_needed_for_historical_roster(self, read, cache):
+        cache.get.return_value = None
+
+        self.assertEqual(module._transitions(), [])
+        read.assert_called_once_with(
+            'sam_cadastro_transicoes',
+            select='id,aluno_id,campo,anterior,posterior,effective_at,date_basis',
+            order='effective_at.asc,id.asc',
+        )

@@ -20,7 +20,7 @@ from PIL import UnidentifiedImageError
 from . import music_events as events
 from .access_control import common_catalog, user_scope
 from .music_events_identity import CommonResolver, normalized_name
-from .music_events_import import is_conductor_role, norm, person_names
+from .music_events_import import is_conductor_role, is_local_conductor_role, norm, person_names
 from .music_conductor_identity import conductor_name
 
 
@@ -281,7 +281,7 @@ def api(request, event_id, action):
         if not event:
             return JsonResponse({'error': 'Evento não encontrado.'}, status=404)
         if action == 'listar':
-            rows = events._read('musica_evento_encarregados', evento_id=f'eq.{event_id}', situacao='eq.JUSTIFICOU', order='created_at.desc,id.asc')
+            rows = events._read('musica_evento_encarregados', evento_id=f'eq.{event_id}', order='created_at.desc,id.asc')
             items = individual_items(rows, event_id)
             return JsonResponse({'items': items, 'evento': event})
         if action == 'cadastro':
@@ -356,13 +356,20 @@ def api(request, event_id, action):
             raise ValueError('Confira a prévia; se expirou, importe novamente.')
         # Refaz identificação no servidor para não gravar um cadastro alterado desde a prévia.
         rows = reconcile(preview['rows'], common_catalog(), events._registry(), event['data_evento'])
-        existing = {(r['comum_chave'], normalized_name(
-            r.get('encarregado_nome') or metadata(r.get('observacoes')).get('nome'))): r
-            for r in events._read('musica_evento_encarregados', evento_id=f'eq.{event_id}', order='id.asc')}
-        saved = updated = skipped = 0
+        stored = events._read('musica_evento_encarregados', evento_id=f'eq.{event_id}', order='id.asc')
+        existing = {(r['comum_chave'], normalized_name(r['nome'])): r
+                    for r in individual_items(stored, event_id)}
+        nominal = events._read('musica_evento_presencas', evento_id=f'eq.{event_id}', situacao='eq.PRESENTE',
+                              select='nome,comum_codigo,comum_informada', order='id.asc')
+        present = {(events.code(r.get('comum_codigo') or r.get('comum_informada')), normalized_name(r.get('nome')))
+                   for r in nominal}
+        saved = updated = skipped = kept_present = 0
         for row in rows:
             if row['problema']:
                 skipped += 1
+                continue
+            if (row['comum_chave'], normalized_name(row['nome'])) in present:
+                kept_present += 1
                 continue
             was_existing = (row['comum_chave'], normalized_name(row['nome'])) in existing
             payload = {'comum_chave': row['comum_chave'], 'situacao': 'JUSTIFICOU',
@@ -385,6 +392,7 @@ def api(request, event_id, action):
                 saved += 1
         return JsonResponse({'gravados': saved + updated, 'novos': saved, 'atualizados': updated,
                              'preservados': skipped,
+                             **({'presencas_preservadas': kept_present} if kept_present else {}),
                              'encarregados_reconhecidos': sum(
                                  len(row.get('encarregados_identificados', []))
                                  for row in rows if not row['problema'])})
@@ -465,6 +473,7 @@ def manage(request, event, action, actor_id):
             return JsonResponse({'error': f'{changed} alteradas. Outro usuário modificou a seleção. Atualize a lista.'}, status=409)
         changed += 1
         events._invalidate_annual()
+        cache.set(f'music-ministry:version:{str(event["data_evento"])[:4]}', uuid4().hex, 86400)
     return JsonResponse({'alterados': changed})
 
 
@@ -481,8 +490,8 @@ def manage_grouped(request, event, action, actor_id, raw):
             raise ValueError('Identificação individual inválida. Atualize a lista.')
         selections.setdefault(key, set()).add(int(suffix) if separator else None)
     rows = events._read('musica_evento_encarregados', evento_id='eq.' + event['id'],
-                        id='in.(' + ','.join(selections) + ')', situacao='eq.JUSTIFICOU', order='id.asc')
-    if {row['id'] for row in rows if row.get('evento_id') == event['id'] and row.get('situacao') == 'JUSTIFICOU'} != set(selections):
+                        id='in.(' + ','.join(selections) + ')', order='id.asc')
+    if {row['id'] for row in rows if row.get('evento_id') == event['id']} != set(selections):
         raise ValueError('Seleção alterada ou fora deste evento. Atualize a lista.')
     actor = request.session.get('user_profile') or {}
     actor = actor.get('full_name') or actor.get('nome') or actor.get('name') or actor.get('email')
@@ -499,7 +508,7 @@ def manage_grouped(request, event, action, actor_id, raw):
         if raw.get('lote') and info.get('lote') != raw['lote']:
             raise ValueError('A seleção contém justificativas de outro lote.')
         people = info.get('pessoas')
-        grouped = isinstance(people, list) and len(people) > 1
+        grouped = isinstance(people, list) and bool(people)
         if not grouped:
             people = [{'nome': row.get('encarregado_nome') or info.get('nome', ''),
                        'motivo': display_note(row.get('observacoes')), 'situacao': row['situacao']}]
@@ -532,9 +541,12 @@ def manage_grouped(request, event, action, actor_id, raw):
         active = [p for p in people if not p.get('excluida')]
         info.update(pessoas=people, nome=' / '.join(p['nome'] for p in active),
                     motivo=' | '.join(dict.fromkeys(p.get('motivo', '') for p in active)))
-        payload = {'observacoes': pack_metadata(info), 'situacao': 'JUSTIFICOU' if active else 'NAO_INFORMADO',
-                   'local_id': None, 'updated_by_user_id': str(actor_id), 'updated_by_name': actor}
-        params = {'id': 'eq.' + row['id'], 'evento_id': 'eq.' + event['id'], 'situacao': 'eq.JUSTIFICOU'}
+        representative = next((p for p in active if p.get('situacao', row['situacao']) == 'PRESENTE'), None)
+        representative = representative or next((p for p in active if p.get('situacao', row['situacao']) == 'JUSTIFICOU'), None)
+        payload = {'observacoes': pack_metadata(info), 'situacao': representative.get('situacao', row['situacao']) if representative else 'NAO_INFORMADO',
+                   'local_id': representative.get('local_id') if representative else None,
+                   'updated_by_user_id': str(actor_id), 'updated_by_name': actor}
+        params = {'id': 'eq.' + row['id'], 'evento_id': 'eq.' + event['id'], 'situacao': 'eq.' + row['situacao']}
         if row.get('updated_at'):
             params['updated_at'] = 'eq.' + row['updated_at']
         plans.append((payload, params, len(indices)))
@@ -550,17 +562,18 @@ def manage_grouped(request, event, action, actor_id, raw):
             return JsonResponse({'error': 'Outro usuário modificou a seleção. Atualize a lista.'}, status=409)
         changed += count
         events._invalidate_annual()
+        cache.set(f'music-ministry:version:{str(event["data_evento"])[:4]}', uuid4().hex, 86400)
     return JsonResponse({'alterados': changed})
 
 
 def individual_items(rows, event_id=None):
     items = []
     for row in rows:
-        if (event_id is not None and row.get('evento_id') != str(event_id)) or row.get('situacao') != 'JUSTIFICOU':
+        if event_id is not None and row.get('evento_id') != str(event_id):
             continue
         info = metadata(row.get('observacoes'))
         people = info.get('pessoas')
-        if isinstance(people, list) and len(people) > 1:
+        if isinstance(people, list) and people:
             for index, person in enumerate(people):
                 if person.get('excluida') or person.get('situacao', row['situacao']) != 'JUSTIFICOU':
                     continue
@@ -569,6 +582,8 @@ def individual_items(rows, event_id=None):
                               'motivo': reason, 'motivo_resumido': reason, 'observacoes': reason,
                               'lote': info.get('lote', ''), 'origem': info.get('origem', 'Conferência manual / legado'),
                               'bloco': info.get('bloco', '')})
+            continue
+        if row.get('situacao') != 'JUSTIFICOU':
             continue
         items.append({**row, 'motivo': display_note(row.get('observacoes')),
                       'motivo_resumido': reason_summary(row.get('observacoes')),

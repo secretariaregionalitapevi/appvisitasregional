@@ -1,0 +1,11 @@
+﻿from pathlib import Path
+p=Path('static/js/darpe-registration-dashboard.js')
+s=p.read_text(encoding='utf-8').replace("grupo_canto:'Grupo de canto'", "grupo_canto:'Grupo de Canto'").replace("Encarregado de orquestra", "Encarregado de Orquestra")
+s=s.replace("text=role==='colaborador'&&feminine?'Colaboradora':label", "text=role==='encarregado'?({LOCAL:'Encarregado Local',REGIONAL:'Encarregado Regional'}[row.encarregado_tipo]||'Encarregado (Âmbito a Conferir)'):role==='ministerio'?(row.ministerio_descricao||label):role==='colaborador'&&feminine?'Colaboradora':label")
+p.write_text(s,encoding='utf-8')
+p=Path('ColorAdminApp/templates/pages/darpe.html')
+s=p.read_text(encoding='utf-8').replace('Encarregado de orquestra','Encarregado de Orquestra').replace('Encarregado (âmbito a conferir)','Encarregado (Âmbito a Conferir)')
+p.write_text(s,encoding='utf-8')
+p=Path('ColorAdminApp/templates/pages/darpe_inscricoes.html')
+s=p.read_text(encoding='utf-8').replace('darpe-print-actions-11','darpe-ministry-12')
+p.write_text(s,encoding='utf-8')

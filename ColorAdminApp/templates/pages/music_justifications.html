@@ -1,6 +1,6 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}Justificativas | Música{% endblock %}
-{% block css %}<link rel="stylesheet" href="{% static 'plugins/select2/dist/css/select2.min.css' %}"><link rel="stylesheet" href="{% static 'css/music-management.css' %}?v=20261106-group-labels"><link rel="stylesheet" href="{% static 'css/music-justifications-panel.css' %}?v=20261120-technical-link-18">{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'plugins/select2/dist/css/select2.min.css' %}"><link rel="stylesheet" href="{% static 'css/music-management.css' %}?v=20261106-group-labels"><link rel="stylesheet" href="{% static 'css/music-justifications-panel.css' %}?v=20261202-export-recovery-1">{% endblock %}
 {% block content %}
 <div class="music-management jp-page" id="justifications-panel">
 <section class="management-hero mb-4"><div class="management-heading"><div class="management-eyebrow">PAINEL DE GEST&#195;O &#183; ADMINISTRA&#199;&#195;O MUSICAL</div><h1>Justificativas</h1><p>Acompanhamento dos cargos e ministérios da música.</p></div><div class="management-event"><label for="jp-event">Evento em An&#225;lise</label><select class="form-select" id="jp-event"><option value="">Todos os Eventos</option></select></div>{% include 'partial/music-management-scope.html' %}</section>
@@ -15,4 +15,4 @@
 <section class="jp-panel jp-records"><div class="jp-heading"><div><h2>Justificativas Recebidas</h2><p>Participantes por evento e munic&#237;pio.</p></div><span id="jp-records-count" class="jp-records-count" aria-live="polite"></span></div><div id="jp-rows" class="jp-records-body" aria-live="polite">Carregando registros...</div></section>
 {% csrf_token %}</div>
 {% endblock %}
-{% block js %}<script src="{% static 'plugins/select2/dist/js/select2.full.min.js' %}"></script><script src="{% static 'js/music-justifications-panel.js' %}?v=20261120-technical-link-18"></script>{% endblock %}
+{% block js %}<script src="{% static 'plugins/select2/dist/js/select2.full.min.js' %}"></script><script src="{% static 'js/music-justifications-panel.js' %}?v=20261202-export-recovery-1"></script>{% endblock %}

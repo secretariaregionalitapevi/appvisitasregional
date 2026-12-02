@@ -18,7 +18,7 @@ def conductor_name(name, common_key=''):
     if common_key == 'BR-22-2590' and norm(value) == 'DIOGO CAMARGO':
         return 'DIOGO LUCAS DE CAMARGO'
     if norm(value) in {'OSEIA DE SOUZA', 'OSEIAS DE SOUZA'}:
-        return 'OSÉIA DE SOUZA'
+        return 'OSEIA DE SOUZA'
     if common_key == 'BR-22-3789' and norm(value) in {'ELCIO MONTEIRO DOS REIS', 'ELCIO MONTEIRO REIS'}:
         return 'ELCIO MONTEIRO REIS'
     return value

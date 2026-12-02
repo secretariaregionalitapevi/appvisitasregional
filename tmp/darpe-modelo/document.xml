@@ -1,0 +1,2068 @@
+<w:document xmlns:wpc="http://schemas.microsoft.com/office/word/2010/wordprocessingCanvas" xmlns:cx="http://schemas.microsoft.com/office/drawing/2014/chartex" xmlns:cx1="http://schemas.microsoft.com/office/drawing/2015/9/8/chartex" xmlns:cx2="http://schemas.microsoft.com/office/drawing/2015/10/21/chartex" xmlns:cx3="http://schemas.microsoft.com/office/drawing/2016/5/9/chartex" xmlns:cx4="http://schemas.microsoft.com/office/drawing/2016/5/10/chartex" xmlns:cx5="http://schemas.microsoft.com/office/drawing/2016/5/11/chartex" xmlns:cx6="http://schemas.microsoft.com/office/drawing/2016/5/12/chartex" xmlns:cx7="http://schemas.microsoft.com/office/drawing/2016/5/13/chartex" xmlns:cx8="http://schemas.microsoft.com/office/drawing/2016/5/14/chartex" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:aink="http://schemas.microsoft.com/office/drawing/2016/ink" xmlns:am3d="http://schemas.microsoft.com/office/drawing/2017/model3d" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:oel="http://schemas.microsoft.com/office/2019/extlst" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:wp14="http://schemas.microsoft.com/office/word/2010/wordprocessingDrawing" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:w10="urn:schemas-microsoft-com:office:word" xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml" xmlns:w16cex="http://schemas.microsoft.com/office/word/2018/wordml/cex" xmlns:w16cid="http://schemas.microsoft.com/office/word/2016/wordml/cid" xmlns:w16="http://schemas.microsoft.com/office/word/2018/wordml" xmlns:w16sdtdh="http://schemas.microsoft.com/office/word/2020/wordml/sdtdatahash" xmlns:w16se="http://schemas.microsoft.com/office/word/2015/wordml/symex" xmlns:wpg="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup" xmlns:wpi="http://schemas.microsoft.com/office/word/2010/wordprocessingInk" xmlns:wne="http://schemas.microsoft.com/office/word/2006/wordml" xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh wp14">
+  <w:body>
+    <w:p w14:paraId="36C519BB" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:pBdr>
+          <w:top w:val="nil"/>
+          <w:left w:val="nil"/>
+          <w:bottom w:val="nil"/>
+          <w:right w:val="nil"/>
+          <w:between w:val="nil"/>
+        </w:pBdr>
+        <w:ind w:left="20" w:right="-44"/>
+        <w:rPr>
+          <w:rFonts w:ascii="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+          <w:szCs w:val="20"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+          <w:noProof/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="20"/>
+          <w:szCs w:val="20"/>
+        </w:rPr>
+        <mc:AlternateContent>
+          <mc:Choice Requires="wpg">
+            <w:drawing>
+              <wp:inline distT="0" distB="0" distL="0" distR="0" wp14:anchorId="5807F6F8" wp14:editId="449A702B">
+                <wp:extent cx="6984365" cy="494132"/>
+                <wp:effectExtent l="0" t="0" r="0" b="0"/>
+                <wp:docPr id="6" name="Agrupar 6"/>
+                <wp:cNvGraphicFramePr/>
+                <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                  <a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingGroup">
+                    <wpg:wgp>
+                      <wpg:cNvGrpSpPr/>
+                      <wpg:grpSpPr>
+                        <a:xfrm>
+                          <a:off x="0" y="0"/>
+                          <a:ext cx="6984365" cy="494132"/>
+                          <a:chOff x="1853800" y="3543450"/>
+                          <a:chExt cx="6984400" cy="473100"/>
+                        </a:xfrm>
+                      </wpg:grpSpPr>
+                      <wpg:grpSp>
+                        <wpg:cNvPr id="1" name="Agrupar 1"/>
+                        <wpg:cNvGrpSpPr/>
+                        <wpg:grpSpPr>
+                          <a:xfrm>
+                            <a:off x="1853818" y="3543463"/>
+                            <a:ext cx="6984365" cy="473075"/>
+                            <a:chOff x="1853800" y="3543450"/>
+                            <a:chExt cx="6984400" cy="473100"/>
+                          </a:xfrm>
+                        </wpg:grpSpPr>
+                        <wps:wsp>
+                          <wps:cNvPr id="2" name="Ret&#226;ngulo 2"/>
+                          <wps:cNvSpPr/>
+                          <wps:spPr>
+                            <a:xfrm>
+                              <a:off x="1853800" y="3543450"/>
+                              <a:ext cx="6984400" cy="473100"/>
+                            </a:xfrm>
+                            <a:prstGeom prst="rect">
+                              <a:avLst/>
+                            </a:prstGeom>
+                            <a:noFill/>
+                            <a:ln>
+                              <a:noFill/>
+                            </a:ln>
+                          </wps:spPr>
+                          <wps:txbx>
+                            <w:txbxContent>
+                              <w:p w14:paraId="488823CC" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00BD6E1B">
+                                <w:pPr>
+                                  <w:textDirection w:val="btLr"/>
+                                </w:pPr>
+                              </w:p>
+                            </w:txbxContent>
+                          </wps:txbx>
+                          <wps:bodyPr spcFirstLastPara="1" wrap="square" lIns="91425" tIns="91425" rIns="91425" bIns="91425" anchor="ctr" anchorCtr="0">
+                            <a:noAutofit/>
+                          </wps:bodyPr>
+                        </wps:wsp>
+                        <wpg:grpSp>
+                          <wpg:cNvPr id="3" name="Agrupar 3"/>
+                          <wpg:cNvGrpSpPr/>
+                          <wpg:grpSpPr>
+                            <a:xfrm>
+                              <a:off x="1853818" y="3543463"/>
+                              <a:ext cx="6984365" cy="473075"/>
+                              <a:chOff x="0" y="0"/>
+                              <a:chExt cx="6984365" cy="473075"/>
+                            </a:xfrm>
+                          </wpg:grpSpPr>
+                          <wps:wsp>
+                            <wps:cNvPr id="4" name="Ret&#226;ngulo 4"/>
+                            <wps:cNvSpPr/>
+                            <wps:spPr>
+                              <a:xfrm>
+                                <a:off x="0" y="0"/>
+                                <a:ext cx="6984350" cy="473075"/>
+                              </a:xfrm>
+                              <a:prstGeom prst="rect">
+                                <a:avLst/>
+                              </a:prstGeom>
+                              <a:noFill/>
+                              <a:ln>
+                                <a:noFill/>
+                              </a:ln>
+                            </wps:spPr>
+                            <wps:txbx>
+                              <w:txbxContent>
+                                <w:p w14:paraId="0056B624" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00BD6E1B">
+                                  <w:pPr>
+                                    <w:textDirection w:val="btLr"/>
+                                  </w:pPr>
+                                </w:p>
+                              </w:txbxContent>
+                            </wps:txbx>
+                            <wps:bodyPr spcFirstLastPara="1" wrap="square" lIns="91425" tIns="91425" rIns="91425" bIns="91425" anchor="ctr" anchorCtr="0">
+                              <a:noAutofit/>
+                            </wps:bodyPr>
+                          </wps:wsp>
+                          <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                            <pic:nvPicPr>
+                              <pic:cNvPr id="24" name="Shape 24"/>
+                              <pic:cNvPicPr preferRelativeResize="0"/>
+                            </pic:nvPicPr>
+                            <pic:blipFill rotWithShape="1">
+                              <a:blip r:embed="rId4">
+                                <a:alphaModFix/>
+                              </a:blip>
+                              <a:srcRect/>
+                              <a:stretch/>
+                            </pic:blipFill>
+                            <pic:spPr>
+                              <a:xfrm>
+                                <a:off x="0" y="0"/>
+                                <a:ext cx="971677" cy="431999"/>
+                              </a:xfrm>
+                              <a:prstGeom prst="rect">
+                                <a:avLst/>
+                              </a:prstGeom>
+                              <a:noFill/>
+                              <a:ln>
+                                <a:noFill/>
+                              </a:ln>
+                            </pic:spPr>
+                          </pic:pic>
+                          <wps:wsp>
+                            <wps:cNvPr id="5" name="Forma Livre: Forma 5"/>
+                            <wps:cNvSpPr/>
+                            <wps:spPr>
+                              <a:xfrm>
+                                <a:off x="0" y="468000"/>
+                                <a:ext cx="6984365" cy="1270"/>
+                              </a:xfrm>
+                              <a:custGeom>
+                                <a:avLst/>
+                                <a:gdLst/>
+                                <a:ahLst/>
+                                <a:cxnLst/>
+                                <a:rect l="l" t="t" r="r" b="b"/>
+                                <a:pathLst>
+                                  <a:path w="6984365" h="120000" extrusionOk="0">
+                                    <a:moveTo>
+                                      <a:pt x="0" y="0"/>
+                                    </a:moveTo>
+                                    <a:lnTo>
+                                      <a:pt x="6983996" y="0"/>
+                                    </a:lnTo>
+                                  </a:path>
+                                </a:pathLst>
+                              </a:custGeom>
+                              <a:noFill/>
+                              <a:ln w="9525" cap="flat" cmpd="sng">
+                                <a:solidFill>
+                                  <a:srgbClr val="000000"/>
+                                </a:solidFill>
+                                <a:prstDash val="solid"/>
+                                <a:round/>
+                                <a:headEnd type="none" w="sm" len="sm"/>
+                                <a:tailEnd type="none" w="sm" len="sm"/>
+                              </a:ln>
+                            </wps:spPr>
+                            <wps:bodyPr spcFirstLastPara="1" wrap="square" lIns="91425" tIns="91425" rIns="91425" bIns="91425" anchor="ctr" anchorCtr="0">
+                              <a:noAutofit/>
+                            </wps:bodyPr>
+                          </wps:wsp>
+                          <wps:wsp>
+                            <wps:cNvPr id="7" name="Ret&#226;ngulo 7"/>
+                            <wps:cNvSpPr/>
+                            <wps:spPr>
+                              <a:xfrm>
+                                <a:off x="0" y="0"/>
+                                <a:ext cx="6984365" cy="473075"/>
+                              </a:xfrm>
+                              <a:prstGeom prst="rect">
+                                <a:avLst/>
+                              </a:prstGeom>
+                              <a:noFill/>
+                              <a:ln>
+                                <a:noFill/>
+                              </a:ln>
+                            </wps:spPr>
+                            <wps:txbx>
+                              <w:txbxContent>
+                                <w:p w14:paraId="3033D43B" w14:textId="58CD6DD6" w:rsidR="00BD6E1B" w:rsidRDefault="00AD76C1" w:rsidP="00AD76C1">
+                                  <w:pPr>
+                                    <w:spacing w:before="118"/>
+                                    <w:textDirection w:val="btLr"/>
+                                  </w:pPr>
+                                  <w:r>
+                                    <w:rPr>
+                                      <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                      <w:color w:val="000000"/>
+                                      <w:sz w:val="32"/>
+                                    </w:rPr>
+                                    <w:t xml:space="preserve">                         PEDIDO DE </w:t>
+                                  </w:r>
+                                  <w:r w:rsidR="00A8707A">
+                                    <w:rPr>
+                                      <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                      <w:color w:val="000000"/>
+                                      <w:sz w:val="32"/>
+                                    </w:rPr>
+                                    <w:t>IN</w:t>
+                                  </w:r>
+                                  <w:r>
+                                    <w:rPr>
+                                      <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                      <w:color w:val="000000"/>
+                                      <w:sz w:val="32"/>
+                                    </w:rPr>
+                                    <w:t>S</w:t>
+                                  </w:r>
+                                  <w:r w:rsidR="00A8707A">
+                                    <w:rPr>
+                                      <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                      <w:color w:val="000000"/>
+                                      <w:sz w:val="32"/>
+                                    </w:rPr>
+                                    <w:t>CRI&#199;&#195;O</w:t>
+                                  </w:r>
+                                  <w:r w:rsidR="00524568">
+                                    <w:rPr>
+                                      <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                      <w:color w:val="000000"/>
+                                      <w:sz w:val="32"/>
+                                    </w:rPr>
+                                    <w:t xml:space="preserve"> </w:t>
+                                  </w:r>
+                                  <w:r w:rsidR="00A8707A">
+                                    <w:rPr>
+                                      <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                      <w:color w:val="000000"/>
+                                      <w:sz w:val="32"/>
+                                    </w:rPr>
+                                    <w:t>NO D.A.R.P.E</w:t>
+                                  </w:r>
+                                </w:p>
+                              </w:txbxContent>
+                            </wps:txbx>
+                            <wps:bodyPr spcFirstLastPara="1" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+                              <a:noAutofit/>
+                            </wps:bodyPr>
+                          </wps:wsp>
+                        </wpg:grpSp>
+                      </wpg:grpSp>
+                    </wpg:wgp>
+                  </a:graphicData>
+                </a:graphic>
+              </wp:inline>
+            </w:drawing>
+          </mc:Choice>
+          <mc:Fallback>
+            <w:pict>
+              <v:group w14:anchorId="5807F6F8" id="Agrupar 6" o:spid="_x0000_s1026" style="width:549.95pt;height:38.9pt;mso-position-horizontal-relative:char;mso-position-vertical-relative:line" coordorigin="18538,35434" coordsize="69844,4731" o:gfxdata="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&#10;">
+                <v:group id="Agrupar 1" o:spid="_x0000_s1027" style="position:absolute;left:18538;top:35434;width:69843;height:4731" coordorigin="18538,35434" coordsize="69844,4731" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQBC4oUrwAAAANoAAAAPAAAAZHJzL2Rvd25yZXYueG1sRE9Ni8Iw&#10;EL0v+B/CCN7WtMouUo0iouJBFlYF8TY0Y1tsJqWJbf33RhA8DY/3ObNFZ0rRUO0KywriYQSCOLW6&#10;4EzB6bj5noBwHlljaZkUPMjBYt77mmGibcv/1Bx8JkIIuwQV5N5XiZQuzcmgG9qKOHBXWxv0AdaZ&#10;1DW2IdyUchRFv9JgwaEhx4pWOaW3w90o2LbYLsfxutnfrqvH5fjzd97HpNSg3y2nIDx1/iN+u3c6&#10;zIfXK68r508AAAD//wMAUEsBAi0AFAAGAAgAAAAhANvh9svuAAAAhQEAABMAAAAAAAAAAAAAAAAA&#10;AAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAWvQsW78AAAAVAQAACwAAAAAA&#10;AAAAAAAAAAAfAQAAX3JlbHMvLnJlbHNQSwECLQAUAAYACAAAACEAQuKFK8AAAADaAAAADwAAAAAA&#10;AAAAAAAAAAAHAgAAZHJzL2Rvd25yZXYueG1sUEsFBgAAAAADAAMAtwAAAPQCAAAAAA==&#10;">
+                  <v:rect id="Ret&#226;ngulo 2" o:spid="_x0000_s1028" style="position:absolute;left:18538;top:35434;width:69844;height:4731;visibility:visible;mso-wrap-style:square;v-text-anchor:middle" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQDEg5R1wQAAANoAAAAPAAAAZHJzL2Rvd25yZXYueG1sRI/RasJA&#10;FETfC/7DcgXf6sYgUqOrqCi0PtXoB1yz12wwezdmV03/visU+jjMzBlmvuxsLR7U+sqxgtEwAUFc&#10;OF1xqeB03L1/gPABWWPtmBT8kIflovc2x0y7Jx/okYdSRAj7DBWYEJpMSl8YsuiHriGO3sW1FkOU&#10;bSl1i88It7VMk2QiLVYcFww2tDFUXPO7VfA9dpRuU7/OSzs13fm4/7rhRKlBv1vNQATqwn/4r/2p&#10;FaTwuhJvgFz8AgAA//8DAFBLAQItABQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAAAAAAAAAAAAA&#10;AAAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAi0AFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAAAA&#10;AAAAAAAAAAAAHwEAAF9yZWxzLy5yZWxzUEsBAi0AFAAGAAgAAAAhAMSDlHXBAAAA2gAAAA8AAAAA&#10;AAAAAAAAAAAABwIAAGRycy9kb3ducmV2LnhtbFBLBQYAAAAAAwADALcAAAD1AgAAAAA=&#10;" filled="f" stroked="f">
+                    <v:textbox inset="2.53958mm,2.53958mm,2.53958mm,2.53958mm">
+                      <w:txbxContent>
+                        <w:p w14:paraId="488823CC" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00BD6E1B">
+                          <w:pPr>
+                            <w:textDirection w:val="btLr"/>
+                          </w:pPr>
+                        </w:p>
+                      </w:txbxContent>
+                    </v:textbox>
+                  </v:rect>
+                  <v:group id="Agrupar 3" o:spid="_x0000_s1029" style="position:absolute;left:18538;top:35434;width:69843;height:4731" coordsize="69843,4730" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQDdfL7HwwAAANoAAAAPAAAAZHJzL2Rvd25yZXYueG1sRI9Bi8Iw&#10;FITvwv6H8ARvmlZRpBpFZF08yIJVWPb2aJ5tsXkpTbat/94sCB6HmfmGWW97U4mWGldaVhBPIhDE&#10;mdUl5wqul8N4CcJ5ZI2VZVLwIAfbzcdgjYm2HZ+pTX0uAoRdggoK7+tESpcVZNBNbE0cvJttDPog&#10;m1zqBrsAN5WcRtFCGiw5LBRY076g7J7+GQVfHXa7WfzZnu63/eP3Mv/+OcWk1GjY71YgPPX+HX61&#10;j1rBDP6vhBsgN08AAAD//wMAUEsBAi0AFAAGAAgAAAAhANvh9svuAAAAhQEAABMAAAAAAAAAAAAA&#10;AAAAAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAWvQsW78AAAAVAQAACwAA&#10;AAAAAAAAAAAAAAAfAQAAX3JlbHMvLnJlbHNQSwECLQAUAAYACAAAACEA3Xy+x8MAAADaAAAADwAA&#10;AAAAAAAAAAAAAAAHAgAAZHJzL2Rvd25yZXYueG1sUEsFBgAAAAADAAMAtwAAAPcCAAAAAA==&#10;">
+                    <v:rect id="Ret&#226;ngulo 4" o:spid="_x0000_s1030" style="position:absolute;width:69843;height:4730;visibility:visible;mso-wrap-style:square;v-text-anchor:middle" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQAkJqmawgAAANoAAAAPAAAAZHJzL2Rvd25yZXYueG1sRI/RasJA&#10;FETfBf9huQXfdNMgYlM3oRaF1ieb9ANus7fZ0OzdNLtq+vddQfBxmJkzzKYYbSfONPjWsYLHRQKC&#10;uHa65UbBZ7Wfr0H4gKyxc0wK/shDkU8nG8y0u/AHncvQiAhhn6ECE0KfSelrQxb9wvXE0ft2g8UQ&#10;5dBIPeAlwm0n0yRZSYstxwWDPb0aqn/Kk1VwXDpKd6nflo19MuNXdXj/xZVSs4fx5RlEoDHcw7f2&#10;m1awhOuVeANk/g8AAP//AwBQSwECLQAUAAYACAAAACEA2+H2y+4AAACFAQAAEwAAAAAAAAAAAAAA&#10;AAAAAAAAW0NvbnRlbnRfVHlwZXNdLnhtbFBLAQItABQABgAIAAAAIQBa9CxbvwAAABUBAAALAAAA&#10;AAAAAAAAAAAAAB8BAABfcmVscy8ucmVsc1BLAQItABQABgAIAAAAIQAkJqmawgAAANoAAAAPAAAA&#10;AAAAAAAAAAAAAAcCAABkcnMvZG93bnJldi54bWxQSwUGAAAAAAMAAwC3AAAA9gIAAAAA&#10;" filled="f" stroked="f">
+                      <v:textbox inset="2.53958mm,2.53958mm,2.53958mm,2.53958mm">
+                        <w:txbxContent>
+                          <w:p w14:paraId="0056B624" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00BD6E1B">
+                            <w:pPr>
+                              <w:textDirection w:val="btLr"/>
+                            </w:pPr>
+                          </w:p>
+                        </w:txbxContent>
+                      </v:textbox>
+                    </v:rect>
+                    <v:shapetype id="_x0000_t75" coordsize="21600,21600" o:spt="75" o:preferrelative="t" path="m@4@5l@4@11@9@11@9@5xe" filled="f" stroked="f">
+                      <v:stroke joinstyle="miter"/>
+                      <v:formulas>
+                        <v:f eqn="if lineDrawn pixelLineWidth 0"/>
+                        <v:f eqn="sum @0 1 0"/>
+                        <v:f eqn="sum 0 0 @1"/>
+                        <v:f eqn="prod @2 1 2"/>
+                        <v:f eqn="prod @3 21600 pixelWidth"/>
+                        <v:f eqn="prod @3 21600 pixelHeight"/>
+                        <v:f eqn="sum @0 0 1"/>
+                        <v:f eqn="prod @6 1 2"/>
+                        <v:f eqn="prod @7 21600 pixelWidth"/>
+                        <v:f eqn="sum @8 21600 0"/>
+                        <v:f eqn="prod @7 21600 pixelHeight"/>
+                        <v:f eqn="sum @10 21600 0"/>
+                      </v:formulas>
+                      <v:path o:extrusionok="f" gradientshapeok="t" o:connecttype="rect"/>
+                      <o:lock v:ext="edit" aspectratio="t"/>
+                    </v:shapetype>
+                    <v:shape id="Shape 24" o:spid="_x0000_s1031" type="#_x0000_t75" style="position:absolute;width:9716;height:4319;visibility:visible;mso-wrap-style:square" o:preferrelative="f" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQDI7tm1wAAAANsAAAAPAAAAZHJzL2Rvd25yZXYueG1sRI/NCsIw&#10;EITvgu8QVvCmqSIi1SgiKCKI+APibWnWttpsShO1vr0RBI/DzHzDTGa1KcSTKpdbVtDrRiCIE6tz&#10;ThWcjsvOCITzyBoLy6TgTQ5m02ZjgrG2L97T8+BTESDsYlSQeV/GUrokI4Oua0vi4F1tZdAHWaVS&#10;V/gKcFPIfhQNpcGcw0KGJS0ySu6Hh1GwvtnNyJZF73oerO6X3QL9djdUqt2q52MQnmr/D//aa62g&#10;P4Dvl/AD5PQDAAD//wMAUEsBAi0AFAAGAAgAAAAhANvh9svuAAAAhQEAABMAAAAAAAAAAAAAAAAA&#10;AAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAWvQsW78AAAAVAQAACwAAAAAA&#10;AAAAAAAAAAAfAQAAX3JlbHMvLnJlbHNQSwECLQAUAAYACAAAACEAyO7ZtcAAAADbAAAADwAAAAAA&#10;AAAAAAAAAAAHAgAAZHJzL2Rvd25yZXYueG1sUEsFBgAAAAADAAMAtwAAAPQCAAAAAA==&#10;">
+                      <v:imagedata r:id="rId5" o:title=""/>
+                    </v:shape>
+                    <v:shape id="Forma Livre: Forma 5" o:spid="_x0000_s1032" style="position:absolute;top:4680;width:69843;height:12;visibility:visible;mso-wrap-style:square;v-text-anchor:middle" coordsize="6984365,120000" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQAS0NS0wAAAANoAAAAPAAAAZHJzL2Rvd25yZXYueG1sRI9Pi8Iw&#10;FMTvwn6H8IS9aeqiq1ZjEUHw6D/w+kiebbV5KU2s9dtvBGGPw8z8hllmna1ES40vHSsYDRMQxNqZ&#10;knMF59N2MAPhA7LByjEpeJGHbPXVW2Jq3JMP1B5DLiKEfYoKihDqVEqvC7Loh64mjt7VNRZDlE0u&#10;TYPPCLeV/EmSX2mx5LhQYE2bgvT9+LAKch53ld4ls5t+7PeX7ek1na9Lpb773XoBIlAX/sOf9s4o&#10;mMD7SrwBcvUHAAD//wMAUEsBAi0AFAAGAAgAAAAhANvh9svuAAAAhQEAABMAAAAAAAAAAAAAAAAA&#10;AAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAWvQsW78AAAAVAQAACwAAAAAA&#10;AAAAAAAAAAAfAQAAX3JlbHMvLnJlbHNQSwECLQAUAAYACAAAACEAEtDUtMAAAADaAAAADwAAAAAA&#10;AAAAAAAAAAAHAgAAZHJzL2Rvd25yZXYueG1sUEsFBgAAAAADAAMAtwAAAPQCAAAAAA==&#10;" path="m,l6983996,e" filled="f">
+                      <v:stroke startarrowwidth="narrow" startarrowlength="short" endarrowwidth="narrow" endarrowlength="short"/>
+                      <v:path arrowok="t" o:extrusionok="f"/>
+                    </v:shape>
+                    <v:rect id="Ret&#226;ngulo 7" o:spid="_x0000_s1033" style="position:absolute;width:69843;height:4730;visibility:visible;mso-wrap-style:square;v-text-anchor:top" o:gfxdata="UEsDBBQABgAIAAAAIQDb4fbL7gAAAIUBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbHyQz07DMAyH&#10;70i8Q+QralM4IITa7kDhCAiNB7ASt43WOlEcyvb2pNu4IODoPz9/n1xv9vOkForiPDdwXVagiI23&#10;jocG3rdPxR0oScgWJ8/UwIEENu3lRb09BBKV0ywNjCmFe63FjDSjlD4Q50nv44wpl3HQAc0OB9I3&#10;VXWrjedEnIq03oC27qjHjympx31un0wiTQLq4bS4shrAECZnMGVTvbD9QSnOhDInjzsyuiBXWQP0&#10;r4R18jfgnHvJr4nOknrFmJ5xzhraRtHWf3Kkpfz/yGo5S+H73hkquyhdjr3R8m2lj09svwAAAP//&#10;AwBQSwMEFAAGAAgAAAAhAFr0LFu/AAAAFQEAAAsAAABfcmVscy8ucmVsc2zPwWrDMAwG4Ptg72B0&#10;X5TuUMaI01uh19I+gLGVxCy2jGSy9e1nemrHjpL4P0nD4SetZiPRyNnCruvBUPYcYp4tXC/Htw8w&#10;Wl0ObuVMFm6kcBhfX4Yzra62kC6xqGlKVgtLreUTUf1CyWnHhXKbTCzJ1VbKjMX5LzcTvvf9HuXR&#10;gPHJNKdgQU5hB+ZyK23zHztFL6w81c5zQp6m6P9TMfB3PtPWFCczVQtB9N4U2rp2HOA44NMz4y8A&#10;AAD//wMAUEsDBBQABgAIAAAAIQC25a0uwwAAANoAAAAPAAAAZHJzL2Rvd25yZXYueG1sRI9Li8JA&#10;EITvgv9haGFvOtGDq9FRxAd69AXqrcm0STDTEzKjye6vd4SFPRZV9RU1nTemEC+qXG5ZQb8XgSBO&#10;rM45VXA+bbojEM4jaywsk4IfcjCftVtTjLWt+UCvo09FgLCLUUHmfRlL6ZKMDLqeLYmDd7eVQR9k&#10;lUpdYR3gppCDKBpKgzmHhQxLWmaUPI5Po2A7KhfXnf2t02J92172l/HqNPZKfXWaxQSEp8b/h//a&#10;O63gGz5Xwg2QszcAAAD//wMAUEsBAi0AFAAGAAgAAAAhANvh9svuAAAAhQEAABMAAAAAAAAAAAAA&#10;AAAAAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECLQAUAAYACAAAACEAWvQsW78AAAAVAQAACwAA&#10;AAAAAAAAAAAAAAAfAQAAX3JlbHMvLnJlbHNQSwECLQAUAAYACAAAACEAtuWtLsMAAADaAAAADwAA&#10;AAAAAAAAAAAAAAAHAgAAZHJzL2Rvd25yZXYueG1sUEsFBgAAAAADAAMAtwAAAPcCAAAAAA==&#10;" filled="f" stroked="f">
+                      <v:textbox inset="0,0,0,0">
+                        <w:txbxContent>
+                          <w:p w14:paraId="3033D43B" w14:textId="58CD6DD6" w:rsidR="00BD6E1B" w:rsidRDefault="00AD76C1" w:rsidP="00AD76C1">
+                            <w:pPr>
+                              <w:spacing w:before="118"/>
+                              <w:textDirection w:val="btLr"/>
+                            </w:pPr>
+                            <w:r>
+                              <w:rPr>
+                                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                <w:color w:val="000000"/>
+                                <w:sz w:val="32"/>
+                              </w:rPr>
+                              <w:t xml:space="preserve">                         PEDIDO DE </w:t>
+                            </w:r>
+                            <w:r w:rsidR="00A8707A">
+                              <w:rPr>
+                                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                <w:color w:val="000000"/>
+                                <w:sz w:val="32"/>
+                              </w:rPr>
+                              <w:t>IN</w:t>
+                            </w:r>
+                            <w:r>
+                              <w:rPr>
+                                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                <w:color w:val="000000"/>
+                                <w:sz w:val="32"/>
+                              </w:rPr>
+                              <w:t>S</w:t>
+                            </w:r>
+                            <w:r w:rsidR="00A8707A">
+                              <w:rPr>
+                                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                <w:color w:val="000000"/>
+                                <w:sz w:val="32"/>
+                              </w:rPr>
+                              <w:t>CRI&#199;&#195;O</w:t>
+                            </w:r>
+                            <w:r w:rsidR="00524568">
+                              <w:rPr>
+                                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                <w:color w:val="000000"/>
+                                <w:sz w:val="32"/>
+                              </w:rPr>
+                              <w:t xml:space="preserve"> </w:t>
+                            </w:r>
+                            <w:r w:rsidR="00A8707A">
+                              <w:rPr>
+                                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                                <w:color w:val="000000"/>
+                                <w:sz w:val="32"/>
+                              </w:rPr>
+                              <w:t>NO D.A.R.P.E</w:t>
+                            </w:r>
+                          </w:p>
+                        </w:txbxContent>
+                      </v:textbox>
+                    </v:rect>
+                  </v:group>
+                </v:group>
+                <w10:anchorlock/>
+              </v:group>
+            </w:pict>
+          </mc:Fallback>
+        </mc:AlternateContent>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="4278E317" w14:textId="0442CCE5" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="4829"/>
+          <w:tab w:val="left" w:pos="6909"/>
+          <w:tab w:val="left" w:pos="9942"/>
+          <w:tab w:val="left" w:pos="11111"/>
+        </w:tabs>
+        <w:spacing w:before="60" w:after="60"/>
+        <w:ind w:left="113"/>
+        <w:jc w:val="right"/>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t>Ao minist&#233;rio, a paz de Deus.</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Noto Sans" w:eastAsia="Noto Sans" w:hAnsi="Noto Sans" w:cs="Noto Sans"/>
+          <w:b/>
+          <w:bCs/>
+        </w:rPr>
+        <w:t xml:space="preserve">  </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Times New Roman" w:eastAsia="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="006A546F">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve">                           </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+        </w:rPr>
+        <w:t xml:space="preserve">, </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r w:rsidR="006A546F">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve">  </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> de  </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve">    </w:t>
+      </w:r>
+      <w:r w:rsidR="006A546F">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve">          </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve">    </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="20"/>
+          <w:szCs w:val="20"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> de</w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve">   </w:t>
+      </w:r>
+      <w:r>
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t>2026</w:t>
+      </w:r>
+      <w:r w:rsidR="006A546F">
+        <w:rPr>
+          <w:rFonts w:ascii="Arial" w:eastAsia="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+          <w:sz w:val="24"/>
+          <w:szCs w:val="24"/>
+          <w:u w:val="single"/>
+        </w:rPr>
+        <w:t xml:space="preserve"> </w:t>
+      </w:r>
+    </w:p>
+    <w:p w14:paraId="68AE8536" w14:textId="41BC395D" w:rsidR="0061158F" w:rsidRPr="0061158F" w:rsidRDefault="00E82489" w:rsidP="0061158F">
+      <w:pPr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="4829"/>
+          <w:tab w:val="left" w:pos="6909"/>
+          <w:tab w:val="left" w:pos="9942"/>
+          <w:tab w:val="left" w:pos="11111"/>
+        </w:tabs>
+        <w:spacing w:before="60" w:after="60"/>
+        <w:ind w:left="113"/>
+        <w:rPr>
+          <w:rFonts w:ascii="Microsoft JhengHei" w:eastAsia="Microsoft JhengHei" w:hAnsi="Microsoft JhengHei" w:cs="Microsoft JhengHei"/>
+          <w:sz w:val="2"/>
+          <w:szCs w:val="2"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:noProof/>
+        </w:rPr>
+        <mc:AlternateContent>
+          <mc:Choice Requires="wps">
+            <w:drawing>
+              <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251660288" behindDoc="0" locked="0" layoutInCell="1" hidden="0" allowOverlap="1" wp14:anchorId="73CE06EC" wp14:editId="2C2C602D">
+                <wp:simplePos x="0" y="0"/>
+                <wp:positionH relativeFrom="column">
+                  <wp:posOffset>6350</wp:posOffset>
+                </wp:positionH>
+                <wp:positionV relativeFrom="paragraph">
+                  <wp:posOffset>3230245</wp:posOffset>
+                </wp:positionV>
+                <wp:extent cx="6971665" cy="428625"/>
+                <wp:effectExtent l="0" t="0" r="19685" b="28575"/>
+                <wp:wrapTopAndBottom distT="0" distB="0"/>
+                <wp:docPr id="15" name="Ret&#226;ngulo 15"/>
+                <wp:cNvGraphicFramePr/>
+                <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                  <a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+                    <wps:wsp>
+                      <wps:cNvSpPr/>
+                      <wps:spPr>
+                        <a:xfrm>
+                          <a:off x="0" y="0"/>
+                          <a:ext cx="6971665" cy="428625"/>
+                        </a:xfrm>
+                        <a:prstGeom prst="rect">
+                          <a:avLst/>
+                        </a:prstGeom>
+                        <a:solidFill>
+                          <a:srgbClr val="DADADA"/>
+                        </a:solidFill>
+                        <a:ln w="12700" cap="flat" cmpd="sng">
+                          <a:solidFill>
+                            <a:srgbClr val="000000"/>
+                          </a:solidFill>
+                          <a:prstDash val="solid"/>
+                          <a:round/>
+                          <a:headEnd type="none" w="sm" len="sm"/>
+                          <a:tailEnd type="none" w="sm" len="sm"/>
+                        </a:ln>
+                      </wps:spPr>
+                      <wps:txbx>
+                        <w:txbxContent>
+                          <w:p w14:paraId="6F263E2C" w14:textId="4E31C4E4" w:rsidR="00BD6E1B" w:rsidRDefault="00000000" w:rsidP="00E82489">
+                            <w:pPr>
+                              <w:spacing w:before="95"/>
+                              <w:ind w:right="63"/>
+                              <w:textDirection w:val="btLr"/>
+                            </w:pPr>
+                            <w:r>
+                              <w:rPr>
+                                <w:color w:val="000000"/>
+                              </w:rPr>
+                              <w:t>&#8220;Autorizo a Congrega&#231;&#227;o Crist&#227; no Brasil &#8211; CCB a tratar meus dados pessoais, inclusive sens&#237;veis, para a gest&#227;o da M&#250;sica, os quais n&#227;o ser&#227;o divulgados a terceiros.</w:t>
+                            </w:r>
+                          </w:p>
+                        </w:txbxContent>
+                      </wps:txbx>
+                      <wps:bodyPr spcFirstLastPara="1" wrap="square" lIns="0" tIns="0" rIns="0" bIns="0" anchor="t" anchorCtr="0">
+                        <a:noAutofit/>
+                      </wps:bodyPr>
+                    </wps:wsp>
+                  </a:graphicData>
+                </a:graphic>
+                <wp14:sizeRelH relativeFrom="margin">
+                  <wp14:pctWidth>0</wp14:pctWidth>
+                </wp14:sizeRelH>
+                <wp14:sizeRelV relativeFrom="margin">
+                  <wp14:pctHeight>0</wp14:pctHeight>
+                </wp14:sizeRelV>
+              </wp:anchor>
+            </w:drawing>
+          </mc:Choice>
+          <mc:Fallback>
+            <w:pict>
+              <v:rect w14:anchorId="73CE06EC" id="Ret&#226;ngulo 15" o:spid="_x0000_s1034" style="position:absolute;left:0;text-align:left;margin-left:.5pt;margin-top:254.35pt;width:548.95pt;height:33.75pt;z-index:251660288;visibility:visible;mso-wrap-style:square;mso-width-percent:0;mso-height-percent:0;mso-wrap-distance-left:0;mso-wrap-distance-top:0;mso-wrap-distance-right:0;mso-wrap-distance-bottom:0;mso-position-horizontal:absolute;mso-position-horizontal-relative:text;mso-position-vertical:absolute;mso-position-vertical-relative:text;mso-width-percent:0;mso-height-percent:0;mso-width-relative:margin;mso-height-relative:margin;v-text-anchor:top" o:gfxdata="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&#10;" fillcolor="#dadada" strokeweight="1pt">
+                <v:stroke startarrowwidth="narrow" startarrowlength="short" endarrowwidth="narrow" endarrowlength="short" joinstyle="round"/>
+                <v:textbox inset="0,0,0,0">
+                  <w:txbxContent>
+                    <w:p w14:paraId="6F263E2C" w14:textId="4E31C4E4" w:rsidR="00BD6E1B" w:rsidRDefault="00000000" w:rsidP="00E82489">
+                      <w:pPr>
+                        <w:spacing w:before="95"/>
+                        <w:ind w:right="63"/>
+                        <w:textDirection w:val="btLr"/>
+                      </w:pPr>
+                      <w:r>
+                        <w:rPr>
+                          <w:color w:val="000000"/>
+                        </w:rPr>
+                        <w:t>&#8220;Autorizo a Congrega&#231;&#227;o Crist&#227; no Brasil &#8211; CCB a tratar meus dados pessoais, inclusive sens&#237;veis, para a gest&#227;o da M&#250;sica, os quais n&#227;o ser&#227;o divulgados a terceiros.</w:t>
+                      </w:r>
+                    </w:p>
+                  </w:txbxContent>
+                </v:textbox>
+                <w10:wrap type="topAndBottom"/>
+              </v:rect>
+            </w:pict>
+          </mc:Fallback>
+        </mc:AlternateContent>
+      </w:r>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="a"/>
+        <w:tblW w:w="10984" w:type="dxa"/>
+        <w:tblInd w:w="43" w:type="dxa"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:insideH w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:insideV w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+        </w:tblBorders>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="2746"/>
+        <w:gridCol w:w="2746"/>
+        <w:gridCol w:w="2746"/>
+        <w:gridCol w:w="2746"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="28534C24" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="10944" w:type="dxa"/>
+            <w:gridSpan w:val="4"/>
+            <w:shd w:val="clear" w:color="auto" w:fill="D0D0D0"/>
+          </w:tcPr>
+          <w:p w14:paraId="32ACC020" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:top w:val="nil"/>
+                <w:left w:val="nil"/>
+                <w:bottom w:val="nil"/>
+                <w:right w:val="nil"/>
+                <w:between w:val="nil"/>
+              </w:pBdr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:ind w:left="14"/>
+              <w:jc w:val="center"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+              <w:t>Identifica&#231;&#227;o</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="07F7B18A" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="8208" w:type="dxa"/>
+            <w:gridSpan w:val="3"/>
+          </w:tcPr>
+          <w:p w14:paraId="1E9CC39E" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Nome completo (sem abrevia&#231;&#245;es)</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="7F094342" w14:textId="5D942BA9" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="21664A64" w14:textId="54F823A0" w:rsidR="00CF2BFA" w:rsidRDefault="0061158F">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>N&#237;vel Registrado no SAM</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="6C40AB47" w14:textId="185BD96C" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="16A0171F" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="8208" w:type="dxa"/>
+            <w:gridSpan w:val="3"/>
+          </w:tcPr>
+          <w:p w14:paraId="4462C097" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Comum congrega&#231;&#227;o</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="1B83494F" w14:textId="005687B9" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="14944352" w14:textId="2253D8FC" w:rsidR="00CF2BFA" w:rsidRDefault="0061158F">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Instrumento</w:t>
+            </w:r>
+            <w:r w:rsidR="00C340F6">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> Registrado no SAM</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="16E75C5C" w14:textId="276A1829" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="29FA201E" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="16A3B550" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>CPF</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="216F889E" w14:textId="11861904" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="4ED8E4F9" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>RG</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="71D4FA8C" w14:textId="3C1F22C8" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="129CC1C0" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Data de nascimento</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="22C1A404" w14:textId="708BBEAF" w:rsidR="00CF2BFA" w:rsidRPr="00524568" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="79BDE8F1" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Sexo</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="059E6E4C" w14:textId="2C2DB529" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="1A271D81" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5472" w:type="dxa"/>
+            <w:gridSpan w:val="2"/>
+          </w:tcPr>
+          <w:p w14:paraId="7BAEF5D0" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Estado civil</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="02192161" w14:textId="607A776E" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5472" w:type="dxa"/>
+            <w:gridSpan w:val="2"/>
+          </w:tcPr>
+          <w:p w14:paraId="1922409C" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Data de batismo</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="52156742" w14:textId="0C4164D2" w:rsidR="00CF2BFA" w:rsidRPr="00524568" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:b/>
+                <w:bCs/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="3002E61C" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5472" w:type="dxa"/>
+            <w:gridSpan w:val="2"/>
+          </w:tcPr>
+          <w:p w14:paraId="69A39F20" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Logradouro</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="451C707B" w14:textId="5544B404" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="6F140110" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>N&#250;mero</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="6D79AF9B" w14:textId="43C584DC" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="7052C39E" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Complemento</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="32277D69" w14:textId="37CAE8F3" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="322817FC" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="7A428627" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Bairro</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="65217908" w14:textId="11BB1355" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="502D1347" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Cidade</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="6C496FCB" w14:textId="53AB2837" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="5852B941" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Estado</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="7899CBDA" w14:textId="4D29B254" w:rsidR="00CF2BFA" w:rsidRPr="0061158F" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="3F2E50D9" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>CEP</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="6EE068F9" w14:textId="0B86CB16" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="6C1E3A0A" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="2736" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="472CFE61" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>DDD</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="2427B54B" w14:textId="7BBC01B4" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r w:rsidRPr="0061158F">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:szCs w:val="28"/>
+              </w:rPr>
+              <w:t>(</w:t>
+            </w:r>
+            <w:r w:rsidR="006A546F">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:szCs w:val="28"/>
+              </w:rPr>
+              <w:t xml:space="preserve">   </w:t>
+            </w:r>
+            <w:r w:rsidRPr="0061158F">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:szCs w:val="28"/>
+              </w:rPr>
+              <w:t>)</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="8208" w:type="dxa"/>
+            <w:gridSpan w:val="3"/>
+          </w:tcPr>
+          <w:p w14:paraId="2262C0DC" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Telefone</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="418D7DC1" w14:textId="769A613B" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="5EA5852C" w14:textId="158CB09D" w:rsidR="00BD6E1B" w:rsidRDefault="00BD6E1B">
+      <w:pPr>
+        <w:pBdr>
+          <w:top w:val="nil"/>
+          <w:left w:val="nil"/>
+          <w:bottom w:val="nil"/>
+          <w:right w:val="nil"/>
+          <w:between w:val="nil"/>
+        </w:pBdr>
+        <w:spacing w:before="60" w:after="60"/>
+        <w:rPr>
+          <w:rFonts w:ascii="Microsoft JhengHei" w:eastAsia="Microsoft JhengHei" w:hAnsi="Microsoft JhengHei" w:cs="Microsoft JhengHei"/>
+          <w:color w:val="000000"/>
+          <w:sz w:val="11"/>
+          <w:szCs w:val="11"/>
+        </w:rPr>
+      </w:pPr>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="a0"/>
+        <w:tblW w:w="10984" w:type="dxa"/>
+        <w:tblInd w:w="43" w:type="dxa"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:insideH w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:insideV w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+        </w:tblBorders>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="5492"/>
+        <w:gridCol w:w="5492"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="12B2E41F" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="10984" w:type="dxa"/>
+            <w:gridSpan w:val="2"/>
+            <w:tcBorders>
+              <w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+            <w:shd w:val="clear" w:color="auto" w:fill="D0D0D0"/>
+          </w:tcPr>
+          <w:p w14:paraId="0EF2C66C" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:top w:val="nil"/>
+                <w:left w:val="nil"/>
+                <w:bottom w:val="nil"/>
+                <w:right w:val="nil"/>
+                <w:between w:val="nil"/>
+              </w:pBdr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:ind w:left="14"/>
+              <w:jc w:val="center"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+              <w:t>Fun&#231;&#227;o dos atendimentos do DARPE</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="4AF0A3AC" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5492" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="73E6264A" w14:textId="5CACF980" w:rsidR="00CF2BFA" w:rsidRDefault="00524568">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve">           &#9744; Minist&#233;rio     &#9744; Atendente     &#9744; Colaborador</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5492" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="5F57EB74" w14:textId="51602FE8" w:rsidR="00CF2BFA" w:rsidRDefault="007D006A">
+            <w:pPr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:noProof/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:drawing>
+                <wp:anchor distT="0" distB="0" distL="114300" distR="114300" simplePos="0" relativeHeight="251661312" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1" wp14:anchorId="3DD00CC4" wp14:editId="230A88E9">
+                  <wp:simplePos x="0" y="0"/>
+                  <wp:positionH relativeFrom="column">
+                    <wp:posOffset>1342017</wp:posOffset>
+                  </wp:positionH>
+                  <wp:positionV relativeFrom="paragraph">
+                    <wp:posOffset>48895</wp:posOffset>
+                  </wp:positionV>
+                  <wp:extent cx="90170" cy="90170"/>
+                  <wp:effectExtent l="0" t="0" r="5080" b="5080"/>
+                  <wp:wrapNone/>
+                  <wp:docPr id="9" name="Gr&#225;fico 9" descr="Fechar com preenchimento s&#243;lido"/>
+                  <wp:cNvGraphicFramePr>
+                    <a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/>
+                  </wp:cNvGraphicFramePr>
+                  <a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+                    <a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                      <pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">
+                        <pic:nvPicPr>
+                          <pic:cNvPr id="9" name="Gr&#225;fico 9" descr="Fechar com preenchimento s&#243;lido"/>
+                          <pic:cNvPicPr/>
+                        </pic:nvPicPr>
+                        <pic:blipFill>
+                          <a:blip r:embed="rId6">
+                            <a:extLst>
+                              <a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">
+                                <asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="rId7"/>
+                              </a:ext>
+                            </a:extLst>
+                          </a:blip>
+                          <a:stretch>
+                            <a:fillRect/>
+                          </a:stretch>
+                        </pic:blipFill>
+                        <pic:spPr>
+                          <a:xfrm>
+                            <a:off x="0" y="0"/>
+                            <a:ext cx="90170" cy="90170"/>
+                          </a:xfrm>
+                          <a:prstGeom prst="rect">
+                            <a:avLst/>
+                          </a:prstGeom>
+                        </pic:spPr>
+                      </pic:pic>
+                    </a:graphicData>
+                  </a:graphic>
+                  <wp14:sizeRelH relativeFrom="page">
+                    <wp14:pctWidth>0</wp14:pctWidth>
+                  </wp14:sizeRelH>
+                  <wp14:sizeRelV relativeFrom="page">
+                    <wp14:pctHeight>0</wp14:pctHeight>
+                  </wp14:sizeRelV>
+                </wp:anchor>
+              </w:drawing>
+            </w:r>
+            <w:r w:rsidR="00524568">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve">        &#9744; Encarregado     &#9744; M&#250;sico    &#9744; Organista</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="0CC3D1DB" w14:textId="6F9F3701" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+      <w:pPr>
+        <w:spacing w:line="100" w:lineRule="exact"/>
+      </w:pPr>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="a0"/>
+        <w:tblW w:w="10984" w:type="dxa"/>
+        <w:tblInd w:w="43" w:type="dxa"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:insideH w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+          <w:insideV w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+        </w:tblBorders>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="10984"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="4569B206" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="10984" w:type="dxa"/>
+            <w:tcBorders>
+              <w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+            <w:shd w:val="clear" w:color="auto" w:fill="D0D0D0"/>
+          </w:tcPr>
+          <w:p w14:paraId="4F568644" w14:textId="50D06C8C" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:top w:val="nil"/>
+                <w:left w:val="nil"/>
+                <w:bottom w:val="nil"/>
+                <w:right w:val="nil"/>
+                <w:between w:val="nil"/>
+              </w:pBdr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:ind w:left="14"/>
+              <w:jc w:val="center"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+              <w:t>Declara&#231;&#227;o de voluntariado</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="731ACB13" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="10984" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="02DF696C" w14:textId="68C51496" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="80" w:after="160" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r w:rsidRPr="00524568">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t>DECLARO</w:t>
+            </w:r>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> ser de minha livre e espont&#226;nea vontade o prop&#243;sito de colaborar na realiza&#231;&#227;o de evangeliza&#231;&#227;o promovida </w:t>
+            </w:r>
+            <w:r w:rsidRPr="0061158F">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve">pela Congrega&#231;&#227;o Crist&#227; no Brasil em </w:t>
+            </w:r>
+            <w:r w:rsidR="0061158F" w:rsidRPr="0061158F">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t>estabelecimentos atendidos pelo DARPE.</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4FDC1486" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="80" w:after="160" w:line="252" w:lineRule="auto"/>
+            </w:pPr>
+            <w:r w:rsidRPr="00524568">
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:bCs/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t>DECLARO</w:t>
+            </w:r>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> ainda estar ciente dos riscos inerentes ao exerc&#237;cio destas atividades, n&#227;o havendo obje&#231;&#227;o por parte dos meus familiares.</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="490C2CAD" w14:textId="4E843892" w:rsidR="00524568" w:rsidRPr="00524568" w:rsidRDefault="00524568">
+            <w:pPr>
+              <w:spacing w:before="80" w:after="160" w:line="252" w:lineRule="auto"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve">  Local: ______________________________                               Data: ______ de __________________ de __________</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="a1"/>
+        <w:tblW w:w="10983" w:type="dxa"/>
+        <w:tblInd w:w="43" w:type="dxa"/>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="5492"/>
+        <w:gridCol w:w="5491"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00CF2BFA" w14:paraId="4B1157DE" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5530" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="65ED9D1F" w14:textId="1B91049B" w:rsidR="00CF2BFA" w:rsidRDefault="0061158F">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve">                        </w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="67B1ACF7" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Nome do volunt&#225;rio</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5530" w:type="dxa"/>
+          </w:tcPr>
+          <w:p w14:paraId="26455F7E" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> </w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="73EA7CB0" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Assinatura do volunt&#225;rio</w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="4E6D1D7E" w14:textId="77777777" w:rsidR="00524568" w:rsidRPr="00C340F6" w:rsidRDefault="00524568">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+              <w:rPr>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+            </w:pPr>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="7364CB78" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+      <w:pPr>
+        <w:spacing w:line="100" w:lineRule="exact"/>
+      </w:pPr>
+    </w:p>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblStyle w:val="a1"/>
+        <w:tblW w:w="10983" w:type="dxa"/>
+        <w:tblInd w:w="43" w:type="dxa"/>
+        <w:tblLayout w:type="fixed"/>
+        <w:tblLook w:val="0000" w:firstRow="0" w:lastRow="0" w:firstColumn="0" w:lastColumn="0" w:noHBand="0" w:noVBand="0"/>
+      </w:tblPr>
+      <w:tblGrid>
+        <w:gridCol w:w="5720"/>
+        <w:gridCol w:w="5263"/>
+      </w:tblGrid>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="0421BEEE" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="10983" w:type="dxa"/>
+            <w:gridSpan w:val="2"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:bottom w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+              <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+            <w:shd w:val="clear" w:color="auto" w:fill="D0D0D0"/>
+          </w:tcPr>
+          <w:p w14:paraId="7CDEA30A" w14:textId="77777777" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:top w:val="nil"/>
+                <w:left w:val="nil"/>
+                <w:bottom w:val="nil"/>
+                <w:right w:val="nil"/>
+                <w:between w:val="nil"/>
+              </w:pBdr>
+              <w:spacing w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:ind w:left="14"/>
+              <w:jc w:val="center"/>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial Black" w:eastAsia="Arial Black" w:hAnsi="Arial Black" w:cs="Arial Black"/>
+                <w:color w:val="000000"/>
+                <w:sz w:val="20"/>
+                <w:szCs w:val="20"/>
+              </w:rPr>
+              <w:t>Minist&#233;rio local</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="20107264" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5720" w:type="dxa"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+              <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="1DA67386" w14:textId="0DFF318C" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+          </w:p>
+          <w:p w14:paraId="15AAA4F6" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Anci&#227;o</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5263" w:type="dxa"/>
+            <w:tcBorders>
+              <w:top w:val="single" w:sz="4" w:space="0" w:color="000000"/>
+              <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="4E873D92" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> </w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="3551D977" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Assinatura</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="4599C3C0" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5720" w:type="dxa"/>
+            <w:tcBorders>
+              <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="320116BC" w14:textId="649B850C" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+          </w:p>
+          <w:p w14:paraId="6ED1EACF" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Cooperador oficial</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5263" w:type="dxa"/>
+            <w:tcBorders>
+              <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="0629F01A" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> </w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="11ECD450" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Assinatura</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="56207EC5" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5720" w:type="dxa"/>
+            <w:tcBorders>
+              <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="36F7698D" w14:textId="32E58532" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+          </w:p>
+          <w:p w14:paraId="4C992708" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Encarregado regional</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5263" w:type="dxa"/>
+            <w:tcBorders>
+              <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="2A7B2B75" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> </w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="523F0144" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Assinatura</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+      <w:tr w:rsidR="00BD6E1B" w14:paraId="3CB4E9AF" w14:textId="77777777">
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5720" w:type="dxa"/>
+            <w:tcBorders>
+              <w:left w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="37AC2914" w14:textId="1791A373" w:rsidR="00CF2BFA" w:rsidRDefault="00CF2BFA">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+          </w:p>
+          <w:p w14:paraId="62B0B21D" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Encarregado local</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="5263" w:type="dxa"/>
+            <w:tcBorders>
+              <w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+              <w:right w:val="single" w:sz="6" w:space="0" w:color="000000"/>
+            </w:tcBorders>
+          </w:tcPr>
+          <w:p w14:paraId="2FADF82D" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:pBdr>
+                <w:bottom w:val="single" w:sz="4" w:space="3" w:color="000000"/>
+              </w:pBdr>
+              <w:spacing w:before="180" w:after="80" w:line="280" w:lineRule="exact"/>
+              <w:ind w:left="280" w:right="280"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:b/>
+                <w:sz w:val="20"/>
+              </w:rPr>
+              <w:t xml:space="preserve"> </w:t>
+            </w:r>
+          </w:p>
+          <w:p w14:paraId="40169091" w14:textId="77777777" w:rsidR="00CF2BFA" w:rsidRDefault="00000000">
+            <w:pPr>
+              <w:spacing w:before="60" w:after="80" w:line="252" w:lineRule="auto"/>
+              <w:jc w:val="center"/>
+            </w:pPr>
+            <w:r>
+              <w:rPr>
+                <w:rFonts w:ascii="Arial" w:hAnsi="Arial"/>
+                <w:sz w:val="16"/>
+              </w:rPr>
+              <w:t>Assinatura</w:t>
+            </w:r>
+          </w:p>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:p w14:paraId="0375C4B5" w14:textId="1B9D3D27" w:rsidR="00BD6E1B" w:rsidRDefault="00000000">
+      <w:pPr>
+        <w:tabs>
+          <w:tab w:val="left" w:pos="9973"/>
+        </w:tabs>
+        <w:spacing w:before="60" w:after="60"/>
+        <w:ind w:left="28"/>
+        <w:jc w:val="both"/>
+        <w:rPr>
+          <w:sz w:val="12"/>
+          <w:szCs w:val="12"/>
+        </w:rPr>
+      </w:pPr>
+      <w:r>
+        <w:rPr>
+          <w:sz w:val="12"/>
+          <w:szCs w:val="12"/>
+        </w:rPr>
+        <w:t xml:space="preserve">FORMUL&#193;RIO </w:t>
+      </w:r>
+      <w:r w:rsidR="0061158F">
+        <w:rPr>
+          <w:sz w:val="12"/>
+          <w:szCs w:val="12"/>
+        </w:rPr>
+        <w:t>DARPE</w:t>
+      </w:r>
+      <w:r w:rsidR="0061158F">
+        <w:rPr>
+          <w:sz w:val="12"/>
+          <w:szCs w:val="12"/>
+        </w:rPr>
+        <w:tab/>
+        <w:t xml:space="preserve">REGIONAL ITAPEVI  </w:t>
+      </w:r>
+    </w:p>
+    <w:sectPr w:rsidR="00BD6E1B">
+      <w:pgSz w:w="11910" w:h="16840"/>
+      <w:pgMar w:top="440" w:right="425" w:bottom="280" w:left="425" w:header="720" w:footer="720" w:gutter="0"/>
+      <w:pgNumType w:start="1"/>
+      <w:cols w:space="720"/>
+    </w:sectPr>
+  </w:body>
+</w:document>

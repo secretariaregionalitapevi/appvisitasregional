@@ -84,7 +84,7 @@
   $('confirm').onclick = () => run($('confirm'), async () => {
     const result = await request(endpoint('confirmar'), {method:'POST', headers:{'Content-Type':'application/json','X-CSRFToken':csrf()}, body:JSON.stringify({token, conferido:$('reviewed').checked})});
     reset(); await Promise.all([window.MusicEventsDashboard.refresh(), loadSaved()]);
-    notify(`${result.novos} nova(s) justificativa(s) registrada(s); ${result.atualizados} existente(s) atualizada(s); ${result.preservados} registro(s) pendente(s) preservado(s).`, 'success');
+    notify(`${result.novos} nova(s) justificativa(s) registrada(s); ${result.atualizados} existente(s) atualizada(s); ${result.preservados} registro(s) pendente(s) preservado(s).${result.presencas_preservadas?' '+result.presencas_preservadas+' presen\u00e7a(s) nominal(is) mantida(s).':''}`, 'success');
   });
   request('/musica/eventos/api/eventos/').then(data => {
     if (!data.can_manage) { panel.hidden = true; return; }

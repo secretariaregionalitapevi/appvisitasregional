@@ -10,6 +10,9 @@ from . import admin_views
 from . import admin_module_views
 from . import musicalizacao
 from .modules import darpe
+from .modules import darpe_inscricoes
+from .modules import darpe_registration
+from .modules import darpe_registration_exports
 from .modules import darpe_atendimentos
 from .modules import darpe_atendimentos_exports
 from .modules import darpe_library
@@ -91,6 +94,22 @@ urlpatterns = [
     path('musicalizacao/api/<str:resource>/', musicalizacao.api_resource, name='musicalizacaoResource'),
     path('musicalizacao/api/<str:resource>/<uuid:record_id>/', musicalizacao.api_resource, name='musicalizacaoRecord'),
     path('musicalizacao/<str:section>/', musicalizacao.page, name='musicalizacaoSection'),
+    path('darpe/inscricao/', darpe_inscricoes.page, name='darpeInscricao'),
+    path('darpe/inscricao/api/comuns/', darpe_inscricoes.catalog, name='darpeInscricaoComuns'),
+    path('darpe/inscricao/api/enviar/', darpe_inscricoes.submit, name='darpeInscricaoEnviar'),
+    path('darpe/inscricao/api/sam/', darpe_inscricoes.sam_lookup, name='darpeInscricaoSam'),
+    path('darpe/inscricao/documento/<uuid:record_id>/', darpe_inscricoes.document, {'public': True}, name='darpeInscricaoPdf'),
+    path('darpe/inscricoes/', darpe_registration.page, name='darpeInscricoes'),
+    path('darpe/inscricoes/api/', darpe_registration.dashboard, name='darpeInscricoesApi'),
+    path('darpe/inscricoes/api/<str:kind>/<uuid:record_id>/detalhes/', darpe_registration.management_detail, name='darpeProcessoDetalhes'),
+    path('darpe/inscricoes/api/<str:kind>/<uuid:record_id>/gerir/', darpe_registration.management_write, name='darpeProcessoGerir'),
+    path('darpe/inscricoes/exportar/<str:file_format>/', darpe_registration_exports.export, name='darpeInscricoesExport'),
+    path('darpe/inscricoes/api/<str:kind>/<uuid:record_id>/anexar/', darpe_registration.upload_scan, name='darpeFichaAnexar'),
+    path('darpe/inscricoes/api/<str:kind>/<uuid:record_id>/concluir/', darpe_registration.conclude, name='darpeFichaConcluir'),
+    path('darpe/inscricoes/api/<uuid:record_id>/devolver/', darpe_registration.return_submission, name='darpeFichaDevolver'),
+    path('darpe/inscricoes/digitalizadas/<uuid:document_id>/', darpe_registration.scan_document, name='darpeFichaDigitalizada'),
+    path('darpe/inscricoes/api/<uuid:record_id>/', darpe_inscricoes.manage_api, name='darpeInscricoesConferir'),
+    path('darpe/inscricoes/documento/<uuid:record_id>/', darpe_inscricoes.document, name='darpeInscricoesDocumento'),
     path('darpe/', darpe.page, name='darpeDashboard'),
     path('darpe/atendimentos/', darpe_atendimentos.page, name='darpeAtendimentos'),
     path('darpe/atendimentos/api/exportar-excel/', darpe_atendimentos_exports.export, {'format': 'excel'}, name='darpeAtendimentosExcel'),
@@ -167,8 +186,10 @@ urlpatterns = [
     path('musica/justificativas/api/painel/', music_justification_portal.dashboard_api, name='musicJustificationsDashboard'),
     path('musica/justificativas/exportar-<str:file_format>/', music_justification_reports.export, name='musicJustificationsExport'),
     path('musica/eventos/', music_events.page, name='musicEvents'),
-    path('musica/ministerio/', music_ministry.page, name='musicMinistry'),
+    path('musica/acompanhamento/', music_ministry.page, name='musicMinistry'),
+    path('musica/ministerio/', music_ministry.page, name='musicMinistryLegacy'),
     path('musica/ministerio/api/painel/', music_ministry.api_dashboard, name='musicMinistryDashboard'),
+    path('musica/ministerio/api/eventos/', music_ministry.api_events, name='musicMinistryEvents'),
     path('musica/ministerio/api/<str:action>/', music_ministry.api_manage, name='musicMinistryManage'),
     path('musica/ministerio/exportar-<str:file_format>/', music_ministry.export, name='musicMinistryExport'),
     path('musica/ensaios-regionais/', music_events.page, name='musicRegionalRehearsals'),

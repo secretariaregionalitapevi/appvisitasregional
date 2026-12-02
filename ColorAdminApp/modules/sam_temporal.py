@@ -44,7 +44,7 @@ def state_at(current, transitions, day):
 
 
 def temporal_roster(registry, members, catalog, transitions):
-    from .music_ministry_domain import roster, roles_of
+    from .music_ministry_domain import roster, roles_of, specific_secretary_roles
     current = {str(r['id']): r for r in registry}
     grouped = defaultdict(list)
     for row in transitions:
@@ -64,7 +64,7 @@ def temporal_roster(registry, members, catalog, transitions):
         person['temporal'] = True
         person['current_state'] = current.get(identity, {})
         person['transitions'] = grouped.get(identity, [])
-        person['roles'] = sorted(set(person['roles']) | {
+        person['roles'] = specific_secretary_roles(set(person['roles']) | {
             role for row in person['transitions'] if row['campo'] == 'cargo_ministerio'
             for value in (row['anterior'], row['posterior']) for role in roles_of(value)})
     return people

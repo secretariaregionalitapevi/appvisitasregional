@@ -6,13 +6,19 @@ import unicodedata
 import zipfile
 from collections import Counter
 from datetime import datetime
+from functools import lru_cache
 from uuid import UUID
 
 from openpyxl import load_workbook
 
 
 def norm(value):
-    return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', str(value or ''))
+    return _normalized_text(str(value or ''))
+
+
+@lru_cache(maxsize=16384)
+def _normalized_text(value):
+    return ' '.join(''.join(c for c in unicodedata.normalize('NFKD', value)
                            if not unicodedata.combining(c)).upper().split())
 
 

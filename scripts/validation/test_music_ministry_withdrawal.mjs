@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const {PGlite}=await import('../../tmp/ministry-sql/node_modules/@electric-sql/pglite/dist/index.js');
+const db=new PGlite();
+await db.exec("create role anon;create role authenticated;create role service_role bypassrls;create table musica_eventos(id uuid primary key);create table musica_evento_presencas(id uuid primary key,evento_id uuid,situacao text);");
+await db.exec(fs.readFileSync('scripts/migrations/036_musica_ministerio_acompanhamento.sql','utf8'));
+const event='00000000-0000-0000-0000-000000000001';
+await db.query('insert into musica_eventos values($1)',[event]);
+const person={person_key:'sam:calculated',nome:'Pessoa',comum:'Comum',municipio:'ITAPEVI',roles:['ENCARREGADO_LOCAL'],situacao:'NAO_APLICA',observacoes:'[EXCLUIDO_DO_ACOMPANHAMENTO]'};
+await db.query('select musica_ministerio_conferir_legado($1,$2,0,$3,$4)',[event,person,'operator','Operador']);
+assert.equal((await db.query('select situacao from musica_ministerio_legado_conferencias')).rows[0].situacao,'NAO_APLICA');
+assert.equal((await db.query('select count(*)::int n from musica_ministerio_auditoria')).rows[0].n,1);
+await assert.rejects(()=>db.query('select musica_ministerio_conferir_legado($1,$2,0,$3,$4)',[event,person,'operator','Operador']),/alterado/);
+await db.exec('set role anon');
+await assert.rejects(()=>db.query('select musica_ministerio_conferir_legado($1,$2,1,$3,$4)',[event,person,'operator','Operador']),/permission denied/);
+await db.close();
+console.log('PASS: calculated participant withdrawn with existing migration 036, audit, version conflict and access control');

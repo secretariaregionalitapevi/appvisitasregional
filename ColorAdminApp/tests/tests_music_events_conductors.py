@@ -36,13 +36,13 @@ class ConductorSummaryTests(SimpleTestCase):
                    {'comum': 'BR-22-9999 - ALAMEDA', 'cidade': 'COTIA'}]
         leaders = [{'nome_aluno': name, 'cargo_ministerio': 'ENCARREGADO LOCAL', 'status': 'Concluido',
                     'comum_congregacao': common['comum'], 'municipio': common['cidade']}
-                   for common, name in [(catalog[0], 'OSÉIA DE SOUZA'), (catalog[0], 'OSÉIAS DE SOUZA'),
+                   for common, name in [(catalog[0], 'OSEIA DE SOUZA'), (catalog[0], 'OSEIAS DE SOUZA'),
                                         (catalog[1], 'ELCIO MONTEIRO REIS')]]
         review = {'evento_id': 'e', 'comum_chave': 'BR-22-3789', 'comum_nome': catalog[1]['comum'],
                   'municipio': 'COTIA', 'encarregado_nome': 'Elcio Monteiro dos Reis', 'situacao': 'JUSTIFICOU'}
         data = summarize(events, [], sites, [review], {}, catalog=catalog, leaders=leaders)
         self.assertEqual([r['comum_chave'] for r in data['rows']], ['BR-22-9999', 'BR-22-3789', 'BR-22-2934'])
-        self.assertEqual([r['encarregado_nome'] for r in data['rows'] if r['comum_chave'] == 'BR-22-2934'], ['OSÉIA DE SOUZA'])
+        self.assertEqual([r['encarregado_nome'] for r in data['rows'] if r['comum_chave'] == 'BR-22-2934'], ['OSEIA DE SOUZA'])
         elcio = next(r for r in data['rows'] if r['comum_chave'] == 'BR-22-3789')
         self.assertEqual(elcio['situacao'], 'JUSTIFICOU')
         self.assertEqual(elcio['encarregado_nome'], 'ELCIO MONTEIRO REIS')
@@ -379,6 +379,23 @@ class ConductorApiTests(SimpleTestCase):
         self.assertEqual(post.call_args.kwargs['json']['created_by_name'],'Operador')
         self.assertEqual(post.call_args.kwargs['json']['encarregado_nome'],'Encarregado de teste')
         self.assertEqual(post.call_args.kwargs['json']['local_id'],None)
+
+    @patch.object(music_events,'_allowed',return_value=True)
+    @patch.object(music_events,'_visible_events',return_value=[{'id':'e','status':'ABERTO'}])
+    @patch.object(music_events,'common_catalog',return_value=[{'comum':'BR-22-1 - A','cidade':'COTIA'}])
+    @patch.object(music_events,'_read',return_value=[])
+    @patch.object(music_events.requests,'post')
+    def test_justification_write_without_returned_representation(self,post,read,catalog,events,allowed):
+        post.return_value.status_code=201
+        post.return_value.json.return_value=[]
+        read.side_effect=[[],[{'id':'saved','encarregado_nome':'Encarregado de teste'}]]
+        request=self.request(person_name='Encarregado de teste')
+        with patch.object(music_events,'_registry',return_value=[{'nome_aluno':'Encarregado de teste',
+                'cargo_ministerio':'ENCARREGADO LOCAL','comum_congregacao':'BR-22-1 - A',
+                'municipio':'COTIA','status':'ATIVO'}]), patch.object(music_events,'_leaders',return_value=[]):
+            response=music_events.api_conductor(request,'e')
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(json.loads(response.content)['item']['encarregado_nome'],'Encarregado de teste')
 
     @patch.object(music_events,'_allowed',return_value=True)
     @patch.object(music_events,'_visible_events',return_value=[{'id':'e','status':'ABERTO'}])

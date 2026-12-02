@@ -20,6 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # the conventional .env so local development matches the deployed project.
 load_dotenv(BASE_DIR / '.env.local')
 load_dotenv(BASE_DIR / '.env')
+DARPE_FICHA_APP_URL = os.getenv('DARPE_FICHA_APP_URL', '')
 
 # Compartilhado somente entre o servidor Django e a credencial Header Auth do n8n.
 AGENDA_N8N_TOKEN = os.getenv('AGENDA_N8N_TOKEN', '')

@@ -1,5 +1,6 @@
 """Página operacional dos ensaios e RTs, sobre a migração 029."""
 import json
+import hashlib
 import re
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -68,7 +69,9 @@ def _sam_registry():
 def _transitions():
     rows = cache.get('sam:transitions:v1')
     if rows is None:
-        rows = _read('sam_cadastro_transicoes', order='effective_at.asc,id.asc')
+        rows = _read('sam_cadastro_transicoes',
+                     select='id,aluno_id,campo,anterior,posterior,effective_at,date_basis',
+                     order='effective_at.asc,id.asc')
         cache.set('sam:transitions:v1', rows, 60)
     return rows
 
@@ -99,10 +102,10 @@ def _reviews(events):
         individuals = info.get('pessoas')
         if isinstance(individuals, list) and individuals:
             for individual in individuals:
-                if not isinstance(individual, dict) or individual.get('excluida') or not str(individual.get('nome') or '').strip():
+                if not isinstance(individual, dict) or not str(individual.get('nome') or '').strip():
                     continue
                 expanded.append({**review, 'encarregado_nome': individual['nome'],
-                                 'situacao': individual.get('situacao') or review['situacao'],
+                                 'situacao': 'NAO_JUSTIFICOU' if individual.get('excluida') else individual.get('situacao') or review['situacao'],
                                  'local_id': individual.get('local_id'),
                                  'observacoes': individual.get('motivo') or info.get('motivo') or ''})
         else:
@@ -115,13 +118,20 @@ def _reviews(events):
         review['observacoes'] = display_note(review.get('observacoes'))
     from .music_justification_portal import public_reviews
     reviews.extend(public_reviews(events))
-    return reviews, True
+    from .music_events_review_store import ministry_reviews, merge_reviews
+    reviews.extend(ministry_reviews(events, _read))
+    return merge_reviews(reviews), True
 
 
 def _latest_event_versions(events):
     """Reimportações do mesmo evento aparecem uma vez, pela versão mais recente."""
+    published = {(event.get('data_evento'), event.get('tipo'), event.get('familia'))
+                 for event in events if event.get('status') != 'RASCUNHO'}
     latest = {}
     for event in events:
+        if (event.get('status') == 'RASCUNHO' and
+                (event.get('data_evento'), event.get('tipo'), event.get('familia')) in published):
+            continue
         key = (event.get('data_evento'), event.get('tipo'), event.get('familia'),
                norm(event.get('titulo')))
         previous = latest.get(key)
@@ -546,7 +556,27 @@ def api_conductor(request,event_id):
         else:
             method=requests.post;payload.update(evento_id=str(event_id),comum_chave=key,created_by_user_id=str(actor_id),created_by_name=actor)
         response=method(f'{settings.SUPABASE_URL}/rest/v1/musica_evento_encarregados',headers=service_headers('return=representation'),json=payload,params=params,timeout=15)
-        response.raise_for_status();_invalidate_annual();return JsonResponse({'item':response.json()[0]})
+        from .music_events_review_store import missing_person_column, save_grouped_review
+        if missing_person_column(response):
+            response = save_grouped_review(event_id, key, payload, existing_rows)
+        response.raise_for_status()
+        try:
+            returned = response.json()
+        except ValueError:
+            returned = None
+        if not isinstance(returned, list) or not returned:
+            # Confirm the write with a read when PostgREST omits the representation.
+            if existing:
+                return JsonResponse({'error': 'O registro mudou antes da gravação. Atualize a lista e tente novamente.'}, status=409)
+            if response.status_code not in {200, 201, 204}:
+                return JsonResponse({'error': 'O banco não confirmou a justificativa. Atualize a lista antes de repetir.'}, status=502)
+            returned = _read('musica_evento_encarregados', evento_id=f'eq.{event_id}',
+                             comum_chave='eq.' + key, encarregado_nome='eq.' + person_name)
+            if not returned:
+                return JsonResponse({'error': 'Não foi possível confirmar a gravação no banco. Atualize a lista antes de repetir.'}, status=502)
+        _invalidate_annual()
+        cache.set(f'music-ministry:version:{str(event["data_evento"])[:4]}', uuid4().hex, 86400)
+        return JsonResponse({'item': returned[0]})
     except (ValueError,TypeError) as exc:return JsonResponse({'error':str(exc)},status=400)
     except requests.RequestException:return JsonResponse({'error':'Não foi possível salvar. Confira a conexão e aplique a migração 056 para habilitar as conferências individuais dos encarregados.'},status=502)
 
@@ -556,7 +586,19 @@ def api_dashboard(request):
     if not _allowed(request):
         return JsonResponse({'error':'Acesso não autorizado.'},status=403)
     try:
-        return JsonResponse(dashboard_data(request, include_history=False))
+        scope = user_scope(request)
+        identity = str(request.session.get('user_id') or '')
+        generation = cache.get('music-events:annual-generation', '0')
+        query = request.GET.copy()
+        query.pop('atualizar', None)
+        signature = hashlib.sha256(json.dumps([identity, scope, query.urlencode(), generation],
+                                               ensure_ascii=False, sort_keys=True, default=str).encode('utf-8')).hexdigest()
+        key = f'music-events:dashboard:v1:{signature}'
+        result = None if request.GET.get('atualizar') == '1' else cache.get(key)
+        if result is None:
+            result = dashboard_data(request, include_history=False)
+            cache.set(key, result, 30)
+        return JsonResponse(result)
     except requests.RequestException:
         return JsonResponse({'error':'Não foi possível carregar os indicadores. Tente atualizar novamente.'},status=502)
 

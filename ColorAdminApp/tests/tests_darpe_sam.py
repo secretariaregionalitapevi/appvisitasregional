@@ -108,6 +108,18 @@ class DarpeSamTests(SimpleTestCase):
         read.return_value[0]['cargo_ministerio'] = 'ENCARREGADO LOCAL'
         self.assertEqual(enrich_roles([target(darpe_encarregado=True)])[0]['encarregado_tipo'], 'LOCAL')
 
+    @patch('ColorAdminApp.modules.darpe_sam._read_all_rows', return_value=[])
+    def test_confirmed_local_and_regional_roles_are_scoped_to_full_name_and_common(self, read):
+        rows = enrich_roles([
+            target(nome_completo='JOEL FERREIRA DA SILVA', comum_congregacao='BR-22-0748 - CENTRAL DE JANDIRA', darpe_encarregado=True),
+            target(nome_completo='WEDSON PEREIRA DOS SANTOS', comum_congregacao='BR-22-3051 - VILA ROLIM', darpe_encarregado=True),
+        ])
+        self.assertEqual([row['encarregado_tipo'] for row in rows], ['REGIONAL', 'LOCAL'])
+        read.assert_not_called()
+        other = enrich_roles([target(nome_completo='JOEL FERREIRA DA SILVA',
+                                     comum_congregacao='BR-22-9999 - OUTRA', darpe_encarregado=True)])[0]
+        self.assertFalse(other.get('encarregado_tipo'))
+
     @patch('ColorAdminApp.modules.darpe_sam.cache.get', return_value=None)
     @patch('ColorAdminApp.modules.darpe_sam._read_all_rows')
     def test_accented_name_matches_full_identity_without_confusing_junior_or_other_common(self, read, _cache):

@@ -21,6 +21,7 @@ from .access_control import can_access, filter_rows, scope_details, service_head
 from .module_access import MODULE_GEM, can_access_module
 from .sam_history_sync import SOURCE_CONFIG, program_minimum_progress
 from .sam_program import assess_program
+from .music_conductor_identity import conductor_name
 from ColorAdminApp.utils.supabase_http import supabase_get
 
 from openpyxl import Workbook
@@ -519,7 +520,10 @@ def api_students(request):
             required = ('nome_aluno', 'comum_congregacao', 'municipio', 'cargo_ministerio', 'nivel', 'instrumento')
             if any(not str(payload.get(key) or '').strip() for key in required):
                 return JsonResponse({'error': 'Preencha todos os campos obrigatorios.'}, status=400)
-            payload['nome_aluno'] = ' '.join(str(payload['nome_aluno']).upper().split())
+            payload['nome_aluno'] = conductor_name(
+                ' '.join(str(payload['nome_aluno']).upper().split()),
+                str(payload.get('comum_congregacao') or ''),
+            )
             if len(payload['nome_aluno'].split()) < 2:
                 return JsonResponse({'error': 'Informe o nome completo, sem abreviacoes.'}, status=400)
             if payload.get('instrumento') not in INSTRUMENT_OPTIONS:
@@ -609,7 +613,7 @@ def api_students(request):
                     rows = [row for row in rows if row.get(field) in values]
         if query:
             rows = [row for row in rows if matches(row, query)]
-        rows.sort(key=lambda row: _norm(row.get("nome_aluno")))
+        rows = _filter_program_rows(request, rows)
         total = len(rows)
         start = (page_number - 1) * page_size
         sources = rows[start:start + page_size]
@@ -630,6 +634,21 @@ def api_students(request):
         })
     except (requests.RequestException, ValueError):
         return JsonResponse({"error": "Não foi possível consultar os alunos do GEM."}, status=502)
+
+
+def _filter_program_rows(request, rows):
+    """Apply the same progress selection and ordering before pagination/export."""
+    program = request.GET.get('programa', '')
+    if program == 'concluido':
+        rows = [row for row in rows if _percent(row.get('programa_minimo_percentual')) >= 100]
+    elif program == 'incompleto':
+        rows = [row for row in rows if _percent(row.get('programa_minimo_percentual')) < 100]
+    order = request.GET.get('ordenacao', '')
+    direction = -1 if order == 'programa_desc' else 1
+    return sorted(rows, key=lambda row: (
+        direction * _percent(row.get('programa_minimo_percentual')) if order in ('programa_asc', 'programa_desc') else 0,
+        _norm(row.get('nome_aluno')),
+    ))
 
 
 def _report_rows(request):
@@ -658,7 +677,7 @@ def _report_rows(request):
         if query and not matches(row, query):
             continue
         result.append(row)
-    return sorted(result, key=lambda row: _norm(row.get('nome_aluno')))
+    return _filter_program_rows(request, result)
 
 
 def api_students_report(request):

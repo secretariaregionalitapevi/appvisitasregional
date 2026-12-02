@@ -12,14 +12,16 @@ REGIONAL = ['CAUCAIA DO ALTO','COTIA','ITAPEVI','JANDIRA','PIRAPORA DO BOM JESUS
 CITY_LABELS = {'SANTANA DE PARNAÍBA':'Santana de Parnaíba · Fazendinha',
                'PIRAPORA DO BOM JESUS':'Pirapora do Bom Jesus · Parque Laranjeiras II'}
 
+REGIONAL_CITY_NAMES = {norm(city): city for city in REGIONAL}
+REGIONAL_CITY_NAMES.update({'CAUCAIA': 'CAUCAIA DO ALTO', 'FAZENDINHA': 'SANTANA DE PARNAÍBA',
+    'SANTANA DE PARNAIBA (FAZENDINHA)': 'SANTANA DE PARNAÍBA', 'PIRAPORA': 'PIRAPORA DO BOM JESUS',
+    'PARQUE LARANJEIRAS II': 'PIRAPORA DO BOM JESUS', 'VGP': 'VARGEM GRANDE PAULISTA',
+    'VARGEM GRANDE': 'VARGEM GRANDE PAULISTA'})
+
 
 def regional_city(value):
     """Nomes administrativos; apelidos de sede não criam municípios visitantes."""
-    aliases = {'CAUCAIA':'CAUCAIA DO ALTO','FAZENDINHA':'SANTANA DE PARNAÍBA',
-               'SANTANA DE PARNAIBA (FAZENDINHA)':'SANTANA DE PARNAÍBA',
-               'PIRAPORA':'PIRAPORA DO BOM JESUS','PARQUE LARANJEIRAS II':'PIRAPORA DO BOM JESUS',
-               'VGP':'VARGEM GRANDE PAULISTA','VARGEM GRANDE':'VARGEM GRANDE PAULISTA'}
-    return aliases.get(norm(value), next((c for c in REGIONAL if norm(c)==norm(value)), value))
+    return REGIONAL_CITY_NAMES.get(norm(value), value)
 
 
 def code(value):

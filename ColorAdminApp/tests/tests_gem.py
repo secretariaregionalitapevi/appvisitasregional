@@ -24,6 +24,33 @@ def request_with_profile(path, profile, params=None):
 
 @override_settings(SUPABASE_URL="https://db.example", SUPABASE_SERVICE_ROLE_KEY="secret")
 class GemTests(SimpleTestCase):
+    def test_program_filter_and_order_apply_to_list_and_exports(self):
+        rows = [dict(id=str(i), nome_aluno=f'Aluno {i:02}', nivel='RJM',
+                     programa_minimo_percentual=percent)
+                for i, percent in enumerate([0, 19, 99, 100, 100, 50])]
+        for selection, order, expected in [
+            ('concluido', 'programa_desc', ['3', '4']),
+            ('incompleto', 'programa_desc', ['2', '5', '1', '0']),
+            ('', 'programa_asc', ['0', '1', '5', '2', '3', '4']),
+        ]:
+            request = request_with_profile('/gem/api/alunos/', {},
+                {'programa': selection, 'ordenacao': order, 'situacao': 'todos'})
+            with self.subTest(selection=selection, order=order), patch(
+                'ColorAdminApp.gem.can_open_module', return_value=True
+            ), patch('ColorAdminApp.gem._visible_students', return_value=({}, rows)), patch(
+                'ColorAdminApp.gem._fetch_last_activity_dates', return_value={}
+            ), patch('ColorAdminApp.modules.gem_darpe.enrich', return_value=True):
+                listing = json.loads(api_students(request).content)
+                self.assertEqual([row['id'] for row in listing['items']], expected)
+                self.assertEqual(listing['pagination']['total'], len(expected))
+                self.assertEqual([row['id'] for row in _report_rows(request)], expected)
+                workbook = load_workbook(BytesIO(export_students_excel(request).content))
+                sheet = workbook.active
+                self.assertEqual([sheet.cell(i, 1).value for i in range(7, sheet.max_row + 1)],
+                                 [rows[int(i)]['nome_aluno'] for i in expected])
+                self.assertEqual(sheet['A1'].value, 'CONGREGAÇÃO CRISTÃ NO BRASIL')
+                self.assertEqual(sheet.page_setup.fitToWidth, 1)
+
     @patch("ColorAdminApp.gem.assess_program")
     def test_advancement_requires_next_stage_and_complete_program(self, assessment):
         assessment.return_value = {"target": "rjm", "target_label": "Reunião de Jovens e Menores", "eligible": False, "requirements": [{"area": "MSA", "status": "missing"}, {"area": "Método", "status": "ok"}, {"area": "Hinário", "status": "missing"}]}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}{% load static %}
+{% block title %}Fichas de inscrição | D.A.R.P.E{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/darpe-function-badges.css' %}?v=darpe-roles-1">
+<link rel="stylesheet" href="{% static 'css/music-events.css' %}">
+<link rel="stylesheet" href="{% static 'css/music-letters.css' %}?v=darpe-labels-13">
+<link rel="stylesheet" href="{% static 'css/music-management.css' %}?v=darpe-labels-13">
+<link rel="stylesheet" href="{% static 'css/darpe-inscricoes-admin.css' %}?v=darpe-labels-13">
+{% endblock %}
+{% block content %}
+<div id="darpe-applications" class="music-events music-management" data-api="{% url 'ColorAdminApp:darpeInscricoesApi' %}">
+{% csrf_token %}
+<section class="management-hero mb-4">
+  <div class="management-heading">
+    <div class="management-eyebrow">PAINEL DE GESTÃO · D.A.R.P.E</div>
+    <h1>Fichas de inscrição</h1>
+    <p>Fichas preenchidas, documentos digitalizados e conclusão dos cadastros.</p>
+  </div>
+  <div class="management-event">
+    <label for="application-process-heading">Etapa em análise</label>
+    <select id="application-process-heading" class="form-select">
+      <option value="">Todos os processos</option>
+      <option value="PENDENTE_DOCUMENTO">Aguardando ficha assinada</option>
+      <option value="DOCUMENTO_RECEBIDO">Conferir assinaturas</option>
+      <option value="CONCLUIDO">Cadastro concluído</option>
+      <option value="DEVOLVIDA">Devolvida</option>
+    </select>
+  </div>
+  {% include 'partial/music-management-scope.html' %}
+</section>
+<section class="management-controls mb-3">
+<form id="application-filters">
+  <div class="management-control-row">
+    <div>
+      <label for="application-year">Ano</label>
+      <select id="application-year" name="ano" class="form-select"><option value="">Todos</option></select>
+    </div>
+    <div>
+      <label for="application-month">Mês</label>
+      <select id="application-month" name="mes" class="form-select">
+        <option value="">Todos</option><option value="01">Janeiro</option><option value="02">Fevereiro</option>
+        <option value="03">Março</option><option value="04">Abril</option><option value="05">Maio</option>
+        <option value="06">Junho</option><option value="07">Julho</option><option value="08">Agosto</option>
+        <option value="09">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+      </select>
+    </div>
+    <div>
+      <label>Período</label>
+      <div class="management-period">
+        <input name="inicio" type="date" class="form-control" aria-label="Data inicial">
+        <span>até</span>
+        <input name="fim" type="date" class="form-control" aria-label="Data final">
+      </div>
+    </div>
+    <div>
+      <label for="application-city">Município</label>
+      <select id="application-city" name="municipio" class="form-select"><option value="">Todos os municípios</option></select>
+    </div>
+    <div>
+      <label for="application-common">Comum</label>
+      <select id="application-common" name="comum" class="form-select"><option value="">Todas as comuns</option></select>
+    </div>
+    <div class="management-actions">
+      <button type="submit" class="btn btn-white border" id="application-refresh"><i class="fa fa-sync-alt text-primary me-1" aria-hidden="true"></i>Atualizar</button>
+      <button type="button" class="btn btn-white border" data-export="xlsx"><i class="fa fa-file-excel text-success me-1" aria-hidden="true"></i>Excel</button>
+      <button type="button" class="btn btn-white border" data-export="pdf"><i class="fa fa-file-pdf text-danger me-1" aria-hidden="true"></i>PDF</button>
+      <button type="button" class="btn btn-white border" id="application-clear"><i class="fa fa-eraser me-1" aria-hidden="true"></i>Limpar</button>
+      <details class="management-more">
+        <summary class="btn btn-white border"><i class="fa fa-sliders me-1" aria-hidden="true"></i>Mais filtros</summary>
+        <div class="management-more-panel">
+          <div><label for="application-state">Situação</label><select id="application-state" name="situacao" class="form-select"><option value="">Todas</option><option value="PENDENTE_DOCUMENTO">Aguardando ficha assinada</option><option value="DOCUMENTO_RECEBIDO">Conferir assinaturas</option><option value="CONCLUIDO">Cadastro concluído</option><option value="DEVOLVIDA">Devolvida</option></select></div>
+          <div><label for="application-role">Função</label><select id="application-role" name="funcao" class="form-select"><option value="">Todas</option><option value="musico">Músicos</option><option value="organista">Organistas</option><option value="encarregado">Encarregados</option></select></div>
+          <div><label for="application-origin">Origem</label><select id="application-origin" name="origem" class="form-select"><option value="">Todas</option><option value="inscricao">Fichas preenchidas</option><option value="cadastro">Cadastros existentes</option></select></div>
+          <div><label for="application-search">Nome ou comum</label><input id="application-search" name="busca" type="search" class="form-control" placeholder="Pesquisar"></div>
+        </div>
+      </details>
+      {% if ficha_app_url %}<a class="btn btn-primary" href="{{ ficha_app_url }}" target="_blank" rel="noopener"><i class="fa fa-file-lines me-1" aria-hidden="true"></i>Preencher ficha</a>{% endif %}
+    </div>
+  </div>
+</form>
+</section>
+<div id="application-reading" class="management-reading" role="status" aria-live="polite">Carregando as fichas do recorte...</div>
+<div id="application-kpis" class="management-metrics mb-4" aria-label="Indicadores de fichas">
+  {% for metric in metrics %}
+  <article class="management-metric" style="--metric-color:{{ metric.color }}">
+    <div class="management-metric-head"><span>{{ metric.label }}</span><i class="fa {{ metric.icon }}" aria-hidden="true"></i></div>
+    <strong>—</strong><div class="management-metric-note">Carregando dados...</div>
+    <div class="management-metric-chart" role="img" aria-label="Aguardando dados por administração">
+      {% for group in group_names %}<div><b>—</b><span class="management-bar-track"><i style="--bar-height:0%"></i></span><small>{{ group }}</small></div>{% endfor %}
+    </div>
+    <p class="management-metric-footer">Quantidade por administração</p>
+  </article>
+  {% endfor %}
+</div>
+<section class="events-panel mb-4 letters-group-panel">
+  <div class="letters-panel-head"><h2><i class="fa fa-map-location-dot text-danger me-2" aria-hidden="true"></i>Controle pelos quatro agrupamentos municipais</h2><span class="text-muted small">Somente documentos com assinaturas conferidas entram nas conclusões.</span></div>
+  <div class="p-3"><div class="table-responsive">
+    <table class="table table-bordered text-center align-middle mb-0 letters-table letters-group-table" aria-label="Fichas e conclusões por agrupamento municipal">
+      <thead><tr><th rowspan="2" scope="col" class="text-start">Município / administração</th><th rowspan="2" scope="col">Fichas</th><th rowspan="2" scope="col">Pendentes</th><th rowspan="2" scope="col">Digitalizadas</th><th class="musicians-head" scope="colgroup">MÚSICOS</th><th class="organists-head" scope="colgroup">ORGANISTAS</th><th class="darpe-encarregados-head" scope="colgroup">ENCARREGADOS</th></tr><tr><th scope="col">Concluídos</th><th scope="col">Concluídas</th><th scope="col">Concluídos</th></tr></thead>
+      <tbody id="application-groups">{% for group in group_names %}<tr><td class="text-start"><i class="fa fa-location-dot text-danger me-1" aria-hidden="true"></i>{{ group }}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>{% endfor %}</tbody>
+    </table>
+  </div></div>
+</section>
+<section class="events-panel mb-4">
+  <div class="letters-panel-head"><div><h2>Fichas e cadastros do D.A.R.P.E</h2><p class="small text-muted mb-0">Selecione o município e o cargo para consultar os cadastros e conferir as fichas assinadas.</p></div><span id="application-count" class="small text-muted" role="status" aria-live="polite"></span></div>
+  <div id="application-rows" class="darpe-directory"><p class="text-center py-4">Carregando fichas...</p></div>
+</section>
+<dialog id="darpe-process-dialog" class="darpe-document-dialog darpe-manager-dialog" aria-labelledby="darpe-manager-title"><header><h2 id="darpe-manager-title">Cadastro D.A.R.P.E</h2></header><div data-manager-body></div><footer data-manager-footer></footer></dialog>
+<dialog id="application-return-dialog" class="darpe-document-dialog"><form id="application-return-form"><h2>Devolver ficha para correção</h2><label class="d-block">Motivo da devolução<textarea name="observacao" rows="3" maxlength="500" required class="form-control mt-2"></textarea></label><div class="d-flex justify-content-end gap-2 mt-4"><button type="button" class="btn btn-danger app-btn-cancel" data-close-dialog><i class="fa fa-xmark me-1" aria-hidden="true"></i>Cancelar</button><button class="btn btn-primary" type="submit">Registrar devolução</button></div></form></dialog>
+</div>
+{% endblock %}
+{% block js %}
+<script src="{% static 'js/music-management.js' %}?v=darpe-labels-13"></script>
+<script src="{% static 'js/darpe-signed-form.js' %}?v=darpe-labels-13"></script>
+<script src="{% static 'js/darpe-registration-manager.js' %}?v=darpe-labels-13"></script>
+<script src="{% static 'js/darpe-registration-dashboard.js' %}?v=darpe-labels-13"></script>
+{% endblock %}

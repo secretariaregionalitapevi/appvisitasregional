@@ -7,6 +7,7 @@ from datetime import datetime
 from html import escape
 from io import BytesIO
 from math import ceil
+import re
 from zoneinfo import ZoneInfo
 
 import requests
@@ -18,13 +19,13 @@ from openpyxl.utils import get_column_letter
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4, landscape
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle, Flowable
 
 from . import music_justification_portal as portal
 from .music_events_filenames import download_header
 from .report_identity import RESPONSIBLE_HTML, printed_by, workbook_identity
 
-HEADERS = ['Evento / Data', 'Município / Comum', 'Nome Completo / Cargo', 'Motivo', 'Registro', 'Contabilização']
+HEADERS = ['Evento / Data', 'Comum / Município', 'Nome Completo / Cargo', 'Motivo', 'Registro', 'Situação']
 NAVY, PALE = '1E4B7A', 'EAF2F8'
 WIDTH, HEIGHT = landscape(A4)
 USEFUL = WIDTH - 56
@@ -36,13 +37,48 @@ def day(value):
     return '/'.join(str(value)[:10].split('-')[::-1])
 
 
+def event_text(row):
+    stamp = day(row['data_evento'])
+    variants = [stamp, str(row['data_evento'])[:10], stamp[:6] + stamp[-2:]]
+    title = str(row['evento_titulo'])
+    for value in variants:
+        title = re.sub(r'(?<!\d)' + re.escape(value) + r'(?!\d)', '', title)
+    title = re.sub(r'\s{2,}', ' ', title).strip(' ·|–—:-')
+    details = [stamp]
+    if row.get('hora'):
+        details.append(str(row['hora']))
+    if row.get('familia') and row['familia'] != 'GERAL':
+        details.append(str(row['familia']).title())
+    return title, ' · '.join(details)
+
+
+class JustifiedBadge(Flowable):
+    def __init__(self):
+        super().__init__()
+        self.width, self.height = 62, 18
+
+    def draw(self):
+        canvas = self.canv
+        canvas.saveState()
+        canvas.setFillColor(colors.HexColor('#EDF5FB'))
+        canvas.setStrokeColor(colors.HexColor('#CADFF1'))
+        canvas.setLineWidth(.5)
+        canvas.roundRect(0, 0, self.width, self.height, 5, fill=1, stroke=1)
+        canvas.setFillColor(colors.HexColor('#226DA9'))
+        canvas.circle(9, 9, 2, fill=1, stroke=0)
+        canvas.setFont('Helvetica-Bold', 7)
+        canvas.drawCentredString(37, 6.5, 'Justificou')
+        canvas.restoreState()
+
+
 def report_rows(items):
     rows = []
     for r in items:
         received = datetime.fromisoformat(r['created_at'].replace('Z', '+00:00')).astimezone(ZoneInfo('America/Sao_Paulo'))
-        rows.append([f"{r['evento_titulo']}\n{day(r['data_evento'])} {r['hora']} · {r['familia']}",
-                     f"{r['municipio']}\n{r['comum']}", f"{r['nome']}\n{r.get('cargo') or 'Cargo a Conferir'}", r['motivo'],
-                     received.strftime('%d/%m/%Y %H:%M'), 'Justificou - vinculado' if r.get('destino') else 'Aguardando vínculo'])
+        title, details = event_text(r)
+        rows.append([f"{title}\n{details}",
+                     f"{r['comum']}\n{r['municipio']}", f"{r['nome'].upper()}\n{r.get('cargo') or 'Cargo a Conferir'}", r['motivo'],
+                     received.strftime('%d/%m/%Y %H:%M'), 'Justificou'])
     return rows
 
 
@@ -62,11 +98,12 @@ def build_pdf(data, filters, actor, now):
     doc = SimpleDocTemplate(stream, pagesize=landscape(A4), leftMargin=28, rightMargin=28, topMargin=100, bottomMargin=34)
     def header(canvas, document):
         canvas.saveState()
-        centered = ParagraphStyle('center', parent=STYLE, fontSize=9, leading=12, alignment=1)
-        entity = ParagraphStyle('entity', parent=centered, fontName='Helvetica-Bold', fontSize=15, leading=18, textColor=colors.black)
-        module = ParagraphStyle('module', parent=centered, fontName='Helvetica-Bold', fontSize=11, leading=13, textColor=colors.HexColor('#1E4B7A'))
+        centered = ParagraphStyle('center', parent=STYLE, fontSize=9, leading=13, alignment=1)
+        entity = ParagraphStyle('entity', parent=centered, fontName='Helvetica-Bold', fontSize=15, leading=20, spaceAfter=4, textColor=colors.black)
+        region = ParagraphStyle('region', parent=centered, spaceAfter=5)
+        module = ParagraphStyle('module', parent=centered, fontName='Helvetica-Bold', fontSize=11, leading=15, spaceAfter=5, textColor=colors.HexColor('#1E4B7A'))
         meta = ParagraphStyle('meta', parent=STYLE, alignment=2, fontSize=7, leading=10)
-        title = [p('CONGREGAÇÃO CRISTÃ NO BRASIL', entity), p('Regional Itapevi - São Paulo', centered),
+        title = [p('CONGREGAÇÃO CRISTÃ NO BRASIL', entity), p('Regional Itapevi - São Paulo', region),
                  p('Música', module), p('Justificativas dos eventos musicais', centered)]
         metadata = Paragraph(f'<b>Página:</b> {document.page}<br/><b>Emissão:</b> {now:%d/%m/%Y %H:%M}<br/>'
                              f'<b>Recorte:</b> {escape(filters.get("municipio") or "Regional Itapevi")}<br/>{RESPONSIBLE_HTML}', meta)
@@ -85,15 +122,24 @@ def build_pdf(data, filters, actor, now):
     band = Table([[Paragraph(context, STYLE)]], colWidths=[USEFUL])
     band.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,-1),colors.HexColor('#EAF2F8')),('TOPPADDING',(0,0),(-1,-1),8),('BOTTOMPADDING',(0,0),(-1,-1),8)]))
     heading = ParagraphStyle('heading', parent=STYLE, fontName='Helvetica-Bold', textColor=colors.white, alignment=1)
+    def detail(primary, secondary):
+        return Paragraph(f'<b><font color="#1E4B7A">{escape(primary)}</font></b><br/>'
+                         f'<font size="6.8" color="#60758A">{escape(secondary)}</font>', STYLE)
     body = [[p(h, heading) for h in HEADERS]]
-    body += [[p(v) for v in row] for row in report_rows(data['items'])]
+    for row in report_rows(data['items']):
+        event, event_details = row[0].split('\n', 1)
+        common, city = row[1].split('\n', 1)
+        name, role = row[2].split('\n', 1)
+        body.append([detail(event, event_details), detail(common, city), detail(name, role),
+                     p(row[3]), p(row[4]), JustifiedBadge()])
     if len(body) == 1:
         body.append([p('Nenhuma justificativa neste recorte.')] + ['']*5)
-    table = Table(body, colWidths=[132,132,112,USEFUL-562,86,100], repeatRows=1, splitByRow=1)
+    table = Table(body, colWidths=[120,152,160,USEFUL-592,82,78], repeatRows=1, splitByRow=1)
     table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#1E4B7A')),
         ('ROWBACKGROUNDS',(0,1),(-1,-1),[colors.white,colors.HexColor('#F4F6F8')]),
-        ('GRID',(0,0),(-1,-1),.35,colors.HexColor('#C8D1DA')),('VALIGN',(0,0),(-1,-1),'TOP'),
-        ('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
+        ('GRID',(0,0),(-1,-1),.35,colors.HexColor('#D8DEE5')),('VALIGN',(0,0),(-1,-1),'MIDDLE'),
+        ('ALIGN',(-1,1),(-1,-1),'CENTER'),
+        ('TOPPADDING',(0,0),(-1,-1),3.5),('BOTTOMPADDING',(0,0),(-1,-1),3.5)]))
     doc.build([band,Spacer(1,12),table], onFirstPage=header, onLaterPages=header)
     return stream.getvalue()
 
@@ -125,6 +171,10 @@ def build_excel(data, filters, actor, now):
             cell.font = Font(size=10); cell.alignment = Alignment(vertical='top',wrap_text=True)
             cell.border = Border(bottom=Side(style='thin',color='D8DEE5'))
             if index % 2 == 0: cell.fill = PatternFill('solid',fgColor='F4F6F8')
+            if column == 6:
+                cell.font = Font(size=10, bold=True, color='226DA9')
+                cell.fill = PatternFill('solid', fgColor='EDF5FB')
+                cell.alignment = Alignment(horizontal='center', vertical='center')
             line_count = max(line_count,sum(max(1,ceil(len(line)/(widths[column-1]-3))) for line in value.split('\n')))
         sheet.row_dimensions[index].height = max(30,(line_count+1)*13)
     for index,width in enumerate(widths,1): sheet.column_dimensions[get_column_letter(index)].width = width

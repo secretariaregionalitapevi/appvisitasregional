@@ -203,6 +203,19 @@ class JustificationImportTests(SimpleTestCase):
         with patch.object(module.events, '_allowed', return_value=True), patch.object(module, 'user_scope', return_value={'level': 'municipal'}):
             self.assertEqual(module.api(request, 'event', 'previa').status_code, 403)
 
+    def test_registration_catalog_for_event_lists_local_conductor(self):
+        request = RequestFactory().post('/')
+        request.session = {'user_id': 'actor'}
+        event = {'id': 'event', 'data_evento': '2026-11-28', 'status': 'ABERTO'}
+        with patch.object(module.events, '_allowed', return_value=True), \
+             patch.object(module, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(module.events, '_visible_events', return_value=[event]), \
+             patch.object(module, 'common_catalog', return_value=self.catalog), \
+             patch.object(module.events, '_registry', return_value=self.leaders):
+            response = module.api(request, 'event', 'cadastro')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(json.loads(response.content)['comuns'][0]['encarregados'], ['Natanael Zanin'])
+
     def test_confirm_updates_existing_review_instead_of_skipping_it(self):
         request = RequestFactory().post('/', json.dumps({'token': 'test', 'conferido': True}), content_type='application/json')
         request.session = {'user_id': 'actor'}
@@ -214,7 +227,7 @@ class JustificationImportTests(SimpleTestCase):
              patch.object(module, 'common_catalog', return_value=self.catalog), \
              patch.object(module.events, '_registry', return_value=self.leaders), \
              patch.object(module.events, '_read', return_value=[{'id': 'existing', 'comum_chave': 'BR-22-1',
-                                                                 'encarregado_nome': 'Natanael Zanin'}]), \
+                                                                 'encarregado_nome': 'Natanael Zanin', 'evento_id': 'event', 'situacao': 'JUSTIFICOU'}]), \
              patch.object(module.cache, 'get', return_value={'rows': [self.row], 'source': 'arquivo.pdf'}), \
              patch.object(module.events, 'api_conductor', return_value=JsonResponse({'item': {'id': 'existing'}})) as save:
             response = module.api(request, 'event', 'confirmar')
@@ -247,6 +260,80 @@ class JustificationImportTests(SimpleTestCase):
         self.assertIn('arquivo.pdf', payload['observacoes'])
         self.assertEqual(child.session['user_id'], 'actor')
         self.assertEqual(child._justification_metadata['lote'], 'test')
+
+    def test_confirm_reaches_real_conductor_save_without_server_error(self):
+        from unittest.mock import Mock
+        request = RequestFactory().post('/', json.dumps({'token': 'test', 'conferido': True}), content_type='application/json')
+        request.session = {'user_id': 'actor', 'user_profile': {'full_name': 'Operador'}}
+        event = {'id': 'event', 'data_evento': '2026-11-28', 'status': 'ABERTO'}
+        response_from_db = Mock()
+        response_from_db.json.return_value = [{'id': 'saved'}]
+        with patch.object(module.events, '_allowed', return_value=True), \
+             patch.object(module, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(module.events, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(module.events, 'can_access', return_value=True), \
+             patch.object(module.events, '_visible_events', return_value=[event]), \
+             patch.object(module, 'common_catalog', return_value=self.catalog), \
+             patch.object(module.events, 'common_catalog', return_value=self.catalog), \
+             patch.object(module.events, '_registry', return_value=self.leaders), \
+             patch.object(module.events, '_leaders', return_value=[]), \
+             patch.object(module.events, '_read', return_value=[]), \
+             patch.object(module.cache, 'get', return_value={'rows': [self.row], 'source': 'Lista_de_Justificativas.xlsx', 'block': 'Evento'}), \
+             patch.object(module.events.requests, 'post', return_value=response_from_db), \
+             patch.object(module.events, '_invalidate_annual'):
+            response = module.api(request, 'event', 'confirmar')
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(json.loads(response.content)['gravados'], 1)
+
+
+    def test_import_saves_when_person_column_is_missing(self):
+        from unittest.mock import Mock
+        request = RequestFactory().post('/', json.dumps({'token': 'test', 'conferido': True}), content_type='application/json')
+        request.session = {'user_id': 'actor', 'user_profile': {'full_name': 'Operador'}}
+        event = {'id': 'event', 'data_evento': '2026-11-28', 'status': 'ABERTO'}
+        missing = Mock(status_code=400)
+        missing.json.return_value = {'code': 'PGRST204', 'message': 'encarregado_nome is missing'}
+        saved = Mock(status_code=201)
+        saved.json.return_value = [{'id': 'saved'}]
+        with patch.object(module.events, '_allowed', return_value=True), \
+             patch.object(module, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(module.events, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(module.events, 'can_access', return_value=True), \
+             patch.object(module.events, '_visible_events', return_value=[event]), \
+             patch.object(module, 'common_catalog', return_value=self.catalog), \
+             patch.object(module.events, 'common_catalog', return_value=self.catalog), \
+             patch.object(module.events, '_registry', return_value=self.leaders), \
+             patch.object(module.events, '_leaders', return_value=[]), \
+             patch.object(module.events, '_read', return_value=[]), \
+             patch.object(module.cache, 'get', return_value={'rows': [self.row], 'source': 'lista.xlsx'}), \
+             patch.object(module.events.requests, 'post', side_effect=[missing, saved]) as post, \
+             patch.object(module.events, '_invalidate_annual'):
+            response = module.api(request, 'event', 'confirmar')
+        self.assertEqual(response.status_code, 200, response.content)
+        self.assertEqual(json.loads(response.content)['gravados'], 1)
+        payload = post.call_args.kwargs['json']
+        self.assertNotIn('encarregado_nome', payload)
+        self.assertEqual(module.metadata(payload['observacoes'])['pessoas'][0]['nome'], 'Natanael Zanin')
+
+    def test_reimport_preserves_nominal_presence(self):
+        request = RequestFactory().post('/', json.dumps({'token': 'test', 'conferido': True}), content_type='application/json')
+        request.session = {'user_id': 'actor'}
+        event = {'id': 'event', 'data_evento': '2026-11-28', 'status': 'ABERTO'}
+        def read(table, **kwargs):
+            return [{'nome': 'Natanael Zanin', 'comum_codigo': 'BR-22-1'}] if table == 'musica_evento_presencas' else []
+        with patch.object(module.events, '_allowed', return_value=True), \
+             patch.object(module, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(module.events, '_visible_events', return_value=[event]), \
+             patch.object(module, 'common_catalog', return_value=self.catalog), \
+             patch.object(module.events, '_registry', return_value=self.leaders), \
+             patch.object(module.events, '_read', side_effect=read), \
+             patch.object(module.cache, 'get', return_value={'rows': [self.row], 'source': 'lista.xlsx'}), \
+             patch.object(module.events, 'api_conductor') as save:
+            response = module.api(request, 'event', 'confirmar')
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(json.loads(response.content)['presencas_preservadas'], 1)
+        self.assertEqual(json.loads(response.content)['gravados'], 0)
+        save.assert_not_called()
 
 
 class EventJustificationManagementTests(SimpleTestCase):

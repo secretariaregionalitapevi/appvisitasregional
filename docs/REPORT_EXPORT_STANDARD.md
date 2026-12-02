@@ -4,6 +4,21 @@ Este arquivo deve ser lido integralmente **antes** de montar ou alterar qualquer
 
 ## Referências canônicas
 
+Exceção expressa para a ficha de inscrição DARPE: o arquivo aprovado
+`FICHA_INSCRICAO_DARPE.docx` controla integralmente o impresso. Usar o próprio
+modelo como fundo e preencher somente seus espaços, sem cabeçalho genérico,
+faixas azuis, metadados, rodapé ou campos adicionais. Preservar textos, divisões,
+tipografia e áreas de assinatura. Esta regra vale também para reimpressões das
+fichas emitidas anteriormente. Os relatórios administrativos continuam sujeitos
+ao padrão geral abaixo.
+
+A referência preenchida `FICHA DARPE - LUIZ CARLOS SILVA - BR-22-0673 - VILA DOUTOR CARDOSO.pdf`
+fixa a tipografia dos dados: Arial 12 em negrito e maiúsculas na identificação e
+endereço; Arial 11 em negrito no telefone e nomes do ministério. Preservar os
+títulos, rótulos e declarações do documento aprovado. Local, data, nome e
+assinatura na área de voluntariado são obrigatoriamente manuscritos: nunca
+preencher esses espaços automaticamente, inclusive em reimpressões.
+
 - PDF: função `generateStandardPdf` em `ColorAdminApp/templates/pages/musicalizacao.html`.
 - Excel: função `export_report` em `ColorAdminApp/gem_sync_admin.py`.
 - Identidade institucional: `CONGREGAÇÃO CRISTÃ NO BRASIL` e `Regional Itapevi - São Paulo`.

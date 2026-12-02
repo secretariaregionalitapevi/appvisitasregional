@@ -26,7 +26,15 @@ async function run(button,produce,options={}){
 }
 async function download(button,url,options={}){
  return run(button,async()=>{
-  const response=await fetch(url,{credentials:'same-origin',cache:'no-store',headers:{'X-Requested-With':'XMLHttpRequest'}});
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),options.timeoutMs||120000);
+  try{
+  let response;
+  try{
+   response=await fetch(url,{credentials:'same-origin',cache:'no-store',headers:{'X-Requested-With':'XMLHttpRequest'},signal:controller.signal});
+  }catch(error){
+   if(controller.signal.aborted)throw Error('A geração demorou além do esperado. Atualize a página e tente novamente.');
+   throw Error('Não foi possível conectar ao servidor. Verifique sua sessão e tente novamente.');
+  }
   if(response.redirected)throw Error('Sua sessão pode ter expirado. Entre novamente e tente exportar.');
   const type=(response.headers.get('Content-Type')||'').toLowerCase();
   if(!response.ok||type.includes('application/json')||type.includes('text/html')){
@@ -39,6 +47,10 @@ async function download(button,url,options={}){
   link.href=objectURL;link.download=filename(response,options.filename||(/pdf/i.test(type)?'Relatorio.pdf':/csv/i.test(type)?'Relatorio.csv':'Relatorio.xlsx'));
   document.body.appendChild(link);
   try{link.click();}finally{link.remove();window.setTimeout(()=>URL.revokeObjectURL(objectURL),30000);}
+  }catch(error){
+   if(controller.signal.aborted)throw Error('A geração demorou além do esperado. Atualize a página e tente novamente.');
+   throw error;
+  }finally{clearTimeout(timeout);}
  },options);
 }
 window.AppExport={download,run};

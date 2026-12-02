@@ -173,6 +173,8 @@ def _canonical_city(value):
 def _regional_rows(rows):
     normalized = []
     for original in rows:
+        if original.get('deleted_at'):
+            continue
         city = _canonical_city(original.get("cidade"))
         if city:
             normalized.append({**original, "cidade": city})
@@ -460,10 +462,12 @@ def api_resource(request, resource, record_id=None):
             response.raise_for_status()
             rows = response.json()
             current = rows[0] if rows else None
-            if not current:
+            if not current or current.get('deleted_at'):
                 return JsonResponse({"error": "Registro não encontrado."}, status=404)
             if resource != "participantes" and not can_access(scope, config["location"](current)):
                 return _denied()
+            if request.method == 'GET':
+                return JsonResponse({'item': current})
 
         if request.method in {"POST", "PATCH"}:
             payload = {key: value for key, value in json.loads(request.body or "{}").items() if key in config["fields"]}
@@ -485,6 +489,11 @@ def api_resource(request, resource, record_id=None):
             if resource == "cadastros":
                 if not candidate.get('comum_congregacao'):
                     return JsonResponse({'error': 'Informe a comum Congregação.'}, status=400)
+                if not record_id:
+                    payload['status'] = 'INATIVO'
+                    payload['cadastro_pendente_ativacao'] = True
+                elif current.get('cadastro_pendente_ativacao') and payload.get('status') == 'ATIVO':
+                    return JsonResponse({'error': 'Anexe a ficha digitalizada e confira todas as assinaturas para ativar o cadastro.'}, status=409)
                 if any(key in payload for key in ('darpe_musico', 'darpe_organista')):
                     payload['darpe_musico_organista'] = bool(candidate.get('darpe_musico') or candidate.get('darpe_organista'))
             actor = _actor(request)

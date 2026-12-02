@@ -146,24 +146,29 @@
   });
   async function download(format) {
     if (exporting || !loaded) return;
-    exporting = true; exportState();
-    const button = $('jp-' + format), original = button.innerHTML;
-    button.innerHTML = '<i class="fa fa-spinner fa-spin me-1"></i>Gerando'; button.setAttribute('aria-busy','true');
+    const button = $('jp-' + format);
+    if (window.AppExport) {
+      exporting = true;
+      ['jp-excel','jp-pdf'].filter(id=>id!=='jp-'+format).forEach(id=>{$(id).disabled=true;});
+      try {
+        await AppExport.download(button,`/musica/justificativas/exportar-${format}/?${query()}`,
+          {filename:`Justificativas.${format === 'pdf' ? 'pdf' : 'xlsx'}`,timeoutMs:90000});
+      } finally {exporting = false; exportState();}
+      return;
+    }
+    const original=button.innerHTML,exportController=new AbortController();
+    exporting=true;exportState();
+    const timeout=setTimeout(()=>exportController.abort(),90000);
+    button.innerHTML='<i class="fa fa-spinner fa-spin me-1"></i>Gerando';button.setAttribute('aria-busy','true');
     try {
-      const response = await fetch(`/musica/justificativas/exportar-${format}/?${query()}`);
-      if (!response.ok || response.redirected || (response.headers.get('Content-Type') || '').includes('text/html')) {
-        let message = 'Não foi possível exportar. Confira sua sessão e tente novamente.';
-        try {message = (await response.json()).error || message;} catch {}
-        throw Error(message);
-      }
-      const disposition = response.headers.get('Content-Disposition') || '';
-      const encoded = disposition.match(/filename\*=UTF-8''([^;]+)/i);
-      const filename = encoded ? decodeURIComponent(encoded[1]) : disposition.match(/filename="([^"]+)"/)?.[1] || `Justificativas.${format === 'pdf' ? 'pdf' : 'xlsx'}`;
-      const url = URL.createObjectURL(await response.blob()), anchor = document.createElement('a');
-      anchor.href = url; anchor.download = filename; document.body.append(anchor); anchor.click(); anchor.remove();
-      setTimeout(() => URL.revokeObjectURL(url),30000);
-    } catch (error) {feedback(error.message);}
-    finally {exporting = false; button.innerHTML = original; button.removeAttribute('aria-busy'); exportState();}
+      const response=await fetch(`/musica/justificativas/exportar-${format}/?${query()}`,{signal:exportController.signal,credentials:'same-origin',cache:'no-store'});
+      if(!response.ok||response.redirected||(response.headers.get('Content-Type')||'').includes('text/html'))throw Error('N\u00e3o foi poss\u00edvel exportar. Atualize a p\u00e1gina e tente novamente.');
+      const blob=await response.blob();if(!blob.size)throw Error('O arquivo retornado est\u00e1 vazio.');
+      const disposition=response.headers.get('Content-Disposition')||'',encoded=disposition.match(/filename\\*=UTF-8''([^;]+)/i);
+      const name=encoded?decodeURIComponent(encoded[1]):disposition.match(/filename="([^"]+)"/)?.[1]||`Justificativas.${format==='pdf'?'pdf':'xlsx'}`;
+      const url=URL.createObjectURL(blob),anchor=document.createElement('a');anchor.href=url;anchor.download=name;document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    }catch(error){feedback(exportController.signal.aborted?'A gera\u00e7\u00e3o demorou al\u00e9m do esperado. Tente novamente.':'N\u00e3o foi poss\u00edvel conectar ao servidor ou concluir a exporta\u00e7\u00e3o. Atualize a p\u00e1gina e tente novamente.');}
+    finally{clearTimeout(timeout);exporting=false;button.innerHTML=original;button.removeAttribute('aria-busy');exportState();}
   }
   $('jp-excel').addEventListener('click', () => download('excel'));
   $('jp-pdf').addEventListener('click', () => download('pdf'));

@@ -603,7 +603,8 @@ def merge_ministry_entries(existing, projected, people):
     for row in projected:
         key = identity(row)
         prior = [r for r in result if r['event_id'] == row['event_id'] and identity(r) == key]
-        if any(r['situacao'] == 'PRESENTE' for r in prior):
+        from .music_ministry_domain import removed_from_tracking
+        if any(r['situacao'] == 'PRESENTE' or removed_from_tracking(r) for r in prior):
             continue
         result = [r for r in result if not (r['event_id'] == row['event_id'] and identity(r) == key)]
         result.append({**row, 'person_key': key})

@@ -8,6 +8,36 @@ from ColorAdminApp.modules import music_events
 
 @override_settings(SUPABASE_URL='https://db.example', SUPABASE_SERVICE_ROLE_KEY='test')
 class MusicEventsTests(SimpleTestCase):
+    def test_dashboard_cache_reuses_scope_and_refresh_replaces_it(self):
+        stored = {}
+        request = self.request()
+        request.path = '/musica/eventos/api/painel/'
+        refreshed = RequestFactory().get('/musica/eventos/api/painel/', {'atualizar': '1'})
+        refreshed.session = request.session
+        with patch.object(music_events, '_allowed', return_value=True), \
+             patch.object(music_events, 'user_scope', return_value={'level': 'regional'}), \
+             patch.object(music_events, 'dashboard_data', side_effect=[{'totals': {'total': 1}}, {'totals': {'total': 2}}]) as dashboard, \
+             patch.object(music_events, 'cache') as cache:
+            cache.get.side_effect = lambda key, default=None: stored.get(key, default)
+            cache.set.side_effect = lambda key, value, timeout=None: stored.__setitem__(key, value)
+            first = music_events.api_dashboard(request)
+            second = music_events.api_dashboard(request)
+            third = music_events.api_dashboard(refreshed)
+            fourth = music_events.api_dashboard(request)
+        self.assertEqual([json.loads(r.content)['totals']['total'] for r in (first, second, third, fourth)], [1, 1, 2, 2])
+        self.assertEqual(dashboard.call_count, 2)
+
+    def test_published_family_event_supersedes_draft_without_merging_other_family(self):
+        rows = [
+            {'id': 'draft-metais', 'data_evento': '2026-11-21', 'tipo': 'REUNIAO_TECNICA',
+             'familia': 'METAIS', 'titulo': 'Ensaio Técnico', 'status': 'RASCUNHO'},
+            {'id': 'metais', 'data_evento': '2026-11-21', 'tipo': 'REUNIAO_TECNICA',
+             'familia': 'METAIS', 'titulo': 'Reunião Técnica', 'status': 'ABERTO'},
+            {'id': 'cordas', 'data_evento': '2026-11-21', 'tipo': 'REUNIAO_TECNICA',
+             'familia': 'CORDAS', 'titulo': 'Reunião Técnica', 'status': 'ABERTO'},
+        ]
+        self.assertEqual({row['id'] for row in music_events._latest_event_versions(rows)}, {'metais', 'cordas'})
+
     def request(self, method='get', payload=None):
         request = getattr(RequestFactory(), method)('/musica/eventos/api/eventos/',
             data=json.dumps(payload or {}) if method == 'post' else {}, content_type='application/json')
