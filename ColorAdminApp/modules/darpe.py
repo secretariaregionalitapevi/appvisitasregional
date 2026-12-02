@@ -56,6 +56,9 @@ RESOURCES = {
 
 logger = logging.getLogger(__name__)
 
+# No D.A.R.P.E só entram músicos e organistas com nível de culto oficial ou oficializados.
+DARPE_LEVELS = {"CULTO OFICIAL", "OFICIALIZADO(A)", "RJM / OFICIALIZADO(A)"}
+
 
 def _write_cadastro(method, *, reference=None, **kwargs):
     """Compatibilidade entre as colunas musicais antigas e as separadas."""
@@ -157,8 +160,8 @@ def _with_canonical_commons(rows):
         row["comum_exibicao"] = (canonical or {}).get("comum") or row.get("comum_congregacao")
         enriched.append(row)
     try:
-        from .darpe_sam import enrich_roles
-        enriched = enrich_roles(enriched)
+        from .darpe_sam import enrich_instruments, enrich_roles
+        enriched = enrich_instruments(enrich_roles(enriched))
     except (requests.RequestException, ValueError):
         logger.warning('Não foi possível conferir o âmbito dos encarregados no SAM.')
     return enriched
@@ -374,7 +377,16 @@ def import_cadastros(request):
         return JsonResponse({"error": "Não foi possível concluir a importação no banco de dados."}, status=502)
 
 
-def export_cadastros_excel(request):
+def _registration_status(row):
+    """ATIVO só existe com ficha assinada anexada e conferida."""
+    signed = row.get("inscricao_status") == "CONCLUIDO" and row.get("documento_id") and row.get("concluido_at")
+    if _norm(row.get("status")) == "INATIVO" and (signed or not row.get("cadastro_pendente_ativacao")):
+        return "INATIVO"
+    return "ATIVO" if signed else "SEM FICHA"
+
+
+def _export_context(request):
+    """Mesmo recorte autorizado para Excel e PDF; retorna (linhas, responsável) ou uma resposta de erro."""
     if not can_access_module(request, MODULE_DARPE):
         return _denied()
     config = RESOURCES["cadastros"]
@@ -394,6 +406,28 @@ def export_cadastros_excel(request):
             and (not search or search in json.dumps(row, ensure_ascii=False, default=str).upper())]
     profile = request.session.get("user_profile") or {}
     actor = profile.get("full_name") or profile.get("nome") or profile.get("email") or "Usuário do sistema"
+    return rows, actor
+
+
+def export_cadastros_pdf(request):
+    context = _export_context(request)
+    if isinstance(context, HttpResponse):
+        return context
+    from .darpe_cadastros_pdf import build_pdf
+    from .music_events_filenames import download_header
+    rows, actor = context
+    now = datetime.now()
+    content = build_pdf(rows, request.GET, actor, now, _registration_status, _phone)
+    result = HttpResponse(content, content_type="application/pdf")
+    result["Content-Disposition"] = download_header(f"Cadastro_DARPE_{now:%d-%m-%Y_%H-%M}.pdf")
+    return result
+
+
+def export_cadastros_excel(request):
+    context = _export_context(request)
+    if isinstance(context, HttpResponse):
+        return context
+    rows, actor = context
     now = datetime.now()
     wb = Workbook(); ws = wb.active; ws.title = "CADASTROS"
     headers = ["Nome completo", "Comum", "Município", "Telefone", "Instrumento", "Funções", "Status"]
@@ -408,15 +442,19 @@ def export_cadastros_excel(request):
     for column,label in enumerate(headers,1):
         cell=ws.cell(6,column,label); cell.font=Font(bold=True,color="FFFFFF"); cell.fill=PatternFill("solid",fgColor=navy); cell.alignment=Alignment(horizontal="center"); cell.border=Border(bottom=thin)
     role_fields=(("darpe_ministerio","Ministério"),("darpe_atendente","Atendente"),("darpe_colaborador","Colaborador"),("darpe_encarregado","Encarregado"),("darpe_musico_organista","Músico / Organista"),("darpe_grupo_canto","Grupo de Canto"))
+    from .darpe_cadastros_pdf import role_labels
     for index,row in enumerate(sorted(rows,key=lambda x:(str(x.get("cidade") or ""),str(x.get("comum_congregacao") or ""),str(x.get("nome_completo") or ""))),7):
-        functions=", ".join(label for key,label in role_fields if row.get(key))
-        values=[row.get("nome_completo"),row.get("comum_exibicao") or row.get("comum_congregacao"),row.get("cidade"),_phone("".join(filter(None,[str(row.get("ddd") or ""),str(row.get("telefone") or "")]))),row.get("instrumento_oficializado"),functions,row.get("status")]
+        functions=", ".join(role_labels(row))
+        values=[row.get("nome_completo"),row.get("comum_exibicao") or row.get("comum_congregacao"),row.get("cidade"),_phone("".join(filter(None,[str(row.get("ddd") or ""),str(row.get("telefone") or "")]))),row.get("instrumento_oficializado") and str(row["instrumento_oficializado"]).upper(),functions,_registration_status(row)]
         for column,value in enumerate(values,1):
             cell=ws.cell(index,column,value or "")
             cell.border=Border(bottom=thin)
             cell.alignment=Alignment(vertical="center",wrap_text=column in {1,2,6})
             if index%2==0:
                 cell.fill=PatternFill("solid",fgColor="F4F6F8")
+            if column==7:
+                ink,fill={"ATIVO":("087A58","E7F7F1"),"SEM FICHA":("A96100","FFF3DF")}.get(value,("657B8C","EDF2F5"))
+                cell.font=Font(bold=True,color=ink); cell.fill=PatternFill("solid",fgColor=fill); cell.alignment=Alignment(horizontal="center",vertical="center")
     for index,width in enumerate([34,42,22,20,24,38,14],1): ws.column_dimensions[get_column_letter(index)].width=width
     ws.freeze_panes="A7"; ws.auto_filter.ref=f"A6:{last}{max(6,ws.max_row)}"; ws.sheet_view.showGridLines=False; ws.page_setup.orientation="landscape"; ws.page_setup.fitToWidth=1; ws.page_setup.fitToHeight=0; ws.sheet_properties.pageSetUpPr.fitToPage=True; ws.print_title_rows="1:6"
     stream=io.BytesIO(); workbook_identity(wb, actor);wb.save(stream); result=HttpResponse(stream.getvalue(),content_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
@@ -470,8 +508,14 @@ def api_resource(request, resource, record_id=None):
                 return JsonResponse({'item': current})
 
         if request.method in {"POST", "PATCH"}:
-            payload = {key: value for key, value in json.loads(request.body or "{}").items() if key in config["fields"]}
-            if not payload:
+            body = json.loads(request.body or "{}")
+            payload = {key: value for key, value in body.items() if key in config["fields"]}
+            level = body.get("nivel_sam") if resource == "cadastros" else None
+            if level is not None:
+                level = str(level).strip().upper() or None
+                if level and level not in DARPE_LEVELS:
+                    return JsonResponse({"error": "Nível inválido: no D.A.R.P.E só são aceitos Culto Oficial, Oficializado(a) ou RJM / Oficializado(a)."}, status=400)
+            if not payload and level is None:
                 return JsonResponse({"error": "Informe os dados do registro."}, status=400)
             payload = _normalize_payload(payload, resource)
             candidate = {**(current or {}), **payload}
@@ -489,11 +533,24 @@ def api_resource(request, resource, record_id=None):
             if resource == "cadastros":
                 if not candidate.get('comum_congregacao'):
                     return JsonResponse({'error': 'Informe a comum Congregação.'}, status=400)
+                if not record_id and (candidate.get("darpe_musico") or candidate.get("darpe_organista")) and not level:
+                    return JsonResponse({"error": "Informe o nível do músico ou organista."}, status=400)
+                if level is not None:
+                    administrative = dict((current or {}).get("dados_administrativos") or {})
+                    if level:
+                        administrative["nivel_sam"] = level
+                    else:
+                        administrative.pop("nivel_sam", None)
+                    payload["dados_administrativos"] = administrative
                 if not record_id:
                     payload['status'] = 'INATIVO'
                     payload['cadastro_pendente_ativacao'] = True
-                elif current.get('cadastro_pendente_ativacao') and payload.get('status') == 'ATIVO':
-                    return JsonResponse({'error': 'Anexe a ficha digitalizada e confira todas as assinaturas para ativar o cadastro.'}, status=409)
+                elif current.get('cadastro_pendente_ativacao'):
+                    # Pendente só sai da fila com a ficha; inativar explicitamente encerra a pendência.
+                    requested = payload.pop('status', None)
+                    if requested == 'INATIVO':
+                        payload['status'] = 'INATIVO'
+                        payload['cadastro_pendente_ativacao'] = False
                 if any(key in payload for key in ('darpe_musico', 'darpe_organista')):
                     payload['darpe_musico_organista'] = bool(candidate.get('darpe_musico') or candidate.get('darpe_organista'))
             actor = _actor(request)

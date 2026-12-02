@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 from django.test import SimpleTestCase
 from django.urls import resolve
 
-from ColorAdminApp.modules.darpe_sam import api, enrich_roles, fill_confirmed, filtered, page, reconcile, standardize_spellings
+from ColorAdminApp.modules.darpe_sam import api, enrich_instruments, enrich_roles, fill_confirmed, filtered, page, reconcile, standardize_spellings
 from ColorAdminApp.tests.tests_darpe import request_for
 
 
@@ -41,6 +41,16 @@ class DarpeSamTests(SimpleTestCase):
     def test_common_alias_and_name_accents_are_normalized(self):
         rows = self.compare([target(nome_completo='  Rícardo de Castro Grangeiro ', comum_congregacao='VL DR CARDOSO - ITAPEVI')])
         self.assertEqual(rows[0]['situacao'], 'preencher')
+
+    def test_tonality_comes_only_from_the_persons_own_sam_record(self):
+        sam = source(source_kind='sam_gem', source_instrument='TUBA', source_tonality='DÓ')
+        row = target(instrumento_oficializado='TUBA', comum_exibicao=CATALOG[0]['comum'])
+        with patch('ColorAdminApp.modules.darpe_sam.read_sam_sources', return_value=[sam]):
+            self.assertEqual(enrich_instruments([dict(row)])[0]['instrumento_oficializado'], 'TUBA - DÓ')
+            other = dict(row, nome_completo='Outra Pessoa')
+            self.assertEqual(enrich_instruments([other])[0]['instrumento_oficializado'], 'TUBA')
+        sam['source_tonality'] = 'SI♭'
+        self.assertEqual(self.compare([target(instrumento_oficializado='TUBA - SIB')], [sam])[0]['situacao'], 'conferido')
 
     def test_different_instrument_is_only_flagged(self):
         rows = self.compare([target(instrumento_oficializado='VIOLONCELO')])

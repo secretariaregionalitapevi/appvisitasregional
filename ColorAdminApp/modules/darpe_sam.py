@@ -49,6 +49,22 @@ def instrument_key(value):
     return aliases.get(_norm(value), _norm(value))
 
 
+def base_instrument(value):
+    return str(value or '').split(' - ')[0].strip()
+
+
+def tonality_label(value):
+    """Mantém a tonalidade do SAM, apenas no padrão de escrita do DARPE (SIB, MIB, DÓ)."""
+    text = str(value or '').upper().replace('♭', 'B')
+    parts = [part.replace(' ', '') for part in text.split('/') if part.strip()]
+    return ' / '.join(parts) if parts and _norm(text) not in {'A DEFINIR', 'NAO INFORMADO', '-'} else ''
+
+
+def full_instrument(instrument, tonality):
+    tone = tonality_label(tonality)
+    return f'{str(instrument).strip().upper()} - {tone}' if instrument and tone else instrument
+
+
 def _official(row):
     return 'OFICIALIZAD' in _norm(row.get('nivel')) and 'NAO OFICIALIZAD' not in _norm(row.get('nivel'))
 
@@ -86,6 +102,7 @@ def reconcile(darpe, sources, catalog, scope):
         sam.append({'id': original['id'], 'nome': name,
                     'comum': (canonical or {}).get('comum') or common or '', 'cidade': _canonical_city(city),
                     'codigo': code, 'instrumento': original.get('source_instrument') or payload.get('instrument') or '',
+                    'tonalidade': original.get('source_tonality') or '',
                     'nivel': original.get('source_level') or payload.get('level') or '',
                     'cargo': original.get('source_ministry') or payload.get('ministry') or '',
                     'origem': 'Cadastro SAM no GEM' if original.get('source_kind') == 'sam_gem' else 'Sincronização SAM',
@@ -147,7 +164,7 @@ def reconcile(darpe, sources, catalog, scope):
                 status = 'sam_sem_instrumento'
             elif not str(row.get('instrumento_oficializado') or '').strip():
                 status = 'preencher'
-            elif instrument_key(row['instrumento_oficializado']) == instrument_key(source['instrumento']):
+            elif instrument_key(base_instrument(row['instrumento_oficializado'])) == instrument_key(source['instrumento']):
                 status = 'conferido'
             else:
                 status = 'divergente'
@@ -165,6 +182,7 @@ def reconcile(darpe, sources, catalog, scope):
                        'comum': row['comum'], 'darpe_id': row['id'], 'darpe_status': row.get('status') or '',
                        'darpe_instrumento': row.get('instrumento_oficializado') or '',
                        'sam_id': source['id'] if source else None, 'sam_instrumento': display_source['instrumento'] if display_source else '',
+                       'sam_instrumento_completo': full_instrument(display_source['instrumento'], display_source.get('tonalidade')) if display_source else '',
                        'sam_nivel': display_source['nivel'] if display_source else '', 'situacao': status,
                        'sam_nome': display_source['nome'] if display_source else '',
                        'cargo_sam': cargo, 'encarregado_tipo': encarregado_tipo,
@@ -178,7 +196,7 @@ def reconcile(darpe, sources, catalog, scope):
 
 
 def read_sam_sources(refresh=False):
-    key = 'darpe:sam-reference:v3'
+    key = 'darpe:sam-reference:v4'
     cached = cache.get(key)
     if cached is not None and not refresh:
         return cached
@@ -189,7 +207,7 @@ def read_sam_sources(refresh=False):
     # Estados recentes e registros removidos da origem têm prioridade sobre a carga.
     def local_catalog():
         return _read_all_rows({'table': 'musica_acompanhamento_aluno'},
-                               select='id,nome_aluno,comum_congregacao,municipio,instrumento,nivel,cargo_ministerio')
+                               select='id,nome_aluno,comum_congregacao,municipio,instrumento,tonalidade,nivel,cargo_ministerio')
     with ThreadPoolExecutor(max_workers=2) as executor:
         states_future = executor.submit(sync_states)
         graduates_future = executor.submit(local_catalog)
@@ -197,6 +215,7 @@ def read_sam_sources(refresh=False):
     sources += [{'id': row['id'], 'source_name': row.get('nome_aluno'),
                  'source_common': row.get('comum_congregacao'), 'source_instrument': row.get('instrumento'),
                  'source_level': row.get('nivel'), 'source_payload': {'city': row.get('municipio')},
+                 'source_tonality': row.get('tonalidade'),
                  'source_ministry': row.get('cargo_ministerio'),
                  'source_kind': 'sam_gem'} for row in graduates]
     cache.set(key, sources, 300)
@@ -251,6 +270,28 @@ def enrich_roles(rows):
     return rows
 
 
+def enrich_instruments(rows):
+    """Acrescenta a tonalidade do registro SAM da própria pessoa (nome + código BR únicos e mesmo instrumento)."""
+    wanted = [row for row in rows if row.get('instrumento_oficializado') and ' - ' not in row['instrumento_oficializado']
+              and any(row.get(field) for field in ('darpe_musico', 'darpe_organista', 'darpe_musico_organista'))]
+    if not wanted:
+        return rows
+    index = defaultdict(list)
+    for source in read_sam_sources():
+        code = re.match(r'^(BR-\d+-\d+)', source.get('source_common') or '')
+        if source.get('source_kind') == 'sam_gem' and code:
+            index[(_norm(source.get('source_name')), code.group(1))].append(source)
+    for row in wanted:
+        code = re.match(r'^(BR-\d+-\d+)', row.get('comum_exibicao') or row.get('comum_congregacao') or '')
+        if not code:
+            continue
+        name = _norm(row.get('nome_completo'))
+        matches = index.get((CONFIRMED_NAMES.get((name, code.group(1)), name), code.group(1)), [])
+        if len(matches) == 1 and instrument_key(matches[0].get('source_instrument')) == instrument_key(row['instrumento_oficializado']):
+            row['instrumento_oficializado'] = full_instrument(row['instrumento_oficializado'], matches[0].get('source_tonality'))
+    return rows
+
+
 def read_comparison(request):
     darpe = _read_all_rows(RESOURCES['cadastros'])
     sources = read_sam_sources(refresh=request.method == 'POST' or request.GET.get('refresh') == '1')
@@ -276,7 +317,7 @@ def fill_confirmed(rows, actor):
     groups = defaultdict(list)
     for row in rows:
         if row['situacao'] == 'preencher' and row.get('updated_at'):
-            groups[row['sam_instrumento']].append(row)
+            groups[row.get('sam_instrumento_completo') or row['sam_instrumento']].append(row)
     count = 0
     for instrument, items in groups.items():
         for start in range(0, len(items), 50):
@@ -296,10 +337,10 @@ def standardize_spellings(rows, actor):
     """Adota a grafia SAM somente para instrumentos comprovadamente equivalentes."""
     count = 0
     for row in rows:
-        old, official = row.get('darpe_instrumento'), row.get('sam_instrumento')
+        old, official = row.get('darpe_instrumento'), row.get('sam_instrumento_completo') or row.get('sam_instrumento')
         if (row['situacao'] != 'conferido' or not row.get('sam_id') or not row.get('updated_at')
                 or not old or not official or _norm(old) == _norm(official)
-                or instrument_key(old) != instrument_key(official)):
+                or instrument_key(base_instrument(old)) != instrument_key(base_instrument(official))):
             continue
         response = requests.patch(_url(RESOURCES['cadastros']), headers=service_headers('return=representation'),
             params={'id': 'eq.' + str(row['darpe_id']), 'updated_at': 'eq.' + row['updated_at'],

@@ -134,6 +134,7 @@ urlpatterns = [
     path('darpe/api/conferencia-sam/exportar-pdf/', darpe_sam_exports.export, {'format': 'pdf'}, name='darpeSamPdf'),
     path('darpe/api/conferencia-sam/preencher/', darpe_sam.api, {'action': 'preencher'}, name='darpeSamFill'),
     path('darpe/api/cadastros/exportar-excel/', darpe.export_cadastros_excel, name='darpeCadastrosExcel'),
+    path('darpe/api/cadastros/exportar-pdf/', darpe.export_cadastros_pdf, name='darpeCadastrosPdf'),
     path('darpe/api/cadastros/importar/', darpe.import_cadastros, name='darpeCadastrosImport'),
     path('darpe/api/<str:resource>/', darpe.api_resource, name='darpeResource'),
     path('darpe/api/<str:resource>/<uuid:record_id>/', darpe.api_resource, name='darpeRecord'),

@@ -183,6 +183,14 @@ class DarpeModuleTests(SimpleTestCase):
         self.assertNotIn('darpe_organista', saved)
 
     @patch('ColorAdminApp.modules.darpe.requests.post')
+    def test_new_musician_requires_a_darpe_level(self, post):
+        payload = {'nome_completo': 'Pessoa', 'comum_congregacao': 'CENTRAL', 'cidade': 'ITAPEVI', 'darpe_musico': True}
+        missing = api_resource(request_for('/darpe/api/cadastros/', 'post', payload), 'cadastros')
+        invalid = api_resource(request_for('/darpe/api/cadastros/', 'post', {**payload, 'nivel_sam': 'RJM'}), 'cadastros')
+        self.assertEqual((missing.status_code, invalid.status_code), (400, 400))
+        post.assert_not_called()
+
+    @patch('ColorAdminApp.modules.darpe.requests.post')
     def test_create_retries_only_missing_musical_columns(self, post):
         missing = Mock(status_code=400)
         missing.json.return_value = {'code': 'PGRST204', 'message': "Could not find the 'darpe_musico' column"}
@@ -191,10 +199,11 @@ class DarpeModuleTests(SimpleTestCase):
         post.side_effect = [missing, saved]
         response = api_resource(request_for('/darpe/api/cadastros/', 'post', {
             'nome_completo': 'Pessoa', 'comum_congregacao': 'CENTRAL', 'cidade': 'ITAPEVI',
-            'darpe_musico': True, 'darpe_organista': False,
+            'darpe_musico': True, 'darpe_organista': False, 'nivel_sam': 'oficializado(a)',
         }), 'cadastros')
         self.assertEqual(response.status_code, 201)
         self.assertEqual(post.call_count, 2)
+        self.assertEqual(post.call_args.kwargs['json']['dados_administrativos'], {'nivel_sam': 'OFICIALIZADO(A)'})
         self.assertTrue(post.call_args.kwargs['json']['darpe_musico_organista'])
         self.assertNotIn('darpe_musico', post.call_args.kwargs['json'])
 
