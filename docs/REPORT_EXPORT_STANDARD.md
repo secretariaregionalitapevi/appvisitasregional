@@ -109,6 +109,8 @@ No relatório unificado, identificar os municípios somente pela coluna lateral 
 
 O Acompanhamento da Música segue a mesma regra geral de responsabilidade institucional no cabeçalho e usuário logado no rodapé, preservando emissão, recorte e paginação.
 
+Os arquivos anuais integrados do Acompanhamento usam `[RELATÓRIO] INTEGRADO_LOCAL_ANUAL_aa`, com a extensão PDF ou XLSX. Exemplo: `[RELATÓRIO] INTEGRADO_ITAPEVI_ANUAL_26.pdf`. O local acompanha o recorte municipal; para toda a Regional, usar `REGIONAL`.
+
 No PDF de Acompanhamento, o rodapé ocupa uma única linha: à esquerda, `Regional Itapevi - ANO - Município - SP`; à direita, `Impresso por: Nome - Página N`. Nas colunas de eventos, exibir o nome do encontro e, abaixo, a data uma única vez.
 
 ### Matriz de instrumentos do D.A.R.P.E.

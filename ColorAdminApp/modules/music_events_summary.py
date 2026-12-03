@@ -56,13 +56,13 @@ def dashboard(data, width):
     cities = data.get('filters', {}).get('municipios', [])
     scope = ' / '.join(cities) if cities else 'MUNICÍPIOS SELECIONADOS'
     text(0, 394, 'PAINEL DE PARTICIPAÇÃO', 15, bold=True)
-    text(0, 378, 'DADOS LOCAIS: NÚMEROS DOS PARTICIPANTES DAS COMUNS DOS MUNICÍPIOS SELECIONADOS.', 7.5, muted)
+    text(0, 378, 'CONTAGEM PELA CIDADE DE ORIGEM DA COMUM; NÃO É O TOTAL GERAL DO ENSAIO.', 7.5, muted)
     text(0, 367, f'COMUNS DE ORIGEM: {scope}', 7, muted)
     text(width, 394, f'ATUAL: {day(current["date"])}', 9, bold=True, anchor='end')
     text(width, 378, f'ANTERIOR: {day(previous["date"])} | MESMAS COMUNS' if previous else 'PRIMEIRO ENSAIO DISPONÍVEL NO ANO',
          8, muted, anchor='end')
 
-    metrics = [('MÚSICOS' + (f' DE {cities[0]}' if len(cities) == 1 else ''), 'musicians', '#2F80CF'),
+    metrics = [('MÚSICOS' + (f' - ORIGEM {cities[0]}' if len(cities) == 1 else ''), 'musicians', '#2F80CF'),
                ('ORGANISTAS', 'organists', '#CB5685'), ('ENCARREGADOS PRESENTES', 'leaders', '#159981'),
                ('PARTICIPANTES DAS COMUNS', 'total', navy)]
     card_width = (width - 36) / 4
@@ -119,7 +119,7 @@ def dashboard(data, width):
     text(third + 14, 73, 'SEM OS TRÊS PÚBLICOS', 8, muted, True)
     text(third + 14, 45, current['without_participation'], 23, '#B67D35' if current['without_participation'] else '#159981', True)
     text(third + 14, 26, 'COMUNS NO ENSAIO SELECIONADO', 7, muted)
-    text(2 * third + 14, 73, 'EVOLUÇÃO DO PÚBLICO DO RECORTE', 8, muted, True)
+    text(2 * third + 14, 73, 'EVOLUÇÃO DO PÚBLICO DAS MESMAS COMUNS', 8, muted, True)
     points = comparison.get('series', [current])[-4:]
     totals = [p['total'] for p in points]
     low, high = min(totals or [0]), max(totals or [1])

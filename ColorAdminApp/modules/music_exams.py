@@ -99,6 +99,14 @@ def matches_filters(row,filters,legacy=False):
     if filters["lancamento_fim"] and launched>filters["lancamento_fim"]:return False
     return True
 AGENDA_NOTE = re.compile(r"^Agenda: (.*?) \| (\d{4}-\d{2}-\d{2}|\d{2}/\d{2}/\d{4}) (.*?) \| ID: ([a-f0-9]+)\s*$", re.MULTILINE)
+EXTRA_EXAM_NOTE = 'Exame extra: realizado fora do calendário oficial.'
+
+
+def extra_exam_notes(notes=None):
+    lines = (notes or '').strip().splitlines()
+    if EXTRA_EXAM_NOTE not in lines:
+        lines.append(EXTRA_EXAM_NOTE)
+    return '\n'.join(line for line in lines if line)
 
 
 def agenda_date_iso(value):
@@ -115,6 +123,7 @@ def clean_exam_notes(notes):
 def restore_agenda(row):
     row = dict(row)
     notes = row.get("observacoes") or ""
+    row['exame_extra'] = EXTRA_EXAM_NOTE in notes.splitlines()
     matches = list(AGENDA_NOTE.finditer(notes))
     if matches:
         title, date, hour, event_id = matches[-1].groups()
@@ -128,6 +137,10 @@ def restore_agenda(row):
 def fetch_rows(request,apply_filters=True):
     response=requests.get(rest_url(),headers=service_headers(),params={"select":"*","order":"data_exame.desc,created_at.desc"},timeout=25);response.raise_for_status()
     scope=user_scope(request);rows=[restore_agenda(row) for row in response.json() if can_access(scope,{"municipio":row.get("municipio"),"comum":row.get("comum")})]
+    try:
+        rows = classify_extra_exams(rows, agenda_events())
+    except requests.RequestException:
+        pass  # Indisponibilidade não é evidência de exame fora do calendário.
     return [row for row in rows if matches_filters(row,query_filters(request))] if apply_filters else rows
 def fetch_legacy(request,apply_filters=True):
     select="id,municipio,data_exame,created_at,lancado_por,"+",".join(LEGACY_FIELDS)
@@ -281,6 +294,25 @@ def agenda_events():
         events.append({"id":event_id,"data":exam_date,"hora":hour,"titulo":title,"url":"https://ccbagenda.vercel.app/"})
     events.sort(key=lambda x:(x["data"],x["hora"]),reverse=True);cache.set("musica_exam_agenda_events_official_v3",events,600);return events
 
+
+def compatible_exam_events(events, day, student):
+    organist = 'ORGANISTA' in norm(student.get('categoria') or student.get('cargo_ministerio')) or norm(student.get('instrumento')) in {'ORGAO', 'ORGANISTA'}
+    category = 'ORGANISTA' if organist else 'MUSICO'
+    return [event for event in events if str(event['data'])[:10] == str(day)[:10]
+            and event_matches_municipality(event, student.get('municipio'))
+            and category in norm(event['titulo'])]
+
+
+def classify_extra_exams(rows, events):
+    """Classifica também registros anteriores sem depender de checkbox ou marcador."""
+    result = []
+    for row in rows:
+        day = row.get('data_exame')
+        linked = bool(row.get('agenda_evento_id') and str(row.get('agenda_evento_data') or '')[:10] == str(day)[:10])
+        outside = bool(day and not linked and not compatible_exam_events(events, day, row))
+        result.append({**row, 'exame_extra': bool(row.get('exame_extra') or outside)})
+    return result
+
 def api_agenda(request):
     if not can_open_module(request):return denied()
     try:
@@ -321,6 +353,7 @@ def approved_stage(exam):
 def save_exam(payload, record_id=None):
     # Installations predating the agenda columns still retain the event in notes.
     def write(values):
+        values = {key: value for key, value in values.items() if key != 'exame_extra'}
         if record_id:
             return requests.patch(rest_url(), headers=service_headers("return=representation"), params={"id": f"eq.{record_id}"}, json=values, timeout=25)
         return requests.post(rest_url()+"?on_conflict=chave_idempotencia", headers=service_headers("resolution=merge-duplicates,return=representation"), json=values, timeout=25)
@@ -333,8 +366,9 @@ def save_exam(payload, record_id=None):
         if missing.get("code") in {"42703", "PGRST204"} and "agenda_evento_" in str(missing):
             compatible = {k: v for k, v in payload.items() if not k.startswith("agenda_evento_")}
             clean_notes = AGENDA_NOTE.sub("", payload.get("observacoes") or "").strip()
-            event_date = datetime.strptime(payload["agenda_evento_data"], "%Y-%m-%d").strftime("%d/%m/%Y")
-            compatible["observacoes"] = "\n".join(filter(None, [clean_notes, f"Agenda: {payload.get('agenda_evento_titulo')} | {event_date} {payload.get('agenda_evento_hora') or ''} | ID: {payload.get('agenda_evento_id')}"]))
+            if payload.get('agenda_evento_id') and payload.get('agenda_evento_data'):
+                event_date = datetime.strptime(payload["agenda_evento_data"], "%Y-%m-%d").strftime("%d/%m/%Y")
+                compatible["observacoes"] = "\n".join(filter(None, [clean_notes, f"Agenda: {payload.get('agenda_evento_titulo')} | {event_date} {payload.get('agenda_evento_hora') or ''} | ID: {payload.get('agenda_evento_id')}"]))
             response = write(compatible)
     response.raise_for_status()
     return (response.json() or [payload])[0]
@@ -420,11 +454,31 @@ def api_record(request,record_id=None):
             return JsonResponse({"error": "RJM e Emergencia sao modalidades exclusivas para organistas."}, status=400)
         event_id = str(data.get("agenda_evento_id") or "").strip()
         same_student = existing and str(existing.get("aluno_id")) == str(student["id"])
-        if not event_id and same_student:
+        from .exam_import import read_date
+        requested_date = read_date(data.get('data_exame'))
+        if data.get('data_exame') and not requested_date:
+            return JsonResponse({'error': 'Informe uma data válida para o exame.'}, status=400)
+        calendar = agenda_events()
+        possible = compatible_exam_events(calendar, requested_date, student) if requested_date else []
+        if requested_date and not event_id and len(possible) == 1:
+            event_id = possible[0]['id']
+        if requested_date and not event_id and len(possible) > 1:
+            return JsonResponse({'error': 'Há mais de um evento nesta data. Selecione o correspondente.'}, status=400)
+        if requested_date and event_id and not any(event['id'] == event_id for event in possible):
+            return JsonResponse({'error': 'O evento selecionado não corresponde à data, município e categoria.'}, status=400)
+        extra = bool(requested_date and not event_id and not possible) or bool(not requested_date and same_student and existing.get('exame_extra') and not event_id)
+        if extra:
+            from .exam_import import read_date
+            extra_date = read_date(data.get('data_exame') or (existing or {}).get('data_exame'))
+            if not extra_date:
+                return JsonResponse({'error': 'Informe uma data válida para o exame extra.'}, status=400)
+            event_id = ''
+        if not event_id and same_student and not extra:
             event_id = existing.get("agenda_evento_id") or ""
-        event=next((item for item in agenda_events() if item["id"]==event_id),None)
-        preserving_event = same_student and event_id == existing.get("agenda_evento_id")
-        if event and not preserving_event and not event_matches_municipality(event, student.get("municipio")):
+        event = ({'id': None, 'data': extra_date, 'titulo': None, 'hora': '', 'url': None} if extra else
+                 next((item for item in calendar if item["id"]==event_id), None))
+        preserving_event = not extra and same_student and event_id == existing.get("agenda_evento_id")
+        if event and not extra and not preserving_event and not event_matches_municipality(event, student.get("municipio")):
             return JsonResponse({"error": "Selecione um evento do polo de exames do aluno."}, status=400)
         if not event and preserving_event and existing.get("agenda_evento_id"):
             event = {"id": existing["agenda_evento_id"], "data": existing.get("agenda_evento_data") or existing["data_exame"], "titulo": existing.get("agenda_evento_titulo"), "hora": existing.get("agenda_evento_hora") or "", "url": existing.get("agenda_evento_url") or "https://ccbagenda.vercel.app/"}
@@ -434,6 +488,9 @@ def api_record(request,record_id=None):
         result=norm(data.get("resultado") or "AGENDADO").replace("REPROVADO","RETORNOU AO CICLO")
         if result not in RESULTS:return JsonResponse({"error":"Resultado inválido."},status=400)
         payload={"aluno_id":student["id"],"nome_aluno":student.get("nome_aluno"),"registro_msa":student.get("registro_msa"),"municipio":student.get("municipio"),"comum":student.get("comum_congregacao"),"instrumento":student.get("instrumento"),"categoria":student.get("cargo_ministerio"),"data_exame":event["data"],"tipo_exame":norm(data.get("tipo_exame")),"resultado":result,"encarregado_local":data.get("encarregado_local") or None,"observacoes":data.get("observacoes") or None,"lancado_por":actor(request),"origem":"PAINEL","agenda_evento_id":event["id"],"agenda_evento_titulo":event["titulo"],"agenda_evento_data":event["data"],"agenda_evento_hora":event["hora"] or None,"agenda_evento_url":event["url"]}
+        if extra:
+            payload['observacoes'] = extra_exam_notes(payload.get('observacoes'))
+            payload['agenda_evento_data'] = None
         if not payload["data_exame"] or not payload["tipo_exame"]:return JsonResponse({"error":"Informe a data e o tipo do exame."},status=400)
         payload["chave_idempotencia"]=idempotency_key(payload);proof=request.FILES.get("prova")
         if proof:
@@ -522,14 +579,8 @@ def export_excel(request):
         sheet.cell(5,1).fill=PatternFill("solid",fgColor="EAF2F8")
         sheet.row_dimensions[5].height = 18
     title(ws,9,"Relatório consolidado de Exames e Testes")
-    headers=["REGIÃO","Músicos · Culto Oficial","Músicos · Oficialização","Músicos · Troca Instrumento","Organistas · RJM","Organistas · Culto Oficial","Organistas · Oficialização","Organistas · Teste Especial","TOTAL GERAL"]
-    for column,value in enumerate(headers,1):cell=ws.cell(6,column,value);cell.font=Font(bold=True,color="FFFFFF");cell.fill=PatternFill("solid",fgColor="1E4B7A");cell.alignment=Alignment(horizontal="center",wrap_text=True)
-    fields=list(LEGACY_FIELDS)
-    for index,item in enumerate(groups,1):
-        for column,value in enumerate([item["grupo"]]+[item[x] for x in fields]+[item["total"]],1):ws.cell(6+index,column,value)
-    for column,value in enumerate(["TOTAIS GERAIS"]+[totals[x] for x in fields]+[totals["total"]],1):cell=ws.cell(11,column,value);cell.font=Font(bold=True);cell.fill=PatternFill("solid",fgColor="EAF2F8")
-    for index,width in enumerate([26,18,18,22,16,19,19,19,14],1):ws.column_dimensions[chr(64+index)].width=width
-    ws.freeze_panes="A7";ws.auto_filter.ref="A6:I10";ws.sheet_view.showGridLines=False;ws.page_setup.orientation="landscape";ws.page_setup.fitToWidth=1
+    from .exam_exports import summary_worksheet
+    summary_worksheet(ws, groups, totals)
     detail=wb.create_sheet("Registros Individuais");title(detail,10,"Histórico individual de Exames e Testes");detail_headers=["Nº","Aluno(a)","Registro MSA","Município","Comum","Instrumento","Tipo","Data","Resultado","Prova"]
     for column,value in enumerate(detail_headers,1):cell=detail.cell(6,column,value);cell.font=Font(bold=True,color="FFFFFF");cell.fill=PatternFill("solid",fgColor="1E4B7A");cell.alignment=Alignment(horizontal="center")
     for index,item in enumerate(items,1):
@@ -547,7 +598,7 @@ def export_excel(request):
     for index,width in enumerate([6,42,14,23,58,18,25,14,20,12],1):detail.column_dimensions[chr(64+index)].width=width
     detail.freeze_panes="A7";detail.auto_filter.ref=f"A6:J{6+len(items)}";detail.sheet_view.showGridLines=False;detail.page_setup.orientation="landscape";detail.page_setup.fitToWidth=1
     for sheet in wb:
-        sheet.print_title_rows = '1:6'
+        sheet.print_title_rows = '1:7' if sheet == ws else '1:6'
         sheet.sheet_properties.pageSetUpPr.fitToPage = True
         sheet.page_setup.fitToHeight = 0
         sheet.page_setup.paperSize = sheet.PAPERSIZE_A4

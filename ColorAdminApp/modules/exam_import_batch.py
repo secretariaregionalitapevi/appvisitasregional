@@ -27,7 +27,7 @@ def update_cache_many(students):
 def uniform_payloads(payloads):
     keys = sorted(set().union(*(p.keys() for p in payloads)))
     # The database supplies IDs for new rows and preserves existing IDs on conflict.
-    keys = [k for k in keys if k not in {'id','created_at','updated_at'}]
+    keys = [k for k in keys if k not in {'id','created_at','updated_at','exame_extra'}]
     return [{key:p.get(key) for key in keys} for p in payloads]
 
 

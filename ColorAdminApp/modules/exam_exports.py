@@ -12,6 +12,46 @@ from reportlab.pdfbase.pdfmetrics import stringWidth
 from .report_identity import printed_by, RESPONSIBLE_HTML
 
 
+def summary_worksheet(sheet, groups, totals):
+    """Mesmos agrupamentos e categorias do quadro de controle na tela."""
+    from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+    from .music_exams import LEGACY_FIELDS
+    from openpyxl.utils import get_column_letter
+    for span in ('A6:A7', 'B6:D6', 'E6:H6', 'I6:I7'):
+        sheet.merge_cells(span)
+    for address, label in [('A6', 'REGIÃO'), ('B6', 'MÚSICOS'), ('E6', 'ORGANISTAS'), ('I6', 'TOTAL GERAL')]:
+        sheet[address] = label
+    for column, label in enumerate(['Culto Oficial', 'Oficialização', 'Troca de instrumento',
+                                     'RJM', 'Culto Oficial', 'Oficialização', 'Emergência'], 2):
+        sheet.cell(7, column, label)
+    edge = Side(style='thin', color='C8D1DA')
+    border = Border(left=edge, right=edge, top=edge, bottom=edge)
+    for row in sheet.iter_rows(min_row=6, max_row=7, max_col=9):
+        for cell in row:
+            cell.fill = PatternFill('solid', fgColor='35658E' if 5 <= cell.column <= 8 else '1E4B7A')
+            cell.font = Font(bold=True, color='FFFFFF', size=10)
+            cell.alignment = Alignment(horizontal='left' if cell.column == 1 else 'center', vertical='center', wrap_text=True)
+            cell.border = border
+    for row_number, item in enumerate([*groups, {**totals, 'grupo': 'TOTAIS GERAIS'}], 8):
+        total = row_number == 8 + len(groups)
+        for column, value in enumerate([item['grupo'], *[item.get(field, 0) for field in LEGACY_FIELDS], item.get('total', 0)], 1):
+            cell = sheet.cell(row_number, column, value)
+            cell.alignment = Alignment(horizontal='left' if column == 1 else 'center', vertical='center')
+            cell.font = Font(size=11, bold=total or column in (1, 9), color='1E4B7A' if total or column in (1, 9) else '263746')
+            cell.fill = PatternFill('solid', fgColor='EAF2F8' if total or column == 9 else 'F4F6F8' if row_number % 2 else 'FFFFFF')
+            cell.border = border
+        sheet.row_dimensions[row_number].height = 30
+    for column, width in enumerate([33, 19, 19, 23, 14, 19, 19, 19, 16], 1):
+        sheet.column_dimensions[get_column_letter(column)].width = width
+    sheet.row_dimensions[6].height = 26
+    sheet.row_dimensions[7].height = 32
+    sheet.freeze_panes = 'B8'
+    sheet.auto_filter.ref = f'A7:I{7 + len(groups)}'
+    sheet.sheet_view.showGridLines = False
+    sheet.page_setup.orientation = 'landscape'
+    sheet.page_setup.fitToWidth = 1
+
+
 def report_year(request, rows):
     selected = str(request.GET.get('ano') or '')
     years = {str(row.get('data_exame') or '')[:4] for row in rows} - {''}

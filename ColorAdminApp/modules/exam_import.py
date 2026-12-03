@@ -188,10 +188,34 @@ def read_document(file):
                     sheet.calculate_dimension(force=True)
             if sum(s.max_row * s.max_column for s in workbook) > 200_000:
                 raise ValueError('Planilha muito grande. Limite: 200 mil células.')
-            # GERAL duplicates the stage-specific tabs in the supplied workbook.
+            # As abas por etapa e GERAL podem repetir as mesmas pessoas, mas
+            # GERAL também pode ser a única fonte do resultado preenchido.
             stages = [s for s in workbook if exam_kind(s.title)]
-            return [r for sheet in (stages or workbook.worksheets)
-                    for r in table_rows(sheet.iter_rows(values_only=True), sheet.title)]
+            sheets = stages + [sheet for sheet in workbook if sheet not in stages]
+            output, indexed = [], {}
+            for sheet in sheets:
+                for row in table_rows(sheet.iter_rows(values_only=True), sheet.title):
+                    common = normalized(row['comum'])
+                    match = re.search(r'BR-\d{2}-\d+', common)
+                    key = (normalized(row['nome']), match.group() if match else common,
+                           row['tipo_exame'], row['data_exame'])
+                    if not row['tipo_exame'] and stages:
+                        matches = [candidate for candidate in indexed
+                                   if candidate[:2] == key[:2] and candidate[3] == key[3]]
+                        if len(matches) != 1:
+                            continue
+                        key = matches[0]
+                    previous = indexed.get(key)
+                    if previous is None:
+                        indexed[key] = row
+                        output.append(row)
+                        continue
+                    if previous['resultado'] != row['resultado']:
+                        if previous['resultado'] == 'AGENDADO':
+                            previous['resultado'] = row['resultado']
+                        elif row['resultado'] != 'AGENDADO':
+                            raise ValueError(f'Resultados divergentes entre abas para {row["nome"]}. Confira a planilha.')
+            return output
         finally:
             workbook.close()
     if extension in {'.csv', '.tsv', '.txt'}:

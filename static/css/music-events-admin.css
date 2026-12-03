@@ -68,6 +68,14 @@
 .annual-table td.annual-missing-three,.annual-table tbody tr:hover td.annual-missing-three{background:#fff7eb;box-shadow:inset 3px 0 #dfbd87}
 .annual-table .annual-missing-category{background:#fff4e2;color:#805b28;border-radius:4px;padding:2px 5px}
 .annual-table .annual-attendance .annual-missing-category small{color:#805b28}
+
+#events-history{container-type:inline-size}
+.events-trend-summary>div{display:grid;grid-template-columns:max-content max-content;align-content:start;align-items:center;justify-content:start;gap:4px 6px}
+.events-trend-summary .events-series-label{grid-column:1/-1}
+.events-trend-summary .up,.events-trend-summary .down,.events-trend-summary .events-neutral,.events-trend-summary .events-trend-neutral{white-space:nowrap}
+.events-trend-summary .up,.events-trend-summary .down,.events-trend-summary .events-neutral{font-size:9px;padding:3px 5px}
+@container (max-width:800px){.events-trend-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}}
+@container (max-width:360px){.events-trend-summary{grid-template-columns:1fr}}
 .annual-table .annual-missing-label{display:block;margin-top:7px;color:#805b28;font-size:9px;font-weight:700}
 .annual-table tr.annual-no-participation td:first-child,.annual-table tr.annual-no-participation td:last-child{background:#fff7eb}
 .conductor-summary{grid-template-columns:repeat(3,minmax(0,1fr))}

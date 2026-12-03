@@ -60,6 +60,13 @@ class ExamImportTests(SimpleTestCase):
         self.assertIsNone(resolve_student(self.row,[self.student,dict(self.student,id='other')]))
         self.assertIsNone(resolve_student(dict(self.row,comum='BR-22-9999'),[self.student]))
 
+    def test_unique_exact_name_wins_over_similar_spelling_in_same_common(self):
+        row = dict(self.row, nome='GABRIEL DE SOUZA GONÇALVES')
+        exact = dict(self.student, nome_aluno='GABRIEL DE SOUZA GONCALVES')
+        similar = dict(self.student, id='similar', nome_aluno='GABRIEL DE SOUZA GOLCALVES')
+        self.assertEqual(resolve_student(row, [similar, exact]), exact)
+        self.assertIsNone(resolve_student(row, [exact, dict(exact, id='homonym'), similar]))
+
     def test_pdf_instruments_are_not_mistaken_for_instructors(self):
         rows = text_rows('RELAÇÃO DE MÚSICOS PARA EXAME\nPARA EXAME DE OFICIALIZAÇÃO\n'
                          '6 JOÃO CAETANO    BR-22-3206 - JARDIM SANTA RITA II    TUBA-SI    APROVADO\n'
@@ -180,8 +187,8 @@ class ExamImportTests(SimpleTestCase):
         self.assertEqual(payload['agenda_evento_id'],'evt')
         self.assertEqual(music_exams.dashboard_summary([],[payload])[1]['organistas_rjm'],1)
         self.assertEqual(music_exams.regional_group(payload['municipio']),'SANTANA / PIRAPORA')
-        with self.assertRaises(ValueError):
-            row_payload(self.row,choice,{'student':self.student},[],self.request)
+        self.assertIn(music_exams.EXTRA_EXAM_NOTE,
+                      row_payload(self.row,choice,{'student':self.student},[],self.request)[1]['observacoes'])
         choice['historico_sem_agenda']=True
         self.assertNotIn('agenda_evento_id',row_payload(self.row,choice,{'student':self.student},[],self.request)[1])
 
@@ -196,6 +203,22 @@ class ExamImportTests(SimpleTestCase):
         general=w.create_sheet('GERAL');general.append(['NOME','COMUM']);general.append(['Ana','BR-22-1234'])
         data=io.BytesIO();w.save(data)
         self.assertEqual(len(read_document(SimpleUploadedFile('lista.xlsx',data.getvalue()))),1)
+
+    def test_workbook_reads_explicit_results_from_general_without_duplicating(self):
+        book = Workbook()
+        stage = book.active
+        stage.title = 'OFICIALIZAÇÃO'
+        stage.append(['NOME', 'COMUM', 'OBSERVAÇÕES'])
+        stage.append(['Ana', 'BR-22-1234', None])
+        general = book.create_sheet('GERAL')
+        general.append(['PARA EXAME DE OFICIALIZAÇÃO'])
+        general.append(['Nº', 'NOME', 'COMUM', 'OBSERVAÇÃO'])
+        general.append([1, 'Ana', 'BR-22-1234', 'APROVADA'])
+        data = io.BytesIO()
+        book.save(data)
+        rows = read_document(SimpleUploadedFile('lista.xlsx', data.getvalue()))
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['resultado'], 'APROVADO')
 
     @patch('ColorAdminApp.music_exams.can_open_module', return_value=True)
     @patch('ColorAdminApp.music_exams.visible_students')

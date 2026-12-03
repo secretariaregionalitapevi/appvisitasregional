@@ -86,7 +86,7 @@ class AnnualMonitoringTests(SimpleTestCase):
         self.assertIn('NÚMEROS GERAIS DO LOCAL - FECHAMENTO OFICIAL, TODAS AS ORIGENS', strings)
         self.assertLess(strings.index('NÚMEROS GERAIS DO LOCAL - FECHAMENTO OFICIAL, TODAS AS ORIGENS'),
                         strings.index('COMPARATIVO COM O ENSAIO ANTERIOR'))
-        self.assertTrue(any('DADOS LOCAIS:' in text for text in strings))
+        self.assertTrue(any('CONTAGEM PELA CIDADE DE ORIGEM DA COMUM' in text for text in strings))
         self.assertLess(strings.index('2'), strings.index('201'))
         self.assertTrue(all(label in strings for label in ['APOIO', 'IRMANDADE', '11', '109']))
         report['filters']['comuns'] = ['BR-22-1']
@@ -126,6 +126,9 @@ class AnnualMonitoringTests(SimpleTestCase):
         self.assertIn('17/05/2026',panel)
         self.assertIn('20/09/2026',panel)
         self.assertIn('COMPARATIVO COM O ENSAIO ANTERIOR',panel)
+        self.assertIn('CONTAGEM PELA CIDADE DE ORIGEM DA COMUM',panel)
+        self.assertIn('MÚSICOS - ORIGEM ITAPEVI',panel)
+        self.assertIn('EVOLUÇÃO DO PÚBLICO DAS MESMAS COMUNS',panel)
 
     def test_may_cotia_destination_is_pending_without_inventing_itapevi_attendance(self):
         from ColorAdminApp.modules.music_events_annual_reports import session_report, build_model_pdf
@@ -150,7 +153,7 @@ class AnnualMonitoringTests(SimpleTestCase):
         self.assertIn('Secretaria Regional da Música', text)
         self.assertIn('Impresso por:', text)
 
-    def test_original_closing_and_origin_scope_are_distinct(self):
+    def test_summary_keeps_official_totals_without_redundant_closing_appendix(self):
         from ColorAdminApp.modules.music_events_annual_reports import session_report, build_model_pdf
         from ColorAdminApp.modules.music_events_closing import closing_for
         data = self.data(cities=['ITAPEVI'])
@@ -162,14 +165,12 @@ class AnnualMonitoringTests(SimpleTestCase):
         self.assertEqual(sum(closing['instruments'].values()), closing['musicians'])
         pdf = PdfReader(io.BytesIO(build_model_pdf(report, include_original=False)))
         text = '\n'.join(p.extract_text() for p in pdf.pages)
-        self.assertIn('2440', text)
+        self.assertIn('2.440', text)
         self.assertEqual(closing['nominal_total'], 2092)
         self.assertEqual(closing['total'] - closing['nominal_total'], 348)
-        self.assertIn('TOTAL GERAL DO LOCAL', text)
-        last = pdf.pages[-1].extract_text()
-        self.assertLess(last.index('VIOLINO'), last.index('CLARINETE'))
-        self.assertLess(last.index('CLARINETE'), last.index('TROMPETE'))
-        self.assertIn('MADEIRAS', last)
+        self.assertIn('NÚMEROS GERAIS DO LOCAL - FECHAMENTO OFICIAL, TODAS AS ORIGENS', text)
+        self.assertNotIn('FECHAMENTO DO ENSAIO REGIONAL', text)
+        self.assertNotIn('INSTRUMENTOS POR FAMÍLIA', text)
 
     def test_physical_closing_counts_all_origins_at_the_selected_site(self):
         from ColorAdminApp.modules.music_events_closing import physical_closings
@@ -325,7 +326,7 @@ class AnnualMonitoringTests(SimpleTestCase):
         self.assertIn('SEM PARTICIPAÇÃO', text)
         self.assertNotIn('VILA DE COTIA', text)
         self.assertGreaterEqual(len(pdf.pages), 10)
-        self.assertIn('FECHAMENTO DO ENSAIO REGIONAL', text)
+        self.assertNotIn('FECHAMENTO DO ENSAIO REGIONAL', text)
         self.assertNotIn('ANEXO ORIGINAL', text)
 
     def test_origin_filter_does_not_turn_an_attendance_site_into_another_municipality(self):
@@ -338,7 +339,7 @@ class AnnualMonitoringTests(SimpleTestCase):
         pdf = PdfReader(io.BytesIO(build_model_pdf(report)))
         text = '\n'.join(page.extract_text() for page in pdf.pages)
         self.assertNotIn('ITAPEVI E PIRAPORA', text)
-        self.assertIn('MÚSICOS DE ITAPEVI', text)
+        self.assertIn('MÚSICOS - ORIGEM ITAPEVI', text)
         self.assertNotIn('MÚSICOS DE PIRAPORA', text)
         self.assertEqual({row['municipio'] for row in report['rows']}, {'ITAPEVI'})
         self.assertEqual(report['municipalities'][0]['MUSICO'], 1)

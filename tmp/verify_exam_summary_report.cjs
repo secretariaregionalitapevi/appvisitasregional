@@ -1,0 +1,21 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const pdfMake=require('../static/plugins/pdfmake/build/pdfmake.js');
+pdfMake.addVirtualFileSystem(require('../static/plugins/pdfmake/build/vfs_fonts.js'));
+const ctx={window:{}};vm.runInNewContext(fs.readFileSync('static/js/exam-summary-report.js','utf8'),ctx);
+const fields=['musicos_culto_oficial','musicos_oficializacao','musicos_troca_instrumento','organistas_rjm','organistas_culto_oficial','organistas_oficializacao','organistas_testes_especiais'];
+const groups=['ITAPEVI','JANDIRA','COTIA / CAUCAIA / VGP','SANTANA / PIRAPORA'].map((grupo,i)=>({grupo,...Object.fromEntries(fields.map((key,j)=>[key,i?0:[35,31,15,20,13,8,6][j]])),total:i?0:128}));
+const totals={...groups[0],musicos_total:81,organistas_total:47};
+const data={groups,totals,municipality:'ITAPEVI',actor:'Validação do relatório'};
+const definition=ctx.window.ExamSummaryReport.build(data);
+const table=definition.content.at(-1).table;
+const metadata=definition.header(1,1).columns.at(-1).stack;
+assert.equal(metadata[2].text[1],'ITAPEVI');assert.equal(metadata[2].noWrap,true);
+assert.equal(table.headerRows,2);assert.equal(table.body[0][1].text,'MÚSICOS');assert.equal(table.body[0][4].text,'ORGANISTAS');
+assert.equal(table.body[1][7].text,'Emergência');
+for(const row of table.body.slice(2))for(const cell of row.slice(1))assert.equal(cell.alignment,'center');
+assert.equal(table.body.at(-1).at(-1).text,128);
+pdfMake.createPdf(definition).getBuffer(buffer=>{
+ fs.writeFileSync('output/pdf/exames_resumo_agrupamentos.pdf',buffer);
+ fs.writeFileSync('tmp/exam-summary-sample.json',JSON.stringify(data));
+ console.log('PDF gerado com dois cabeçalhos, números centralizados e total 128.');
+});

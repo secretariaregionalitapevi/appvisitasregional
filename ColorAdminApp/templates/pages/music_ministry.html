@@ -3,7 +3,7 @@
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/musicalizacao-multiselect.css' %}">
 <link rel="stylesheet" href="{% static 'css/music-events.css' %}?v=20261101-2">
-<link rel="stylesheet" href="{% static 'css/music-ministry.css' %}?v=20261202-8">
+<link rel="stylesheet" href="{% static 'css/music-ministry.css' %}?v=20261203-spacing-1">
 {% endblock %}
 {% block content %}
 <div id="ministry-app" class="music-events" data-manage="{{ can_manage|yesno:'true,false' }}">
@@ -23,6 +23,14 @@
 
   </section>
   {% if can_manage %}<div class="d-flex justify-content-end mb-3"><button id="ministry-import-justifications" type="button" class="btn btn-outline-primary" disabled><i class="fa fa-file-import me-1" aria-hidden="true"></i>Importar justificativas</button></div>{% endif %}
+  <section class="events-panel mb-3" aria-label="Acompanhamento integrado anual">
+    <div class="events-heading"><div><h2>Integrado anual dos encarregados locais</h2><p>Ensaios do ciclo municipal e reuniões gerais da Regional, com uma coluna por encontro.</p></div></div>
+    <div class="ministry-annual-actions">
+      <button id="ministry-annual" class="btn btn-primary" type="button" aria-pressed="true"><i class="fa fa-table me-1" aria-hidden="true"></i>Integrado anual</button>
+      <button id="ministry-annual-pdf" class="btn btn-white border" type="button" disabled><i class="fa fa-file-pdf text-danger me-1" aria-hidden="true"></i>PDF</button>
+      <button id="ministry-annual-excel" class="btn btn-white border" type="button" disabled><i class="fa fa-file-excel text-success me-1" aria-hidden="true"></i>Excel</button>
+    </div>
+  </section>
   <div id="ministry-scope" class="events-active-scope" aria-live="polite"></div>
   <section id="ministry-metrics" class="ministry-metrics mb-3" aria-label="Resumo do acompanhamento"></section>
   <p id="ministry-totals" class="ministry-explanation mb-3" aria-live="polite"></p>
@@ -69,4 +77,4 @@
   <dialog id="ministry-delete-dialog" class="ministry-dialog ministry-dialog-small"><div class="ministry-dialog-head"><h2>Excluir registro do painel</h2><button type="button" class="btn btn-danger app-btn-cancel" data-close="ministry-delete-dialog"><i class="fa fa-xmark" aria-hidden="true"></i> Cancelar</button></div><p id="ministry-delete-context"></p><p class="small text-muted">A lista original e o histórico de auditoria serão preservados. A ação afetará somente este encontro.</p><div id="ministry-delete-error" class="text-danger mb-2" role="alert"></div><div class="d-flex justify-content-end gap-2"><button id="ministry-delete-confirm" type="button" class="btn btn-danger"><i class="fa fa-trash" aria-hidden="true"></i> Excluir registro</button></div></dialog>
 </div>
 {% endblock %}
-{% block js %}<script src="{% static 'js/musicalizacao-multiselect.js' %}?v=20261201-10"></script><script src="{% static 'js/music-ministry.js' %}?v=20261202-8"></script>{% endblock %}
+{% block js %}<script src="{% static 'js/musicalizacao-multiselect.js' %}?v=20261201-10"></script><script src="{% static 'js/music-ministry.js' %}?v=20261203-spacing-1"></script>{% endblock %}

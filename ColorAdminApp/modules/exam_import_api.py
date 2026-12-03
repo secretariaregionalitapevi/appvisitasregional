@@ -43,15 +43,12 @@ def row_payload(row, choice, students, events, request):
     if not date:
         raise ValueError('Informe a data do exame.')
     event_id = choice.get('agenda_evento_id')
-    possible = [e for e in events if e['data'] == date and exams.event_matches_municipality(e, student.get('municipio'))
-                and (('ORGANISTA' in exams.norm(e['titulo'])) if organist else ('MUSICO' in exams.norm(e['titulo'])))]
+    possible = exams.compatible_exam_events(events, date, student)
     event = next((e for e in possible if e['id'] == event_id), None) if event_id else (possible[0] if len(possible) == 1 else None)
     if event_id and not event:
         raise ValueError('Evento incompatível com data, município ou categoria.')
     if not event and possible:
         raise ValueError('Há mais de um evento nesta data. Escolha o evento correspondente.')
-    if not event and not choice.get('historico_sem_agenda'):
-        raise ValueError('Nenhum evento compatível. Confirme o registro histórico sem agenda ou corrija a data.')
     payload = dict(aluno_id=student['id'], nome_aluno=student.get('nome_aluno'),
                    registro_msa=student.get('registro_msa'), municipio=student.get('municipio'),
                    comum=student.get('comum_congregacao'), instrumento=student.get('instrumento'),
@@ -62,6 +59,8 @@ def row_payload(row, choice, students, events, request):
         payload.update(agenda_evento_id=event['id'], agenda_evento_data=event['data'],
                        agenda_evento_titulo=event['titulo'], agenda_evento_hora=event.get('hora') or None,
                        agenda_evento_url=event['url'])
+    else:
+        payload['observacoes'] = exams.extra_exam_notes()
     payload['chave_idempotencia'] = exams.idempotency_key(payload)
     return student, payload
 
@@ -86,7 +85,8 @@ def import_exams(request):
                 student = resolve_student(row, students)
                 ranked = ranked_students(row, students)
                 row['candidates'] = [{'id':str(s['id']), 'nome':s.get('nome_aluno'), 'comum':s.get('comum_congregacao'),
-                                      'municipio':s.get('municipio'), 'score':round(score*100)} for score,s in ranked[:8]]
+                                      'municipio':s.get('municipio'), 'categoria':s.get('cargo_ministerio'),
+                                      'instrumento':s.get('instrumento'), 'score':round(score*100)} for score,s in ranked[:8]]
                 row['match_score'] = next((c['score'] for c in row['candidates'] if student and c['id'] == str(student['id'])), None)
                 row['nome_cadastro'] = student.get('nome_aluno') if student else ''
                 row['criar_cadastro'] = not ranked
@@ -97,11 +97,13 @@ def import_exams(request):
             cache.set('exam-import:' + token, {'owner': owner(request), 'rows': rows, 'filename': request.FILES['arquivo'].name}, 1800)
             try:
                 events = exams.agenda_events()
+                agenda_available = True
                 warning = 'Fotografias e documentos digitalizados exigem conferência: o reconhecimento pode omitir linhas ou trocar letras.' if request.FILES['arquivo'].name.lower().endswith(('.jpg','.jpeg','.png','.webp','.tif','.tiff','.bmp','.pdf')) else ''
             except requests.RequestException:
                 events = []
-                warning = 'Agenda indisponível. Tente novamente antes de confirmar ou identifique explicitamente registros históricos.'
-            return JsonResponse({'token': token, 'items': rows, 'events': events, 'warning': warning})
+                agenda_available = False
+                warning = 'Agenda indisponível. Tente novamente para classificar os exames automaticamente.'
+            return JsonResponse({'token': token, 'items': rows, 'events': events, 'agenda_available': agenda_available, 'warning': warning})
         data = json.loads(request.body or '{}')
         token = str(data.get('token') or '')
         batch = cache.get('exam-import:' + token)
@@ -116,9 +118,7 @@ def import_exams(request):
         try:
             events = exams.agenda_events()
         except requests.RequestException:
-            if not all(c.get('historico_sem_agenda') for c in choices):
-                raise ValueError('Agenda indisponível. Tente novamente.')
-            events = []
+            raise ValueError('Agenda indisponível para classificar o exame automaticamente. Tente novamente.')
         prepared, errors, keys = [], [], set()
         existing_rows = exams.fetch_rows(request, False)
         existing = {r['chave_idempotencia']: r for r in existing_rows}
@@ -158,7 +158,9 @@ def import_exams(request):
                     old = same[0] if same else None
                 if old:
                     payload['chave_idempotencia'] = old['chave_idempotencia']
-                    payload['observacoes'] = exams.clean_exam_notes(old.get('observacoes')) or None
+                    notes = exams.clean_exam_notes(old.get('observacoes'))
+                    payload['observacoes'] = (exams.extra_exam_notes(notes)
+                        if payload.get('observacoes') == exams.EXTRA_EXAM_NOTE or old.get('exame_extra') else notes or None)
                 if old and old.get('resultado') != payload['resultado'] and old.get('resultado') != 'AGENDADO':
                     raise ValueError('Já existe exame nesta data com outro resultado. Edite o registro existente.')
                 prepared.append((index, student, payload, old, choice, creating))

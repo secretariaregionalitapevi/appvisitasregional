@@ -447,9 +447,6 @@ def build_model_pdf(data, actor='Secretaria Musical', now=None, include_summary=
         municipal = municipality_participation(data)
         if municipal:
             story.extend([PageBreak(), model_header(place, date, actor, now, page_offset + len(chunks) + 2), *municipal])
-    if include_summary and data.get('instruments'):
-        story.extend([PageBreak(), model_header(place, date, actor, now, page_offset + len(chunks) + 2 + bool(municipal)),
-                      *administrative_closing(data, date, place)])
     draw = footer(actor, now, date, page_numbers)
     doc.build(story, onFirstPage=draw, onLaterPages=draw)
     content = stream.getvalue()

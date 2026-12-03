@@ -13,6 +13,10 @@
   function category(row) {
     return normalize(row.categoria).includes('ORGANISTA') || ['ORGAO', 'ORGANISTA'].includes(normalize(row.instrumento)) ? 'Organistas' : 'Músicos';
   }
+  function isExtra(row) {
+    return row.exame_extra === true || String(row.observacoes || '').split('\n')
+      .some(line => line.trim() === 'Exame extra: realizado fora do calendário oficial.');
+  }
   function resultLabel(value, row = {}) {
     if (normalize(value) === 'APROVADO' || normalize(value) === 'APROVADA') {
       return category(row) === 'Organistas' ? 'APROVADA' : 'APROVADO';
@@ -39,9 +43,10 @@
       const admin = administration(row.municipio), kind = category(row), day = String(row.data_exame || '').slice(0, 10);
       if (!groups.has(admin)) groups.set(admin, {label: admin, count: 0, sessions: new Map()});
       const item = groups.get(admin), key = JSON.stringify([admin, kind, day]);
-      if (!item.sessions.has(key)) item.sessions.set(key, {key, administration: admin, category: kind, day, rows: [], approved: 0, types: {}});
+      if (!item.sessions.has(key)) item.sessions.set(key, {key, administration: admin, category: kind, day, rows: [], approved: 0, extraCount: 0, types: {}});
       const session = item.sessions.get(key);
       session.rows.push(row);
+      session.extraCount += isExtra(row) ? 1 : 0;
       session.approved += normalize(row.resultado) === 'APROVADO' ? 1 : 0;
       session.types[row.tipo_exame || 'Não informado'] = (session.types[row.tipo_exame || 'Não informado'] || 0) + 1;
       item.count++;
@@ -64,5 +69,5 @@
   function notes(value) {
     return String(value || '').split('\n').filter(line => !/^(Importado de:|Data confirmada pelo solicitante:|Nome anterior no cadastro:|Nome no documento:)/i.test(line.trim()) && !/^Agenda: .* \| (\d{4}-\d{2}-\d{2}|\d{2}\/\d{2}\/\d{4}) .* \| ID: [a-f0-9]+\s*$/i.test(line.trim())).join('\n').trim();
   }
-  root.ExamHistory = {administration, category, resultLabel, stage, levels, group, sessionKey, page, notes};
+  root.ExamHistory = {administration, category, isExtra, resultLabel, stage, levels, group, sessionKey, page, notes};
 })(typeof window !== 'undefined' ? window : globalThis);

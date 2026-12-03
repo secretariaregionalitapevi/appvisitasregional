@@ -46,6 +46,14 @@ def resolve_student(row, students):
     ranked = ranked_students(row, students)
     if not ranked:
         return None
+    # Uma única correspondência exata de nome e comum prevalece sobre grafias
+    # apenas semelhantes. Homônimos exatos continuam exigindo seleção manual.
+    exact = [student for _, student in ranked
+             if exams.norm(student.get('nome_aluno')) == exams.norm(row['nome'])]
+    if len(exact) == 1:
+        return exact[0]
+    if len(exact) > 1:
+        return None
     if len(ranked) > 1 and ranked[0][0] - ranked[1][0] < .08:
         return None
     return ranked[0][1]

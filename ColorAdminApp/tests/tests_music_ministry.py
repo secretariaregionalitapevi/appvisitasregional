@@ -408,14 +408,14 @@ class MinistryApiTests(SimpleTestCase):
 
     @patch.object(api, '_event_catalog')
     @patch.object(api, '_sources', return_value=source_data())
-    def test_initial_view_reads_only_latest_event(self, sources, catalog):
+    def test_initial_view_preserves_annual_instead_of_selecting_latest_event(self, sources, catalog):
         catalog.return_value = ([
             {'id': 'old', 'data_evento': '2026-01-18', 'titulo': 'Ensaio', 'status': 'ABERTO'},
             {'id': 'latest', 'data_evento': '2026-11-28', 'titulo': 'Reunião', 'status': 'ABERTO'},
         ], [])
         result = api.dashboard_data(self.request(data={'ano': '2026', 'inicial': '1'}))
-        self.assertEqual(result['filters']['evento'], 'legado:latest')
-        self.assertEqual(sources.call_args.args[2], 'legado:latest')
+        self.assertEqual(result['filters']['evento'], '')
+        self.assertEqual(sources.call_args.args[2], '')
 
     @patch.object(api.music_events, '_allowed', return_value=True)
     @patch.object(api, '_sources')
@@ -595,11 +595,11 @@ class MinistryApiTests(SimpleTestCase):
         self.assertEqual(sheet['F8'].font.color.rgb, '00B4233D')
         pdf = PdfReader(BytesIO(build_pdf(data, 'Teste', datetime(2026, 11, 12, 13, 0))))
         text = '\n'.join(page.extract_text() for page in pdf.pages)
-        self.assertEqual(text.count('José Silva'), 1)
+        self.assertEqual(text.count('JOSÉ SILVA'), 1)
         self.assertNotIn('Histórico por pessoa e evento', text)
         self.assertIn('06/10/2026', text)
         missing = {**data, 'rows': [{**data['rows'][0], 'cells': data['rows'][0]['cells'][:1]}]}
-        self.assertEqual(matrix_table(missing, events)[1][0][-1], 'Não participou')
+        self.assertEqual(matrix_table(missing, events)[1][0][-1], 'Não se aplica')
         self.assertIn('Secretaria Regional da Música', text)
         self.assertIn('Impresso por:', text)
         self.assertEqual(sheet.oddFooter.right.text, '&BImpresso por:&B Teste')

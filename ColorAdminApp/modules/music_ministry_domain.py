@@ -36,7 +36,7 @@ def consolidated_meeting(legacy_events, own_events):
     """Identifica somente o encontro de Itapevi confirmado entre as duas fontes."""
     legacy = [event for event in legacy_events
               if str(event.get('data_evento', ''))[:10] == CONSOLIDATED_MEETING_DATE
-              and norm(event.get('titulo')) == 'REUNIAO TECNICA'
+              and re.sub(r'\s*[·-]?\s*28/11/2026\s*$', '', norm(event.get('titulo'))).strip() == 'REUNIAO TECNICA'
               and event.get('tipo') == 'REUNIAO_TECNICA'
               and event.get('status') != 'RASCUNHO']
     own = [event for event in own_events
@@ -388,6 +388,7 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
                and (p.get('temporal') or not filters.get('cargo') or filters['cargo'] in p['roles'])
                and (not filters.get('busca') or norm(filters['busca']) in norm(p['nome'] + ' ' + p['comum']))]
     own_events = {e['id']: e for e in events}
+    integrated = filters.get('visao') == 'anual' and not filters.get('evento')
     meeting_pair = consolidated_meeting(legacy_events, events)
     if meeting_pair and filters.get('evento') == 'legado:' + str(meeting_pair[0]['id']):
         filters = {**filters, 'evento': str(meeting_pair[1]['id'])}
@@ -415,6 +416,32 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
                                          'tipo': event['tipo'], 'local': event['local'], 'modalidade': event['modalidade'],
                                          'source_event': dict(event),
                                          'editable': True, 'can_exclude': True}
+    # Reuniões gerais aparecem para todo o público regional, inclusive quando
+    # ainda não existe participação individual. Sem evidência não inferir falta.
+    if integrated:
+        for person in visible:
+            for event in events:
+                if event.get('tipo') != 'REUNIAO_MINISTERIO' or event['id'] in cells[person['key']]:
+                    continue
+                if any(alias in excluded_people.get(str(event['id']), set()) for alias in person['aliases']):
+                    continue
+                if any(item['event_id'] == event['id'] and item['person_key'] in person['aliases']
+                       and removed_from_tracking(item) for item in entries):
+                    continue
+                state = event_state(person, event['data_evento'])
+                if event.get('municipios') and norm(state['municipio'] or person['municipio']) not in {
+                        norm(regional_city(city)) for city in event['municipios']}:
+                    continue
+                roles = state['roles'] if state['known'] else person['roles']
+                if not set(roles).intersection(event.get('cargos', roles)):
+                    continue
+                cells[person['key']][event['id']] = {
+                    'event_id': event['id'], 'date': str(event['data_evento']), 'titulo': event['titulo'],
+                    'tipo': event['tipo'], 'local': event['local'], 'modalidade': event['modalidade'],
+                    'situacao': 'SEM_DADOS', 'roles': roles, 'comum': state['comum'] or person['comum'],
+                    'municipio': state['municipio'] or person['municipio'], 'version': 0,
+                    'observacoes': 'Participação ainda não conferida neste encontro geral.',
+                    'editable': False, 'can_review': False, 'can_exclude': False}
     resolver = CommonResolver(catalog)
     legacy_map = {e['id']: e for e in legacy_events if e.get('status') != 'RASCUNHO'}
     loaded = {r['evento_id'] for r in legacy_records
@@ -467,6 +494,13 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
             review = next((review_map[(event['id'], alias)] for alias in person['aliases'] if (event['id'], alias) in review_map), None)
             if review and removed_from_tracking(review):
                 continue
+            # Vigência conferida do cargo não é anulada pela presença em outro
+            # ministério (por exemplo, secretário antes de assumir como encarregado).
+            if review and review['situacao'] == 'NAO_APLICA':
+                present = False
+            elif review and review['situacao'] == 'SEM_REGISTRO' and filters.get('cargo'):
+                present = present and any(filters['cargo'] in roles_of(record.get('cargo'))
+                    for record in matched_source_records[(person['key'], event['id'])])
             at_event = event_state(person, event['data_evento'], review or nominal.get((person['key'], event['id'])))
             current_roster = bool(filters.get('cadastro_completo') and person.get('source') in {'sam', 'irmandade'} and
                                   (not at_event['known'] or not at_event.get('location_known', True)))
@@ -545,6 +579,11 @@ def history(people, events, entries, legacy_events, legacy_records, catalog, sco
     event_options = {}
     for person in visible:
         items = [c for c in cells[person['key']].values() if not filters.get('tipo') or c['tipo'] == filters['tipo']]
+        if integrated and filters.get('cargo') == 'ENCARREGADO_LOCAL':
+            items = [cell for cell in items if cell['tipo'] == 'REUNIAO_MINISTERIO' or (
+                cell['tipo'] == 'ENSAIO_REGIONAL' and (
+                    not regular_destinations(cell['date']) or
+                    norm(cell['municipio']) in regular_destinations(cell['date'])))]
         items = [c for c in items if (not filters.get('cargo') or filters['cargo'] in c['roles'])
                  and (not cities or norm(c['municipio']) in cities)
                  and (not commons or code(c['comum']) in commons)

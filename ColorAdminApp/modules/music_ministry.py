@@ -214,14 +214,14 @@ def dashboard_data(request):
     if initial:
         legacy_catalog, own_catalog = _event_catalog(year)
         catalog_events = ministry_event_options(legacy_catalog, own_catalog)
-        if not selected_event:
-            selected_event = catalog_events[0]['id'] if catalog_events else ''
     sources = _sources(year, request.GET.get('atualizar') == '1', selected_event)
     people = _people(sources)
     filters = {'ano': year, 'municipios': request.GET.getlist('municipio'), 'comuns': request.GET.getlist('comum'),
                'cargo': role, 'tipo': kind, 'busca': request.GET.get('busca', '')[:120],
                'evento': selected_event, 'situacao': state,
-               'cadastro_completo': bool(selected_event and role == 'ENCARREGADO_LOCAL')}
+               'visao': 'anual' if request.GET.get('visao') == 'anual' and not selected_event else '',
+               'cadastro_completo': bool(role == 'ENCARREGADO_LOCAL' and
+                                         (selected_event or request.GET.get('visao') == 'anual'))}
     scope = user_scope(request)
     result = history(people, sources['events'], sources['entries'], sources['legacy_events'],
                      sources['legacy_records'], sources['catalog'], scope, filters, sources['legacy_reviews'], sources.get('legacy_sites', []), sources.get('exclusions', []))

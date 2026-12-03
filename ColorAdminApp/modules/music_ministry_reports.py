@@ -24,6 +24,44 @@ USEFUL = WIDTH - 56
 STYLE = ParagraphStyle('ministry-body', fontName='Helvetica', fontSize=8, leading=11, textColor=colors.HexColor('#263238'))
 
 
+def percentage_palette(value):
+    """Escala contínua: 0 vermelho, 50 laranja e 100 verde; sem dados é neutro."""
+    if not isinstance(value, str) or not re.fullmatch(r'\d+(?:[.,]\d+)?%', value):
+        return None
+    number = float(value[:-1].replace(',', '.'))
+    if not 0 <= number <= 100:
+        return None
+    red, orange, green = 'DC3545', 'F59E0B', '198754'
+    left, right = (red, orange) if number <= 50 else (orange, green)
+    weight = number / 50 if number <= 50 else (number - 50) / 50
+    channels = [round(int(left[i:i+2], 16) * (1 - weight) + int(right[i:i+2], 16) * weight)
+                for i in (0, 2, 4)]
+    hex_color = lambda rgb: ''.join(f'{channel:02X}' for channel in rgb)
+    return {'accent': hex_color(channels),
+            'background': hex_color([round(channel * .16 + 255 * .84) for channel in channels]),
+            'text': hex_color([round(channel * .47) for channel in channels])}
+
+
+class PercentageBadge(Flowable):
+    """Badge vetorial com texto selecionável, legível também na impressão."""
+    def __init__(self, value):
+        super().__init__()
+        self.value, self.palette = value, percentage_palette(value)
+        self.width, self.height, self.hAlign = 24, 12, 'CENTER'
+
+    def draw(self):
+        canvas = self.canv
+        canvas.saveState()
+        canvas.setFillColor(colors.HexColor('#' + self.palette['background']))
+        canvas.setStrokeColor(colors.HexColor('#' + self.palette['accent']))
+        canvas.setLineWidth(.5)
+        canvas.roundRect(0, 0, self.width, self.height, 4, fill=1, stroke=1)
+        canvas.setFillColor(colors.HexColor('#' + self.palette['text']))
+        canvas.setFont('Helvetica-Bold', 7)
+        canvas.drawCentredString(self.width / 2, 3.5, self.value)
+        canvas.restoreState()
+
+
 class MunicipalityLabel(Flowable):
     def __init__(self, text, height):
         super().__init__()
@@ -155,14 +193,14 @@ def event_rows(data):
 
 
 def summary_rows(data):
-    return [[r['municipio'], r['nome'], ' / '.join(ROLES.get(role, role) for role in r['roles']), r['comum'],
+    return [[r['municipio'], r['nome'].upper(), ' / '.join(ROLES.get(role, role) for role in r['roles']), r['comum'],
              f'{r["present"]}/{r["verified"]}' if r['verified'] else 'Sem conferência',
              r['states'].get('JUSTIFICOU', 0), r['states'].get('SEM_REGISTRO', 0),
              r['states'].get('CONFERIR', 0), r['states'].get('SEM_DADOS', 0)] for r in data['rows']]
 
 
 def detail_rows(data):
-    return [[r['municipio'], r['nome'], str(c['date'])[:10][8:10] + '/' + str(c['date'])[5:7] + '/' + str(c['date'])[:4],
+    return [[r['municipio'], r['nome'].upper(), str(c['date'])[:10][8:10] + '/' + str(c['date'])[5:7] + '/' + str(c['date'])[:4],
              c['titulo'], KINDS[c['tipo']], c['local'], c['modalidade'].title(), STATES[c['situacao']],
              c.get('observacoes', '')] for r in data['rows'] for c in r['cells']]
 
@@ -178,11 +216,21 @@ def matrix_table(data, events):
     rows = []
     for row in data['rows']:
         cells = {cell['event_id']: cell for cell in row['cells']}
-        rows.append([row['municipio'], row['nome'], row['comum'],
+        rows.append([row['municipio'], row['nome'].upper(), row['comum'],
                      ' / '.join(ROLES.get(role, role) for role in row['roles'])] + [
-            STATES['SEM_REGISTRO'] if event['id'] not in cells
+            STATES['NAO_APLICA'] if event['id'] not in cells
             else STATES[cells[event['id']]['situacao']]
             for event in events])
+    if data.get('filters', {}).get('visao') == 'anual':
+        # O cargo já aparece no recorte; reservar largura para os encontros.
+        headers.pop(3)
+        for values in rows:
+            values.pop(3)
+        headers += ['Pres.', 'Conf.', '% presença']
+        for values, row in zip(rows, data['rows']):
+            verified = sum(cell['situacao'] in {'PRESENTE', 'JUSTIFICOU', 'SEM_REGISTRO'} for cell in row['cells'])
+            present = sum(cell['situacao'] == 'PRESENTE' for cell in row['cells'])
+            values += [present, verified, f'{100 * present / verified:.0f}%' if verified else '—']
     return headers, rows
 
 
@@ -287,7 +335,9 @@ def build_pdf(data, actor, now):
         module = ParagraphStyle('module', parent=bold, fontSize=11, leading=15, spaceAfter=5, alignment=1)
         meta = ParagraphStyle('meta', parent=STYLE, alignment=2, fontSize=7, leading=10)
         title = [p('CONGREGAÇÃO CRISTÃ NO BRASIL', entity), p('Regional Itapevi - São Paulo', region),
-                 p('Relatório de Presença', module), p(report_title if by_event else 'Acompanhamento anual por pessoa', centered)]
+                 p('Relatório de Presença', module), p(report_title if by_event else
+                   'Acompanhamento integrado anual' if data.get('filters', {}).get('visao') == 'anual'
+                   else 'Acompanhamento anual por pessoa', centered)]
         metadata = Paragraph(f'<b>Página:</b> {document.page}<br/><b>Emissão:</b> {now:%d/%m/%Y %H:%M}<br/><b>Recorte:</b> {escape(scope_text(data)[0])}<br/><b>Responsável:</b> Secretaria Regional da Música', meta)
 
         table = Table([['', title, metadata]], colWidths=[190, USEFUL - 380, 190])
@@ -311,8 +361,13 @@ def build_pdf(data, actor, now):
         body = [[p(label, heading) for label in labels]]
         absent = ParagraphStyle('absence', parent=STYLE, textColor=colors.HexColor('#B4233D'), fontName='Helvetica-Bold')
         status_col = 4 if labels == EVENT else 7 if labels == DETAIL else -1
-        body += [[p(value, ParagraphStyle('status', parent=STYLE, alignment=1 if matrix or labels in (EVENT, DETAIL) and col == status_col else 0, fontName='Helvetica-Bold', textColor=colors.HexColor('#' + status_colors(value)[0])) if (col == status_col or matrix and col >= 4) and status_colors(value) else ParagraphStyle('matrix-cell', parent=STYLE, alignment=1) if matrix and col >= 4 else absent if labels == SUMMARY and col == 4 and str(value).startswith('0/') else STYLE)
+        matrix_status_col = 3 if data.get('filters', {}).get('visao') == 'anual' else 4
+        body += [[p(value, ParagraphStyle('status', parent=STYLE, alignment=1 if matrix or labels in (EVENT, DETAIL) and col == status_col else 0, fontName='Helvetica-Bold', textColor=colors.HexColor('#' + status_colors(value)[0])) if (col == status_col or matrix and col >= matrix_status_col) and status_colors(value) else ParagraphStyle('matrix-cell', parent=STYLE, alignment=1) if matrix and col >= matrix_status_col else absent if labels == SUMMARY and col == 4 and str(value).startswith('0/') else STYLE)
                   for col, value in enumerate(row)] for row in rows]
+        if matrix and data.get('filters', {}).get('visao') == 'anual':
+            for index, row in enumerate(rows, 1):
+                if percentage_palette(row[-1]):
+                    body[index][-1] = PercentageBadge(row[-1])
         if not rows:
             body.append([p('Nenhum registro para o recorte.')] + [''] * (len(labels) - 1))
         result = Table(body, colWidths=widths, repeatRows=1, splitByRow=1)
@@ -321,6 +376,8 @@ def build_pdf(data, actor, now):
             ('GRID', (0, 0), (-1, -1), .35, colors.HexColor('#C8D1DA')),
             ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('TOPPADDING', (0, 0), (-1, -1), 6),
             ('BOTTOMPADDING', (0, 0), (-1, -1), 6)]))
+        if matrix and data.get('filters', {}).get('visao') == 'anual':
+            result.setStyle(TableStyle([('VALIGN', (-1, 1), (-1, -1), 'MIDDLE')]))
         return result
     event = selected_event(data)
     event_title = event['titulo'] if event else 'Todos os eventos do ano'
@@ -361,7 +418,9 @@ def build_pdf(data, actor, now):
         return stream.getvalue()
     events = matrix_events(data)
     story = [band, Spacer(1, 10), p('Uma linha por pessoa; cada coluna representa um encontro. '
-             'Pendências e eventos sem dados não são ausências.'), Spacer(1, 8)]
+             'Pendências e eventos sem dados não são ausências.' +
+             (' Pres. = presenças; Conf. = encontros conferidos; % presença = Pres. ÷ Conf. '
+              'Não se aplica fica fora do cálculo.' if data.get('filters', {}).get('visao') == 'anual' else '')), Spacer(1, 8)]
     # Keep event columns readable even when the annual selection grows.
     blocks = [events[start:start + 5] for start in range(0, len(events), 5)] or [[]]
     for index, block in enumerate(blocks):
@@ -369,7 +428,12 @@ def build_pdf(data, actor, now):
             story.extend([PageBreak(), p(f'Continuação dos eventos · bloco {index + 1} de {len(blocks)}', bold), Spacer(1, 8)])
         labels, rows = matrix_table(data, block)
         fixed = [60, 130, 145, 65]
-        widths = fixed + [(USEFUL - sum(fixed)) / len(block)] * len(block) if block else [80, 200, USEFUL - 400, 120]
+        if data.get('filters', {}).get('visao') == 'anual':
+            labels[-1] = '%'
+            fixed = [60, 110, 120]
+            widths = fixed + [(USEFUL - sum(fixed) - 108) / len(block)] * len(block) + [36, 36, 36] if block else fixed + [(USEFUL - sum(fixed)) / 3] * 3
+        else:
+            widths = fixed + [(USEFUL - sum(fixed)) / len(block)] * len(block) if block else [80, 200, USEFUL - 400, 120]
         story.append(table(labels, rows, widths, matrix=True))
     doc.build(story, onFirstPage=header, onLaterPages=header)
     return stream.getvalue()
@@ -379,7 +443,11 @@ def build_excel(data, actor, now):
     workbook = Workbook()
     events = matrix_events(data)
     headers, rows = matrix_table(data, events)
-    sheets = [('Acompanhamento', headers, rows, [22, 38, 48, 28] + [25] * len(events))]
+    widths = [22, 38, 48, 28] + [25] * len(events)
+    if data.get('filters', {}).get('visao') == 'anual':
+        widths.pop(3)
+        widths += [14, 14, 14]
+    sheets = [('Acompanhamento', headers, rows, widths)]
     if data.get('filters', {}).get('evento'):
         title = 'Presenças' if data.get('filters', {}).get('situacao') == 'PRESENTE' else 'Participação'
         sheets = [(title, EVENT, ordered_event_rows(data), [28, 55, 42, 30, 28])]
@@ -415,7 +483,8 @@ def build_excel(data, actor, now):
                 cell.border = Border(bottom=Side(style='thin', color='D8DEE5'))
                 if row_index % 2 == 0:
                     cell.fill = PatternFill('solid', fgColor='F4F6F8')
-                if (name == 'Acompanhamento' and col >= 5) or (headers == EVENT and col == 5):
+                first_event_col = 4 if data.get('filters', {}).get('visao') == 'anual' else 5
+                if (name == 'Acompanhamento' and col >= first_event_col) or (headers == EVENT and col == 5):
                     cell.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
                     palette = status_colors(value)
                     if palette:
@@ -424,10 +493,16 @@ def build_excel(data, actor, now):
                 if headers == SUMMARY and col == 5 and str(value).startswith('0/'):
                     cell.fill = PatternFill('solid', fgColor='FCE8EC')
                     cell.font = Font(bold=True, color='B4233D')
+                if name == 'Acompanhamento' and data.get('filters', {}).get('visao') == 'anual' and col == len(headers):
+                    palette = percentage_palette(value)
+                    if palette:
+                        cell.fill = PatternFill('solid', fgColor=palette['background'])
+                        cell.font = Font(bold=True, color=palette['text'])
+                        cell.border = Border(bottom=Side(style='thin', color=palette['accent']))
             sheet.row_dimensions[row_index].height = 42 if index == 0 else 60
         for col, width in enumerate(widths, 1):
             sheet.column_dimensions[get_column_letter(col)].width = width
-        sheet.freeze_panes = 'E8' if name == 'Acompanhamento' else 'A8'
+        sheet.freeze_panes = ('D8' if data.get('filters', {}).get('visao') == 'anual' else 'E8') if name == 'Acompanhamento' else 'A8'
         sheet.auto_filter.ref = f'A7:{last}{max(7, sheet.max_row)}'
         sheet.sheet_view.showGridLines = False
         sheet.page_setup.orientation = 'landscape'
@@ -466,7 +541,7 @@ def export_response(data, request, file_format):
         stamp = '_'.join(str(event['date'])[:10].split('-')[::-1])
         filename = f'[RELATÓRIO] {label}_{stamp}.{extension}'
     else:
-        filename = f'[RELATÓRIO] PRESENÇA_{scope.upper()}_{data["year"]}.{extension}'
+        filename = f'[RELATÓRIO] INTEGRADO_{scope.upper()}_ANUAL_{str(data["year"])[-2:]}.{extension}'
     response['Content-Disposition'] = download_header(filename)
     response['Cache-Control'] = 'private, no-store'
     return response
